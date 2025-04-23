@@ -112,9 +112,9 @@
                         <button type="submit" class="w-20 mr-6 md:w-auto px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-400">
                             Submit
                         </button>
-                        <button type="reset" class="w-20 md:w-auto px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                        <a href="/findDonors" type="reset" class="w-20 md:w-auto px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-400">
                             Cancel
-                        </button>
+                        </a>
                     </div>
 
                 </form>

@@ -10,7 +10,7 @@
                     <th class="px-4 py-3">#</th>
                     <th class="px-4 py-3">Role</th>
                     @foreach ($permissions as $permission)
-                        <th class="px-4 py-3 text-xs">{{ $permission->name }}</th>
+                        <th class="px-4 py-3 text-xs">{{ucwords($permission->name)}}</th>
                     @endforeach
                     <th class="px-4 py-3">Actions</th>
                 </tr>

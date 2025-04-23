@@ -11,4 +11,8 @@ class RecipientController extends Controller
         $recipients = User::where('role', '2')->get();
         return view('recipients.index', compact('recipients'));
     }
+    public function edit(){
+        $recipients = User::where('role', '2')->get();
+        return view('recipients.edit', compact('recipients'));
+    }
 }

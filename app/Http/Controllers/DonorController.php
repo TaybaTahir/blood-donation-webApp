@@ -11,6 +11,10 @@ class DonorController extends Controller
         $donors = User::where('role', '1')->get();
         return view('donors.index', compact('donors'));
     }
+    public function edit(){
+        $donors = User::where('role', '1')->get();
+        return view('donors.edit', compact('donors'));
+    }
 
 }
 

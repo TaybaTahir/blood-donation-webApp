@@ -40,7 +40,10 @@ Route::get('/donate', function () {
     return view('donate');
 });
 Route::get('/donor', [DonorController::class, 'index']);
+Route::get('/edit', [DonorController::class, 'edit']);
+
 Route::get('/recipient', [RecipientController::class, 'index']);
+Route::get('/edit', [RecipientController::class, 'edit']);
 
 Route::get('/roles', [RoleController::class, 'index']);
 Route::put('/roles/{role}/permissions', [RoleController::class, 'updatePermissions'])->name('roles.updatePermissions');

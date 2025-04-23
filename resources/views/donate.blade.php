@@ -1,0 +1,130 @@
+@extends('layouts.app')
+
+@section('content')
+
+    <div class="min-h-screen flex items-center justify-center p-6">
+        <div class="w-full overflow-hidden">
+
+            <!-- Form Container -->
+            <div class="bg-white shadow-sm rounded-xl p-8 sm:p-12">
+
+                <!-- Title -->
+                <h1 class="text-2xl font-semibold text-purple-600 dark:text-blue-700 mb-4">Donate Now</h1>
+
+                @if(session('success'))
+                    <div class="bg-green-100 text-green-800 p-3 rounded mb-4">
+                        {{ session('success') }}
+                    </div>
+                @endif
+
+                <!-- Form Start -->
+                <form action="" method="POST">
+                    @csrf
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
+
+                        <!-- Full Name -->
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Name</label>
+                            <input type="text" name="name" placeholder="Tayba" required value="{{ old('name') }}"
+                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" />
+                            <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('name') }}</span>
+                        </div>
+
+                        <!-- Email -->
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Email</label>
+                            <input type="email" name="email" placeholder="abc@gmail.com" required value="{{ old('email') }}"
+                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" />
+                            <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('email') }}</span>
+                        </div>
+
+                        <!-- Phone Number -->
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Phone Number</label>
+                            <input type="tel" name="phone" placeholder="03000000000" required value="{{ old('phone') }}"
+                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" />
+                            <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('phone') }}</span>
+                        </div>
+
+                        <!-- Blood Type -->
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Blood Type</label>
+                            <select name="blood_type" required
+                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple">
+                                <option value="">Select Blood Type</option>
+                                @foreach(['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'] as $type)
+                                    <option value="{{ $type }}" {{ old('blood_type') == $type ? 'selected' : '' }}>{{ $type }}</option>
+                                @endforeach
+                            </select>
+                            <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('blood_type') }}</span>
+                        </div>
+
+                        <!-- Age -->
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Age</label>
+                            <input type="date" name="age" min="18" max="65" required value="{{ old('age') }}"
+                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" />
+                            <p class="text-xs text-gray-500 dark:text-gray-400">* Donors must be between 18–65 years old.</p>
+                            <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('age') }}</span>
+                        </div>
+
+                        <!-- Weight -->
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Weight (kg)</label>
+                            <input type="number" name="weight" min="45" placeholder="45" required value="{{ old('weight') }}"
+                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" />
+                            <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('weight') }}</span>
+                        </div>
+
+                        <!-- City -->
+                        <div class="mb-3">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">City</label>
+                            @php
+                                $cities = ['Lahore', 'Islamabad', 'Karachi', 'Faisalabad', 'Multan', 'Rawalpindi', 'Peshawar'];
+                            @endphp
+                            <select name="city" required
+                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple">
+                                <option value="">Select City</option>
+                                @foreach($cities as $city)
+                                    <option value="{{ $city }}" {{ old('city') == $city ? 'selected' : '' }}>{{ $city }}</option>
+                                @endforeach
+                            </select>
+                            <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('city') }}</span>
+                        </div>
+
+                        <!-- Last Donation Date -->
+                        <div class="mb-3">
+                            <label
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-400">Last Donation Date (optional)</label>
+                            <input type="date" name="last_donation_date" value="{{ old('last_donation_date') }}"
+                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple">
+                        </div>
+
+                        <!-- Health Confirmation -->
+                        <div class="mb-3 col-span-2">
+                            <label class="inline-flex items-center">
+                                <input type="checkbox" name="health_confirmed" required
+                                       class="rounded border-gray-300 text-purple-600 shadow-sm focus:ring-purple-500" />
+                                <span class="ml-2 text-gray-700 dark:text-gray-300">I confirm that I am in good health and eligible to donate blood.</span>
+                            </label>
+                            <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('health_confirmed') }}</span>
+                        </div>
+
+                    </div>
+
+                    <!-- Submit Button -->
+                    <div class="flex justify-end mt-6">
+                        <button type="submit" class="w-20 mr-6 md:w-auto px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                            Submit
+                        </button>
+                        <button type="reset" class="w-20 md:w-auto px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                            Cancel
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+@endsection

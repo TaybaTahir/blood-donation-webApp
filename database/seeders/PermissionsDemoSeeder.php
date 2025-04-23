@@ -1,0 +1,61 @@
+<?php
+
+namespace Database\Seeders;
+
+use Illuminate\Database\Console\Seeds\WithoutModelEvents;
+use Illuminate\Database\Seeder;
+use Spatie\Permission\Models\Permission;
+use Spatie\Permission\Models\Role;
+use Spatie\Permission\PermissionRegistrar;
+use App\Models\User;
+use Illuminate\Support\Facades\Hash;
+
+class PermissionsDemoSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        app()[PermissionRegistrar::class]->forgetCachedPermissions();
+
+        $permissions = [
+            'view donors',
+            'view recipients',
+            'find donors',
+            'view faq',
+            'view blood types',
+            'donate blood'
+        ];
+
+        foreach ($permissions as $permission) {
+            Permission::firstOrCreate(['name' => $permission]);
+        }
+
+        $donor = Role::firstOrCreate(['name' => 'Donor']);
+        $recipient = Role::firstOrCreate(['name' => 'Recipient']);
+        $admin = Role::firstOrCreate(['name' => 'Admin']);
+
+        $donor->givePermissionTo(['view faq', 'view blood types','donate blood']);
+        $recipient->givePermissionTo(['find donors', 'view faq', 'view blood types']);
+        $admin->givePermissionTo(Permission::all());
+
+        // Create default admin user
+        $adminUser = User::firstOrCreate(
+            ['email' => 'admin@example.com'],
+            [
+                'name' => 'Admin',
+                'password' => Hash::make('admin1234'),
+                'address' => 'Admin Address',
+                'contact_no' => '1234567890',
+                'dob' => '1990-01-01',
+                'weight' => 70,
+                'gender' => 'Male',
+                'blood_group' => 'O+',
+                'role' => 0
+            ]
+        );
+
+        $adminUser->assignRole($admin);
+    }
+}

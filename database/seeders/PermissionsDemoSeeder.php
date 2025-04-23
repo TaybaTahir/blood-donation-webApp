@@ -26,7 +26,12 @@ class PermissionsDemoSeeder extends Seeder
             'view faq',
             'view blood types',
             'donate blood',
-            'view rolesAndPermissions',
+            'view roles and permissions',
+            'edit profile',
+            'edit donors',
+            'edit recipients',
+            'delete donors',
+            'delete recipients',
         ];
 
         foreach ($permissions as $permission) {

@@ -1,16 +1,16 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="mt-16 ml-4 w-[97%] overflow-hidden shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+    <div class="mt-16 ml-4 w-[97%] shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
         <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Roles And Permissions</h2>
-        <div class="overflow-x-auto">
+        <div class="">
             <table class="min-w-full table-auto text-sm text-left">
                 <thead class="bg-purple-600 text-white">
                 <tr>
                     <th class="px-4 py-3">#</th>
                     <th class="px-4 py-3">Role</th>
                     @foreach ($permissions as $permission)
-                        <th class="px-4 py-3 text-xs">{{ucwords($permission->name)}}</th>
+                        <th class="px-4 py-3">{{ucwords($permission->name)}}</th>
                     @endforeach
                     <th class="px-4 py-3">Actions</th>
                 </tr>
@@ -22,17 +22,17 @@
                             @csrf
                             @method('PUT')
                             <td class="px-4 py-3">
-                                <div class="flex items-center text-sm">
+                                <div class="flex items-center text-lg">
                                     <h2>{{$loop->iteration}}</h2>
                                 </div>
                             </td>                            <td class="px-4 py-3">
-                                <div class="flex items-center text-sm">
+                                <div class="flex items-center text-lg">
                                     <h2>{{$role->name}}</h2>
                                 </div>
                             </td>
 
                             @foreach ($permissions as $permission)
-                                <td class="px-4 py-3">
+                                <td class="px-4 py-3 text-lg">
                                     <input
                                         type="checkbox"
                                         name="permissions[]"
@@ -43,7 +43,7 @@
                                 </td>
                             @endforeach
 
-                            <td class="px-4 py-3">
+                            <td class="px-4 py-3 text-lg">
                                 <button type="submit"
                                         class="bg-purple-600 hover:bg-purple-700 text-white px-3 py-1 rounded">
                                     Save

@@ -100,7 +100,7 @@
             </a>
         </li>
         @endcan
-        @can('view rolesAndPermissions')
+        @can('view roles and permissions')
         <li class="relative px-6 py-6">
             <a
                 class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"

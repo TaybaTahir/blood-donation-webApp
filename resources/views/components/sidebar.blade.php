@@ -100,6 +100,20 @@
             </a>
         </li>
         @endcan
+        @can('view rolesAndPermissions')
+        <li class="relative px-6 py-6">
+            <a
+                class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+                href="/roles"
+            >
+                <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                     class=" fill-purple-500">
+                    <path d="M160-240v-480 172-12 320Zm0 80q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h240l80 80h320q33 0 56.5 23.5T880-640v131q-18-13-38-22.5T800-548v-92H447l-80-80H160v480h283q3 21 9.5 41t15.5 39H160Zm400 0v-22q0-45 44-71.5T720-280q72 0 116 26.5t44 71.5v22H560Zm160-160q-33 0-56.5-23.5T640-400q0-33 23.5-56.5T720-480q33 0 56.5 23.5T800-400q0 33-23.5 56.5T720-320Z"/>
+                </svg>
+                <span class="ml-4 text-purple-600 hover:underline">Roles-Permissions</span>
+            </a>
+        </li>
+        @endcan
     </ul>
 </aside>
 <!-- Mobile sidebar -->
@@ -224,6 +238,20 @@
                 <span class="ml-4 text-purple-600 hover:underline">Find Donors</span>
             </a>
         </li>
+        @endcan
+        @can('view rolesAndPermissions')
+            <li class="relative px-6 py-6">
+                <a
+                    class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+                    href="/roles"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                         class=" fill-purple-500">
+                        <path d="M160-240v-480 172-12 320Zm0 80q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h240l80 80h320q33 0 56.5 23.5T880-640v131q-18-13-38-22.5T800-548v-92H447l-80-80H160v480h283q3 21 9.5 41t15.5 39H160Zm400 0v-22q0-45 44-71.5T720-280q72 0 116 26.5t44 71.5v22H560Zm160-160q-33 0-56.5-23.5T640-400q0-33 23.5-56.5T720-480q33 0 56.5 23.5T800-400q0 33-23.5 56.5T720-320Z"/>
+                    </svg>
+                    <span class="ml-4 text-purple-600 hover:underline">Roles-Permissions</span>
+                </a>
+            </li>
         @endcan
     </ul>
 </aside>

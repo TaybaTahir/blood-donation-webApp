@@ -25,7 +25,8 @@ class PermissionsDemoSeeder extends Seeder
             'find donors',
             'view faq',
             'view blood types',
-            'donate blood'
+            'donate blood',
+            'view rolesAndPermissions',
         ];
 
         foreach ($permissions as $permission) {
@@ -36,9 +37,11 @@ class PermissionsDemoSeeder extends Seeder
         $recipient = Role::firstOrCreate(['name' => 'Recipient']);
         $admin = Role::firstOrCreate(['name' => 'Admin']);
 
+        //give permissions
         $donor->givePermissionTo(['view faq', 'view blood types','donate blood']);
         $recipient->givePermissionTo(['find donors', 'view faq', 'view blood types']);
         $admin->givePermissionTo(Permission::all());
+
 
         // Create default admin user
         $adminUser = User::firstOrCreate(

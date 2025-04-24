@@ -115,6 +115,15 @@
         </li>
         @endcan
     </ul>
+    <div class="mt-auto px-6 py-4 flex justify-center">
+        @can('donate blood')
+            <a href="/donate"
+               class="px-8 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg shadow-md transition duration-300 ease-in-out">
+                Donate Now
+            </a>
+        @endcan
+    </div>
+
 </aside>
 <!-- Mobile sidebar -->
 <div
@@ -140,7 +149,7 @@
     @keydown.escape="closeSideMenu"
 >
     <div class="py-4 text-gray-500 dark:text-gray-400">
-        <a class="inline-flex items-center w-full ml-6  text-2xl font-bold text-gray-800 dark:text-gray-200 "
+        <a class="inline-flex items-center w-full ml-6 mt-8  text-2xl font-bold text-gray-800 dark:text-gray-200 "
            href="#">
             <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
                  class="fill-purple-600">
@@ -254,4 +263,13 @@
             </li>
         @endcan
     </ul>
+    <div class="mt-auto px-6 py-4 flex justify-center">
+        @can('donate blood')
+            <a href="/donate"
+               class="px-6 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg shadow-md transition duration-300 ease-in-out">
+                Donate Now
+            </a>
+        @endcan
+    </div>
+
 </aside>

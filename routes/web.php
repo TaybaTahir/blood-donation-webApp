@@ -45,6 +45,7 @@ Route::get('/edit', [DonorController::class, 'edit']);
 Route::get('/recipient', [RecipientController::class, 'index']);
 Route::get('/edit', [RecipientController::class, 'edit']);
 
-Route::get('/roles', [RoleController::class, 'index']);
-Route::put('/roles/{role}/permissions', [RoleController::class, 'updatePermissions'])->name('roles.updatePermissions');
+
+Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');
+Route::put('/roles', [RoleController::class, 'updatePermissions'])->name('roles.updatePermissions');
 

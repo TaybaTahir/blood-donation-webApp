@@ -3,30 +3,30 @@
 namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
-use Spatie\Permission\Models\Permission;
 use Spatie\Permission\Models\Role;
+use Spatie\Permission\Models\Permission;
 
 class RoleController extends Controller
 {
+// View all roles and permissions
     public function index()
     {
-        $roles = Role::all(); // eager load to prevent N+1
+        $roles = Role::all();
         $permissions = Permission::all();
 
         return view('roles', compact('roles', 'permissions'));
     }
 
-    public function updatePermissions(Request $request, Role $role)
+// Update permissions for multiple roles
+    public function updatePermissions(Request $request)
     {
-        // Validate input (optional)
-         $request->validate([
-            'permissions' => 'array',
-            'permissions.*' => 'exists:permissions,name',
-        ]);
+        foreach ($request->permissions ?? [] as $roleId => $permissionNames) {
+            $role = Role::find($roleId);
+            if ($role) {
+                $role->syncPermissions($permissionNames);
+            }
+        }
 
-        // Sync permissions
-        $role->syncPermissions($request->permissions ?? []);
-
-        return redirect()->back()->with('success', 'Permissions updated successfully for role: ' . $role->name);
+        return redirect()->back()->with('success', 'Permissions updated successfully.');
     }
 }

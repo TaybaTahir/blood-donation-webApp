@@ -6,9 +6,7 @@
         <div class="w-full mr-4">
             <table class="w-full whitespace-no-wrap">
                 <thead>
-                <tr
-                    class="text-xs font-semibold tracking-wide text-left text-white bg-purple-600 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800"
-                >
+                <tr class="text-xs font-semibold tracking-wide text-left  text-white bg-purple-600  uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
                     <th class="px-4 py-3">Name</th>
                     <th class="px-4 py-3">DOB</th>
                     <th class="px-4 py-3">Gender</th>
@@ -20,11 +18,9 @@
                     <th class="px-4 py-3">Actions</th>
                 </tr>
                 </thead>
-                @foreach($donors as $donor)
-                    <tbody
-                        class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800"
-                    >
-                    <tr class="text-gray-700 dark:text-gray-400">
+                    <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
+                    @foreach($donors as $donor)
+                        <tr class="text-gray-700 dark:text-gray-400">
                         <td class="px-4 py-3">
                             <div class="flex items-center text-sm">
                                 <h2>{{$donor->name}}</h2>
@@ -32,7 +28,7 @@
                         </td>
                         <td class="px-4 py-3">
                             <div class="flex items-center text-sm">
-                                <h2>{{$donor->age}}</h2>
+                                <h2>{{$donor->dob}}</h2>
                             </div>
                         </td>
                         <td class="px-4 py-3">
@@ -118,8 +114,8 @@
                             </div>
                         </td>
                     </tr>
+                    @endforeach
                     </tbody>
-                @endforeach
             </table>
         </div>
     </div>

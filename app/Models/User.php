@@ -28,7 +28,8 @@ class User extends Authenticatable
         'weight',
         'gender',
         'blood_group',
-        'role'
+        'role',
+        'profile_pic',
     ];
 
     /**

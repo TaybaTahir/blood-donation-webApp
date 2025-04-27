@@ -4,19 +4,25 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Carbon\Carbon;
-use Illuminate\Support\Facades\Auth; // Correct import
+use Illuminate\Support\Facades\Auth;
+
+// Correct import
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Str;
 use App\Mail\ForgotPasswordMail;
+
 class RegisterController extends Controller
 {
-    public function index(){
+    public function index()
+    {
         return view('auth.register');
     }
-    public function register(Request $request){
+
+    public function register(Request $request)
+    {
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users',
@@ -27,7 +33,8 @@ class RegisterController extends Controller
             'dob' => 'required|date',
             'weight' => 'required|numeric',
             'gender' => 'required|in:Male,Female',
-            'blood_group' => 'required'
+            'blood_group' => 'required',
+            'profile_pic' => 'nullable|image|mimes:jpeg,png,jpg', // max 2MB
         ]);
 
         $user = new User;
@@ -41,29 +48,38 @@ class RegisterController extends Controller
         $user->gender = $request->input('gender');
         $user->blood_group = $request->input('blood_group');
         $user->role = $request->input('role');
+
+        // Handle profile picture upload
+        if ($request->hasFile('profile_pic')) {
+            $file = $request->file('profile_pic');
+            $filename = time() . '_' . $file->getClientOriginalName();
+            $file->move(public_path('uploads/profile_pictures'), $filename);
+            $user->profile_pic = 'uploads/profile_pictures/' . $filename;
+        }
+
+        // Save user before assigning role
         $user->save();
 
         // Assign role based on the role input
         switch ($request->input('role')) {
             case '0':
-                $user->role = 'Admin';
                 $user->assignRole('Admin');
                 break;
             case '1':
-                $user->role = 'Donor';
                 $user->assignRole('Donor');
                 break;
             case '2':
-                $user->role = 'Recipient';
                 $user->assignRole('Recipient');
                 break;
         }
 
         return redirect()->route('login')->with('success', 'Registered Successfully.');
     }
-    public function login(){
+    public function login()
+    {
         return view('auth.login');
     }
+
     public function loginPost(Request $request)
     {
         $credentials = $request->validate([
@@ -81,6 +97,7 @@ class RegisterController extends Controller
             'email' => 'The provided credentials do not match our records.',
         ])->onlyInput('email');
     }
+
     public function logout(Request $request)
     {
         Auth::logout(); // Log the user out
@@ -91,12 +108,16 @@ class RegisterController extends Controller
     }
 
 
-    public function forgot(){
+    public function forgot()
+    {
         return view('auth.forgot-password');
     }
-    public function reset(){
+
+    public function reset()
+    {
         return view('auth.reset-password');
     }
+
     public function resetSubmit(Request $request)
     {
         $request->validate([

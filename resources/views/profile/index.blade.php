@@ -4,11 +4,14 @@
     <div class="mt-16 flex items-center justify-center p-6">
         <div class="w-[70%] overflow-hidden">
 
-            <!-- Profile View Container -->
             <div class="bg-white shadow-sm rounded-xl p-8 sm:p-12">
 
                 <!-- Title -->
                 <h1 class="text-2xl font-semibold text-purple-600 dark:text-blue-700 mb-8">My Profile</h1>
+
+                <div class="flex justify-center mb-8">
+                    <img src="{{ asset(Auth::user()->profile_pic) }}" alt="Profile Picture" class="w-32 h-32 rounded-full object-cover">
+                </div>
 
                 <!-- Profile Details -->
                 <div class="grid grid-cols-2 gap-6 text-gray-700 dark:text-gray-300 text-base">

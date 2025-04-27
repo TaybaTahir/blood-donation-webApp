@@ -23,6 +23,7 @@ return new class extends Migration
             $table->float('weight'); // Weight in kg
             $table->string('blood_group');
             $table->integer('role');
+            $table->string('profile_pic');
             $table->timestamps();
         });
 

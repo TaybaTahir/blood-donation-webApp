@@ -145,7 +145,7 @@
                                         d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
                                     ></path>
                                 </svg>
-                                <span class="text-purple-600 hover:underline text-purple-700">Update Profile</span>
+                                <span class="text-purple-600 hover:underline text-purple-700">Profile</span>
                             </a>
                         </li>
                         <li class="flex">

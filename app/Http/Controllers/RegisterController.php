@@ -46,12 +46,15 @@ class RegisterController extends Controller
         // Assign role based on the role input
         switch ($request->input('role')) {
             case '0':
+                $user->role = 'Admin';
                 $user->assignRole('Admin');
                 break;
             case '1':
+                $user->role = 'Donor';
                 $user->assignRole('Donor');
                 break;
             case '2':
+                $user->role = 'Recipient';
                 $user->assignRole('Recipient');
                 break;
         }
@@ -70,7 +73,7 @@ class RegisterController extends Controller
 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate(); // Regenerate session for security
-            
+
             return redirect()->intended('/home'); // Redirect to intended URL or home
         }
 

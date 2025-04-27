@@ -54,7 +54,7 @@ class PermissionsDemoSeeder extends Seeder
             [
                 'name' => 'Admin',
                 'password' => Hash::make('admin1234'),
-                'address' => 'Admin Address',
+                'address' => 'Rehman Street,Gujranwala',
                 'contact_no' => '1234567890',
                 'dob' => '1990-01-01',
                 'weight' => 70,

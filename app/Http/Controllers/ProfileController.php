@@ -37,14 +37,10 @@ class ProfileController extends Controller
         $user->gender = $request->gender;
         $user->address = $request->address;
 
-        // If a profile picture is uploaded, handle the upload
         if ($request->hasFile('profile_pic')) {
-            // Check if user already has a profile picture and the file actually exists
             if ($user->profile_pic && file_exists(public_path($user->profile_pic))) {
-                unlink(public_path($user->profile_pic)); // delete old image
+                unlink(public_path($user->profile_pic));
             }
-
-            // Save the new profile picture
             $file = $request->file('profile_pic');
             $filename = time() . '.' . $file->getClientOriginalExtension();
             $file->move(public_path('uploads/profile_pictures'), $filename);

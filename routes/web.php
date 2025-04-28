@@ -25,12 +25,17 @@ Route::post('logout', [RegisterController::class, 'logout'])->name('logout');
 Route::get('/home', [DashboardController::class, 'index'])->name('home');
 
 // Donor related
-Route::get('/donor', [DonorController::class, 'index']);
-Route::get('/edit-donor', [DonorController::class, 'edit']);  // changed
+Route::get('/donor', [DonorController::class, 'index'])->name('donor');
+Route::get('/donor/{id}/edit', [DonorController::class, 'edit'])->name('donor.edit');
+Route::put('/donor/{id}', [DonorController::class, 'update'])->name('donor.update');
+Route::delete('/donor/{id}',[DonorController::class,'destroy'])->name('donor.destroy');
 
 // Recipient related
-Route::get('/recipient', [RecipientController::class, 'index']);
-Route::get('/edit-recipient', [RecipientController::class, 'edit']);  // changed
+Route::get('/recipient', [RecipientController::class, 'index'])->name('recipient');
+Route::get('/recipient/{id}/edit', [RecipientController::class, 'edit'])->name('recipient.edit');
+Route::put('/recipient/{id}', [RecipientController::class, 'update'])->name('recipient.update');
+Route::delete('/recipient/{id}', [RecipientController::class, 'destroy'])->name('recipient.destroy');
+Route::get('/findDonors', [RecipientController::class, 'findDonors'])->name('recipients.findDonors');
 
 // Roles related
 Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');
@@ -38,7 +43,7 @@ Route::put('/roles', [RoleController::class, 'updatePermissions'])->name('roles.
 
 //Profile
 Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
-Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('edit');
+Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');
 Route::put('/profile', [ProfileController::class, 'update'])->name('profile.update');
 
 //faq
@@ -48,9 +53,6 @@ Route::get('/faq', [FaqController::class, 'index'])->name('faq.index');
 Route::get('/types', [BloodTypeController::class, 'index'])->name('types.index');
 
 
-Route::get('/findDonors', function () {
-    return view('findDonors');
-});
 Route::get('/request', function () {
     return view('request');
 });

@@ -1,10 +1,10 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="mt-16 flex items-center justify-center p-6">
-        <div class="w-[70%] overflow-hidden">
+    <div class="mt-8 flex items-center justify-center p-6">
+        <div class="bg-gray-100 py-10">
 
-            <div class="bg-white shadow-sm rounded-xl p-8 sm:p-12">
+            <div class="mx-8 mb-5 px-6 bg-white shadow-sm p-6 rounded-xl">
 
                 <!-- Title -->
                 <h1 class="text-2xl font-semibold text-purple-600 dark:text-blue-700 mb-8">My Profile</h1>
@@ -34,7 +34,7 @@
 
                 <!-- Buttons -->
                 <div class="flex justify-end mt-10 space-x-4">
-                    <a href="{{ route('edit') }}"
+                    <a href="{{ route('profile.edit') }}"
                        class="px-6 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-400">
                         Edit
                     </a>

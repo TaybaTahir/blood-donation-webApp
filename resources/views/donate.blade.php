@@ -2,11 +2,11 @@
 
 @section('content')
 
-    <div class="min-h-screen flex items-center justify-center p-6">
-        <div class="w-full overflow-hidden">
+    <div class="mt-8 flex items-center justify-center p-6">
+        <div class="w-[70%] overflow-hidden">
 
             <!-- Form Container -->
-            <div class="bg-white shadow-sm rounded-xl p-8 sm:p-12">
+            <div class="bg-white shadow-xl border rounded-xl p-8 sm:p-12">
 
                 <!-- Title -->
                 <h1 class="text-2xl font-semibold text-purple-600 dark:text-blue-700 mb-4">Donate Now</h1>
@@ -26,7 +26,7 @@
                         <!-- Full Name -->
                         <div class="mb-3">
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Name</label>
-                            <input type="text" name="name" placeholder="Tayba" required value="{{ old('name') }}"
+                            <input type="text" name="name" placeholder="Tayba" required value="{{ old('name', Auth::user()->name) }}"
                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" />
                             <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('name') }}</span>
                         </div>
@@ -34,7 +34,7 @@
                         <!-- Email -->
                         <div class="mb-3">
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Email</label>
-                            <input type="email" name="email" placeholder="abc@gmail.com" required value="{{ old('email') }}"
+                            <input type="email" name="email" placeholder="abc@gmail.com" required value="{{ old('email', Auth::user()->email) }}"
                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" />
                             <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('email') }}</span>
                         </div>
@@ -42,7 +42,7 @@
                         <!-- Phone Number -->
                         <div class="mb-3">
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Phone Number</label>
-                            <input type="tel" name="phone" placeholder="03000000000" required value="{{ old('phone') }}"
+                            <input type="tel" name="phone" placeholder="03000000000" required value="{{ old('contact_no', Auth::user()->contact_no) }}"
                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" />
                             <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('phone') }}</span>
                         </div>
@@ -53,9 +53,14 @@
                             <select name="blood_type" required
                                     class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple">
                                 <option value="">Select Blood Type</option>
-                                @foreach(['A+', 'A-', 'B+', 'B-', 'O+', 'O-', 'AB+', 'AB-'] as $type)
-                                    <option value="{{ $type }}" {{ old('blood_type') == $type ? 'selected' : '' }}>{{ $type }}</option>
-                                @endforeach
+                                    <option value="A+" {{ old('blood_group', Auth::user()->blood_group) == 'A+' ? 'selected' : '' }}>A+</option>
+                                    <option value="A-" {{ old('blood_group', Auth::user()->blood_group) == 'A-' ? 'selected' : '' }}>A-</option>
+                                    <option value="B+" {{ old('blood_group', Auth::user()->blood_group) == 'B+' ? 'selected' : '' }}>B+</option>
+                                    <option value="B-" {{ old('blood_group', Auth::user()->blood_group) == 'B-' ? 'selected' : '' }}>B-</option>
+                                    <option value="O+" {{ old('blood_group', Auth::user()->blood_group) == 'O+' ? 'selected' : '' }}>O+</option>
+                                    <option value="O-" {{ old('blood_group', Auth::user()->blood_group) == 'O-' ? 'selected' : '' }}>O-</option>
+                                    <option value="AB+" {{ old('blood_group', Auth::user()->blood_group) == 'AB+' ? 'selected' : '' }}>AB+</option>
+                                    <option value="AB-" {{ old('blood_group', Auth::user()->blood_group) == 'AB-' ? 'selected' : '' }}>AB-</option>
                             </select>
                             <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('blood_type') }}</span>
                         </div>

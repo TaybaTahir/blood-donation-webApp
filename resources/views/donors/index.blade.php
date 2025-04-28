@@ -15,6 +15,7 @@
                     <th class="px-4 py-3">Address</th>
                     <th class="px-4 py-3">Contact No.</th>
                     <th class="px-4 py-3">Email</th>
+                    <th class="px-4 py-3">Last Donation</th>
                     <th class="px-4 py-3">Actions</th>
                 </tr>
                 </thead>
@@ -61,10 +62,15 @@
                                 <h2>{{$donor->email}}</h2>
                             </div>
                         </td>
+                            <td class="px-4 py-3">
+                                <div class="flex items-center text-sm">
+                                    <h2>{{ $donor->last_donation_date ?? 'N/A' }}</h2>
+                                </div>
+                            </td>
                         <td class="px-4 py-3">
                             <div class="flex items-center space-x-2 text-sm">
                                 <a
-                                    href="/edit"
+                                    href="{{ route('donor.edit', $donor->id)}}"
                                     class="flex items-center justify-between px-2 py-2 text-sm font-medium leading-5 text-purple-600 rounded-lg dark:text-gray-400 focus:outline-none focus:shadow-outline-gray"
                                     aria-label="Edit"
                                 >
@@ -79,38 +85,28 @@
                                         ></path>
                                     </svg>
                                 </a>
-
-                                <button
-                                    x-data="{ isVisible: true }"
-                                    @click="isVisible = !isVisible"
-                                    class="flex items-center justify-between px-2 py-2 text-sm font-medium leading-5 text-purple-600 rounded-lg dark:text-gray-400 focus:outline-none focus:shadow-outline-gray"
-                                    aria-label="Toggle Visibility"
-                                >
-                                    <svg
-                                        x-show="isVisible"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        height="24px"
-                                        width="24px"
-                                        fill="currentColor"
-                                        viewBox="0 -960 960 960"
+                                <form action="{{ route('donor.destroy', $donor->id) }}" method="POST">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button
+                                        type="submit"
+                                        class="flex items-center justify-between px-2 py-2 text-sm font-medium leading-5 text-purple-600 rounded-lg dark:text-gray-400 focus:outline-none focus:shadow-outline-gray"
+                                        aria-label="Delete"
                                     >
-                                        <path
-                                            d="M480-320q75 0 127.5-52.5T660-500q0-75-52.5-127.5T480-680q-75 0-127.5 52.5T300-500q0 75 52.5 127.5T480-320Zm0-72q-45 0-76.5-31.5T372-500q0-45 31.5-76.5T480-608q45 0 76.5 31.5T588-500q0 45-31.5 76.5T480-392Zm0 192q-146 0-266-81.5T40-500q54-137 174-218.5T480-800q146 0 266 81.5T920-500q-54 137-174 218.5T480-200Zm0-300Zm0 220q113 0 207.5-59.5T832-500q-50-101-144.5-160.5T480-720q-113 0-207.5 59.5T128-500q50 101 144.5 160.5T480-280Z"
-                                        />
-                                    </svg>
-                                    <svg
-                                        x-show="!isVisible"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                        height="24px"
-                                        width="24px"
-                                        fill="currentColor"
-                                        viewBox="0 -960 960 960"
-                                    >
-                                        <path
-                                            d="m644-428-58-58q9-47-27-88t-93-32l-58-58q17-8 34.5-12t37.5-4q75 0 127.5 52.5T660-500q0 20-4 37.5T644-428Zm128 126-58-56q38-29 67.5-63.5T832-500q-50-101-143.5-160.5T480-720q-29 0-57 4t-55 12l-62-62q41-17 84-25.5t90-8.5q151 0 269 83.5T920-500q-23 59-60.5 109.5T772-302Zm20 246L624-222q-35 11-70.5 16.5T480-200q-151 0-269-83.5T40-500q21-53 53-98.5t73-81.5L56-792l56-56 736 736-56 56ZM222-624q-29 26-53 57t-41 67q50 101 143.5 160.5T480-280q20 0 39-2.5t39-5.5l-36-38q-11 3-21 4.5t-21 1.5q-75 0-127.5-52.5T300-500q0-11 1.5-21t4.5-21l-84-82Zm319 93Zm-151 75Z"
-                                        />
-                                    </svg>
-                                </button>
+                                        <svg
+                                            class="w-5 h-5"
+                                            aria-hidden="true"
+                                            fill="currentColor"
+                                            viewBox="0 0 20 20"
+                                        >
+                                            <path
+                                                fill-rule="evenodd"
+                                                d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z"
+                                                clip-rule="evenodd"
+                                            ></path>
+                                        </svg>
+                                    </button>
+                                </form>
                             </div>
                         </td>
                     </tr>

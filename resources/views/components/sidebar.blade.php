@@ -89,7 +89,7 @@
         <li class="relative px-6 py-6">
             <a
                 class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
-                href="/findDonors"
+                href="{{route('recipients.findDonors')}}"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
                      class=" fill-purple-500">
@@ -237,7 +237,7 @@
         <li class="relative px-6 py-6">
             <a
                 class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
-                href="/findDonors"
+                href="{{route('recipients.findDonors')}}"
             >
                 <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
                      class=" fill-purple-500">

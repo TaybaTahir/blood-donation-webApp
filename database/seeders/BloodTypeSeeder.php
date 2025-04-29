@@ -14,7 +14,7 @@ class BloodTypeSeeder extends Seeder
         BloodType::insert([
             [
                 'type' => 'A+',
-                'image' => 'a.png',
+                'image' => 'Group a.png',
                 'info' => json_encode([
                     'Second most common blood type (after O+)',
                     'Found in about 30-35% of the global population',
@@ -24,7 +24,7 @@ class BloodTypeSeeder extends Seeder
             ],
             [
                 'type' => 'B+',
-                'image' => 'b.png',
+                'image' => 'Group b.png',
                 'info' => json_encode([
                     'Third most common blood type globally',
                     'Can receive blood from B+, B-, O+, and O-',
@@ -33,7 +33,7 @@ class BloodTypeSeeder extends Seeder
             ],
             [
                 'type' => 'O+',
-                'image' => 'o.png',
+                'image' => 'Group o.png',
                 'info' => json_encode([
                     'Most common blood type worldwide',
                     'Can receive blood from O+ and O-',
@@ -42,7 +42,7 @@ class BloodTypeSeeder extends Seeder
             ],
             [
                 'type' => 'AB+',
-                'image' => 'ab.png',
+                'image' => 'Group ab.png',
                 'info' => json_encode([
                     'Known as the universal plasma donor',
                     'Can receive blood from all blood types',
@@ -51,7 +51,7 @@ class BloodTypeSeeder extends Seeder
             ],
             [
                 'type' => 'A-',
-                'image' => 'a-.png',
+                'image' => 'Group a-.png',
                 'info' => json_encode([
                     'Rare blood type',
                     'Can receive blood from A- and O-',
@@ -60,7 +60,7 @@ class BloodTypeSeeder extends Seeder
             ],
             [
                 'type' => 'B-',
-                'image' => 'b-.png',
+                'image' => 'Group b-.png',
                 'info' => json_encode([
                     'Rare blood type',
                     'Can receive blood from B- and O-',
@@ -69,7 +69,7 @@ class BloodTypeSeeder extends Seeder
             ],
             [
                 'type' => 'O-',
-                'image' => 'o-.png',
+                'image' => 'Group o-.png',
                 'info' => json_encode([
                     'Universal blood donor',
                     'Can donate to all blood types',
@@ -78,7 +78,7 @@ class BloodTypeSeeder extends Seeder
             ],
             [
                 'type' => 'AB-',
-                'image' => 'ab-.png',
+                'image' => 'Group ab-.png',
                 'info' => json_encode([
                     'Rarest blood type (less than 1% of population)',
                     'Can receive from AB-, A-, B-, and O-',

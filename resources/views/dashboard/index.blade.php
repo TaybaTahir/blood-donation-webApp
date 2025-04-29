@@ -95,9 +95,39 @@
             </div>
         </div>
     @elseif(Auth::user() && Auth::user()->role == '1')
-        <div>
-            <h1>Hello Donor</h1>
+        <div class="mt-16 flex items-center justify-center bg-gray-50">
+            <div class="bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center space-x-4">
+                <div>
+                    <h2 class="text-xl font-semibold text-purple-800 text-center">Welcome, {{ Auth::user()->name }} </h2>
+                    <p class="text-sm text-gray-700 italic mt-1 text-center">"One donation can save up to 3 lives! Donate Now to save lives "</p>
+                </div>
+            </div>
         </div>
+        <div
+            class="mt-16 ml-4 w-[97%] overflow-hidden shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+            <div class="w-full mr-4">
+                <table class="w-full whitespace-no-wrap">
+                    <thead>
+                    <tr class="text-xs font-semibold tracking-wide text-left  text-white bg-purple-600  uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
+                        <th class="px-4 py-3">Name</th>
+                        <th class="px-4 py-3">DOB</th>
+                        <th class="px-4 py-3">Gender</th>
+                        <th class="px-4 py-3">Weight</th>
+                        <th class="px-4 py-3">Blood Group</th>
+                        <th class="px-4 py-3">Address</th>
+                        <th class="px-4 py-3">Contact No.</th>
+                        <th class="px-4 py-3">Email</th>
+                        <th class="px-4 py-3">Last Donation</th>
+                        <th class="px-4 py-3">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+
     @elseif(Auth::user() && Auth::user()->role == '2')
         <div>
             <h1>Hello Recipient</h1>

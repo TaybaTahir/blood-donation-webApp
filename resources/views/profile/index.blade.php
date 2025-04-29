@@ -2,9 +2,9 @@
 
 @section('content')
     <div class="mt-8 flex items-center justify-center p-6">
-        <div class="bg-gray-100 py-10">
+        <div class="p-[2px] bg-gradient-to-r from-purple-300 via-pink-400 to-purple-600 rounded-2xl shadow-lg lg:w-1/2">
 
-            <div class="mx-8 mb-5 px-6 bg-white shadow-sm p-6 rounded-xl">
+            <div class="bg-white rounded-2xl p-6 w-full">
 
                 <!-- Title -->
                 <h1 class="text-2xl font-semibold text-purple-600 dark:text-blue-700 mb-8">My Profile</h1>
@@ -38,6 +38,11 @@
                        class="px-6 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-400">
                         Edit
                     </a>
+                    <button
+                        onclick="window.location.href='/home'"
+                        type="reset" class="w-20 md:w-auto px-4 py-2 text-sm font-medium text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:ring-2 focus:ring-purple-400">
+                        Cancel
+                    </button>
                 </div>
 
             </div>

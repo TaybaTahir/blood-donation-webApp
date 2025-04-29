@@ -34,7 +34,7 @@ class RegisterController extends Controller
             'weight' => 'required|numeric',
             'gender' => 'required|in:Male,Female',
             'blood_group' => 'required',
-            'profile_pic' => 'nullable|image|mimes:jpeg,png,jpg', // max 2MB
+            'profile_pic' => 'nullable|image|mimes:jpeg,png,jpg',
         ]);
 
         $user = new User;

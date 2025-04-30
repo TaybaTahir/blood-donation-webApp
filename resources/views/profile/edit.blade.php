@@ -1,9 +1,9 @@
 @extends('layouts.app')
 @section('content')
     <div class="mt-8 flex items-center justify-center p-6">
-        <div class="w-[70%] py-10">
+        <div class="p-[2px] bg-gradient-to-r from-purple-300 via-pink-400 to-purple-600 rounded-2xl shadow-lg lg:w-1/2">
 
-            <div class="mx-8 mb-5 px-6 bg-white shadow-sm p-6 rounded-xl">
+            <div class="bg-white rounded-2xl p-6 w-full">
 
                 <h1 class="text-2xl font-semibold text-purple-600 dark:text-blue-700 mb-4">Edit Profile</h1>
 
@@ -12,9 +12,6 @@
                     @method('PUT')
 
                     <div class="w-full md:w-4/12">
-                        <label class="text-sm">
-                            <span class="text-gray-700 dark:text-gray-400">Profile Picture</span>
-                        </label>
                         <div class="flex justify-center items-center space-x-6">
                             <img src="{{ asset(Auth::user()->profile_pic) }}"
                                  alt="Profile Photo"

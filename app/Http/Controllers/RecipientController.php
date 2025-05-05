@@ -45,19 +45,20 @@ class RecipientController extends Controller
 
     public function findDonors(Request $request)
     {
-        $bloodGroup = $request->input('blood_group');
-        $address = $request->input('location');
+        $bloodGroup = $request->input('blood_group'); // Get selected blood group
+        $location = $request->input('location_id'); // Get selected location (city)
 
-        // Query the donors with the given filters
-        $donors = User::where('role', 1)  // Assuming 'role' 1 is for donors
+        // Query donors based on selected filters (blood group and location)
+        $donors = User::where('role', 1) // Assuming role 1 is for donors
         ->when($bloodGroup, function ($query, $bloodGroup) {
             return $query->where('blood_group', $bloodGroup);
         })
-            ->when($address, function ($query, $address) {
-                return $query->where('address', 'like', "%$address%");
+            ->when($location, function ($query, $location) {
+                return $query->where('location_id', $location); // Ensure this matches your database structure
             })
             ->get();
 
+        // Pass donors to the view
         return view('recipients.findDonors', compact('donors'));
     }
 

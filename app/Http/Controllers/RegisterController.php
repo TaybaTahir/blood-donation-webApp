@@ -31,10 +31,14 @@ class RegisterController extends Controller
             'address' => 'required',
             'contact_no' => 'required',
             'dob' => 'required|date',
-            'weight' => 'required|numeric',
             'gender' => 'required|in:Male,Female',
             'blood_group' => 'required',
+            'location_id' => 'required|exists:locations,id',
             'profile_pic' => 'nullable|image|mimes:jpeg,png,jpg',
+            'weight' => 'nullable|numeric',
+            'last_donation_date' => 'nullable|date',
+            'reason' => 'nullable|text|max:500'
+
         ]);
 
         $user = new User;
@@ -44,12 +48,20 @@ class RegisterController extends Controller
         $user->address = $request->input('address');
         $user->contact_no = $request->input('contact_no');
         $user->dob = $request->input('dob');
-        $user->weight = $request->input('weight');
         $user->gender = $request->input('gender');
         $user->blood_group = $request->input('blood_group');
         $user->role = $request->input('role');
+        $user->location_id = $request->input('location_id');
+        $user->latitude = $request->input('latitude');
+        $user->longitude = $request->input('longitude');
 
-        // Handle profile picture upload
+
+        if ($request->role == '1') {
+            $user->weight = $request->input('weight');
+            $user->last_donation_date = $request->input('last_donation_date');
+        } elseif ($request->role == '2') {
+            $user->reason = $request->input('reason');
+        }
         if ($request->hasFile('profile_pic')) {
             $file = $request->file('profile_pic');
             $filename = time() . '_' . $file->getClientOriginalName();
@@ -75,6 +87,7 @@ class RegisterController extends Controller
 
         return redirect()->route('login')->with('success', 'Registered Successfully.');
     }
+
     public function login()
     {
         return view('auth.login');

@@ -30,24 +30,16 @@
                     <label class="block mt-4 text-sm">
                         <span class="text-gray-700 dark:text-gray-400">City</span>
                         @php
-                            $cities = ['Abbottabad', 'Ahmadpur East', 'Attock', 'Bahawalnagar', 'Bahawalpur', 'Bannu', 'Battagram', 'Bhakkar',
-                            'Bhalwal', 'Burewala', 'Chakwal', 'Chaman', 'Charsadda', 'Chiniot', 'Dadu', 'Daska', 'Dera Ghazi Khan',
-                            'Dera Ismail Khan', 'Faisalabad', 'Gojra', 'Gujranwala', 'Gujrat', 'Gwadar', 'Hafizabad', 'Hangu',
-                            'Haripur', 'Hyderabad', 'Islamabad', 'Jacobabad', 'Jaranwala', 'Jhang', 'Jhelum', 'Kamoke', 'Karachi',
-                            'Kasur', 'Khanewal', 'Khanpur', 'Khairpur', 'Khushab', 'Kohat', 'Kotli', 'Lahore', 'Larkana', 'Layyah',
-                            'Lodhran', 'Mandi Bahauddin', 'Mansehra', 'Mardan', 'Mingora', 'Mirpur', 'Mirpur Khas', 'Multan',
-                            'Muzaffargarh', 'Muzaffarabad', 'Nawabshah', 'Nowshera', 'Okara', 'Pakpattan', 'Peshawar', 'Quetta',
-                            'Rahim Yar Khan', 'Rawalpindi', 'Sadiqabad', 'Sahiwal', 'Sargodha', 'Sheikhupura', 'Shikarpur',
-                            'Sialkot', 'Sukkur', 'Swabi', 'Swat', 'Tando Adam', 'Tando Allahyar', 'Toba Tek Singh', 'Vehari',
-                            'Wah Cantt', 'Zhob', 'Ziarat'];
+                            $cities = \App\Models\Location::all();
                         @endphp
-                        <select name="location"
+                        <select name="location_id"
                                 class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
                                 required>
                             <option value="">Select City</option>
                             @foreach($cities as $city)
-                                <option
-                                    value="{{ $city }}" {{ request('location') == $city ? 'selected' : '' }}>{{ $city }}</option>
+                                <option value="{{ $city->id }}" {{ old('location_id') == $city->id ? 'selected' : '' }} class="form-input block w-full mt-1 text-sm border-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" >
+                                    {{ $city->city }}
+                                </option>
                             @endforeach
                         </select>
                     </label>
@@ -63,7 +55,7 @@
             </form>
         </div>
 
-        @if(request('blood_group') && request('location'))
+        @if(request('blood_group') && request('location_id'))
             @if($donors->count() > 0)
                 <div class="w-full mt-8 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
                     <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Matching Donors</h2>

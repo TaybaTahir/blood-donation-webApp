@@ -1,8 +1,16 @@
 @include('components.header')
 
-<div class="min-h-screen p-6 bg-gray-100 flex items-center justify-center">
-    <div class="p-[2px] bg-gradient-to-r from-purple-300 via-pink-400 to-purple-600 rounded-2xl shadow-lg lg:w-1/2">
-        <div class="bg-white rounded-2xl p-6 w-full">
+<div class="min-h-screen bg-gray-100 flex items-center justify-center">
+    <div class="flex flex-col md:flex-row w-full m-4 max-w-6xl border border-black shadow-lg rounded-2xl overflow-hidden">
+
+        <!-- Image section -->
+        <div class="w-full md:w-4/12">
+            <img src="{{ asset('./assets/img/blood.jpg') }}" class="h-full w-full object-cover" alt="Blood Donation">
+        </div>
+
+        <!-- Form section -->
+        <div class="w-full md:w-8/12">
+            <div class="bg-white p-6 w-full h-full">
             <h1 class="mb-4 text-xl font-semibold text-purple-600 dark:text-gray-200">Login</h1>
             @include('components.errorMsg')
 

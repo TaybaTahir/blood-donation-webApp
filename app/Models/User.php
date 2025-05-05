@@ -30,7 +30,11 @@ class User extends Authenticatable
         'blood_group',
         'role',
         'profile_pic',
+        'location_id',
+        'last_donation_date',
+        'reason',
     ];
+
 
     /**
      * The attributes that should be hidden for serialization.
@@ -53,5 +57,9 @@ class User extends Authenticatable
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
         ];
+    }
+    public function location()
+    {
+        return $this->belongsTo(Location::class);
     }
 }

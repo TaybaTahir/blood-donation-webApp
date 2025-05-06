@@ -25,6 +25,9 @@ class DonorController extends Controller
             'blood_group' => 'required|string|max:5',
             'gender' => 'required|string|max:10',
             'address' => 'required|string|max:255',
+            'weight' => 'nullable|numeric',
+            'last_donation_date' => 'nullable|date',
+            'location_id' => 'required|exists:locations,id',
         ]);
 
         $donor = User::findOrFail($id);
@@ -35,6 +38,9 @@ class DonorController extends Controller
         $donor->blood_group = $request->blood_group;
         $donor->gender = $request->gender;
         $donor->address = $request->address;
+        $donor->weight = $request->weight;
+        $donor->last_donation_date = $request->last_donation_date;
+        $donor->location_id = $request->location_id;
 
         $donor->save();
 
@@ -44,9 +50,7 @@ class DonorController extends Controller
     public function destroy($id)
     {
         $donor = User::findOrFail($id);
-
-        $donor->donor_status = 'inactive';
-        $donor->save();
+        $donor->delete();
 
         return redirect()->route('donor')->with('success', 'Donor removed from the donor list.');
     }

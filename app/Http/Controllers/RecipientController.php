@@ -28,6 +28,8 @@ class RecipientController extends Controller
             'blood_group' => 'required|string|max:5',
             'gender' => 'required|string|max:10',
             'address' => 'required|string|max:255',
+            'location_id' => 'required|exists:locations,id',
+            'reason' => 'nullable|string'
         ]);
         $recipient = User::findOrFail($id);
 
@@ -37,6 +39,8 @@ class RecipientController extends Controller
         $recipient->blood_group = $request->blood_group;
         $recipient->gender = $request->gender;
         $recipient->address = $request->address;
+        $recipient->location_id = $request->location_id;
+        $recipient->reason = $request->reason;
 
         $recipient->save();
         return redirect()->route('recipient')->with('success', 'Recipient updated successfully!');

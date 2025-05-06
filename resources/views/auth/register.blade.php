@@ -163,7 +163,7 @@
                             <div>
                                 <label class="block text-sm">
                                     <span class="text-gray-700">Weight (kg)</span>
-                                    <input type="number" name="weight" required min="1"
+                                    <input type="number" name="weight" min="45"
                                            placeholder="40"
                                            class="form-input block w-full mt-1 text-sm border-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple"/>
                                 </label>
@@ -213,24 +213,36 @@
     document.addEventListener('DOMContentLoaded', function () {
         const roleSelect = document.getElementById('roleSelect');
         const donorFields = document.getElementById('donorFields');
-        const recipientFields = document.getElementById('recipientFields'); // if needed
+        const recipientFields = document.getElementById('recipientFields');
+
+        const weightInput = document.querySelector('input[name="weight"]');
+        const reasonTextarea = document.querySelector('textarea[name="reason"]');
 
         function toggleFields() {
             const role = roleSelect.value;
 
             if (role === "1") {
                 donorFields.classList.remove('hidden');
-                recipientFields.classList.add('hidden'); // hide recipient fields
+                recipientFields.classList.add('hidden');
+
+                weightInput.setAttribute('required', 'required');
+                reasonTextarea.removeAttribute('required');
             } else if (role === "2") {
                 recipientFields.classList.remove('hidden');
-                donorFields.classList.add('hidden'); // hide donor fields
+                donorFields.classList.add('hidden');
+
+                reasonTextarea.setAttribute('required', 'required');
+                weightInput.removeAttribute('required');
             } else {
                 donorFields.classList.add('hidden');
                 recipientFields.classList.add('hidden');
+
+                reasonTextarea.removeAttribute('required');
+                weightInput.removeAttribute('required');
             }
         }
-        toggleFields();
 
+        toggleFields();
         roleSelect.addEventListener('change', toggleFields);
     });
 </script>

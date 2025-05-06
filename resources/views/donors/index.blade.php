@@ -1,11 +1,11 @@
 @extends('layouts.app')
 @section('content')
     <div
-        class="mt-16 ml-4 w-[97%] overflow-hidden shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+        class="mt-16 ml-4 w-full shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
         <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Donors</h2>
-        <div class="w-full mr-4">
-            <table class="w-full whitespace-no-wrap">
-                <thead>
+        <div class="overflow-x-auto">
+            <table class="min-w-full text-sm">
+                <thead class="bg-purple-600 text-white sticky top-0 z-10">
                 <tr class="text-xs font-semibold tracking-wide text-left  text-white bg-purple-600  uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
                     <th class="px-4 py-3">Name</th>
                     <th class="px-4 py-3">DOB</th>
@@ -13,15 +13,18 @@
                     <th class="px-4 py-3">Weight</th>
                     <th class="px-4 py-3">Blood Group</th>
                     <th class="px-4 py-3">Address</th>
+                    <th class="px-4 py-3">City</th>
+                    <th class="px-4 py-3">Longitude</th>
+                    <th class="px-4 py-3">Latitude</th>
                     <th class="px-4 py-3">Contact No.</th>
                     <th class="px-4 py-3">Email</th>
                     <th class="px-4 py-3">Last Donation</th>
                     <th class="px-4 py-3">Actions</th>
                 </tr>
                 </thead>
-                    <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
-                    @foreach($donors as $donor)
-                        <tr class="text-gray-700 dark:text-gray-400">
+                <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
+                @foreach($donors as $donor)
+                    <tr class="text-gray-700 dark:text-gray-400">
                         <td class="px-4 py-3">
                             <div class="flex items-center text-sm">
                                 <h2>{{$donor->name}}</h2>
@@ -54,6 +57,21 @@
                         </td>
                         <td class="px-4 py-3">
                             <div class="flex items-center text-sm">
+                                <h2>{{$donor->location->city}}</h2>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="flex items-center text-sm">
+                                <h2>{{$donor->longitude}}</h2>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="flex items-center text-sm">
+                                <h2>{{$donor->latitude}}</h2>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            <div class="flex items-center text-sm">
                                 <h2>{{$donor->contact_no}}</h2>
                             </div>
                         </td>
@@ -62,11 +80,11 @@
                                 <h2>{{$donor->email}}</h2>
                             </div>
                         </td>
-                            <td class="px-4 py-3">
-                                <div class="flex items-center text-sm">
-                                    <h2>{{ $donor->last_donation_date ?? 'N/A' }}</h2>
-                                </div>
-                            </td>
+                        <td class="px-4 py-3">
+                            <div class="flex items-center text-sm">
+                                <h2>{{ $donor->last_donation_date ?? 'N/A' }}</h2>
+                            </div>
+                        </td>
                         <td class="px-4 py-3">
                             <div class="flex items-center space-x-2 text-sm">
                                 <a
@@ -110,8 +128,8 @@
                             </div>
                         </td>
                     </tr>
-                    @endforeach
-                    </tbody>
+                @endforeach
+                </tbody>
             </table>
         </div>
     </div>

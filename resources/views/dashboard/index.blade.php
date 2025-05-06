@@ -96,10 +96,13 @@
         </div>
     @elseif(Auth::user() && Auth::user()->role == '1')
         <div class="mt-16 flex items-center justify-center bg-gray-50">
-            <div class="bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center space-x-4">
+            <div
+                class="bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center space-x-4">
                 <div>
-                    <h2 class="text-xl font-semibold text-purple-800 text-center">Welcome, {{ Auth::user()->name }} </h2>
-                    <p class="text-sm text-gray-700 italic mt-1 text-center">"One donation can save up to 3 lives! Donate Now to save lives "</p>
+                    <h2 class="text-xl font-semibold text-purple-800 text-center">
+                        Welcome, {{ Auth::user()->name }} </h2>
+                    <p class="text-sm text-gray-700 italic mt-1 text-center">"One donation can save up to 3 lives!
+                        Donate Now to save lives "</p>
                 </div>
             </div>
         </div>
@@ -127,14 +130,17 @@
             </div>
         </div>
 
-
     @elseif(Auth::user() && Auth::user()->role == '2')
         <div class="mt-16 flex items-center justify-center bg-gray-50">
-            <div class="bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center space-x-4">
-
-                <                <div>
-                        <h2 class="text-xl font-semibold text-purple-800 text-center">Welcome, {{ Auth::user()->name }} </h2>
-                        <p class="text-sm text-gray-700 italic mt-1 text-center">"One donation can save up to 3 lives! Donate Now to save lives "</p>/div>
+            <div
+                class="bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex
+                items-center space-x-4">
+                <div>
+                    <h2 class="text-xl font-semibold text-purple-800 text-center">
+                        Welcome, {{ Auth::user()->name }} </h2>
+                    <p class="text-sm text-gray-700 italic mt-1 text-center">"One donation can save up to 3 lives!
+                        Donate Now to save lives "</p>
+                </div>
             </div>
         </div>
 

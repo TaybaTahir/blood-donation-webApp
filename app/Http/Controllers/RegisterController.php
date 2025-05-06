@@ -51,6 +51,7 @@ class RegisterController extends Controller
         $user->longitude = $request->input('longitude');
 
 
+
         if ($request->role == '1') {
             $user->weight = $request->input('weight');
             $user->last_donation_date = $request->input('last_donation_date');

@@ -26,6 +26,9 @@ class ProfileController extends Controller
             'gender' => 'required|string|max:10',
             'address' => 'required|string|max:255',
             'profile_pic' => 'nullable|image|mimes:jpeg,png,jpg',
+            'weight' => 'nullable|numeric',
+            'last_donation_date' => 'nullable|date',
+            'location_id' => 'required|exists:locations,id',
         ]);
 
         $user = auth()->user();
@@ -36,6 +39,9 @@ class ProfileController extends Controller
         $user->blood_group = $request->blood_group;
         $user->gender = $request->gender;
         $user->address = $request->address;
+        $user->location_id = $request->input('location_id');
+        $user->last_donation_date = $request->input('last_donation_date');
+        $user->weight = $request->input('weight');
 
         if ($request->hasFile('profile_pic')) {
             if ($user->profile_pic && file_exists(public_path($user->profile_pic))) {

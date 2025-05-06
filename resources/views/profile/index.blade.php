@@ -30,6 +30,11 @@
 
                     <div><span class="font-semibold">Address:</span> <p class="inline">{{ Auth::user()->address}}</p></div>
 
+                    <div><span class="font-semibold">City:</span> <p class="inline">{{ Auth::user()->location?->city ?? 'N/A' }}</p></div>
+                    @if(in_array(Auth::user()->role, ['1', '0']))
+                    <div><span class="font-semibold">Last Donation Date:</span> <p class="inline">{{ Auth::user()->last_donation_date?? 'N/A'}}</p></div>
+                    <div><span class="font-semibold">Weight:</span> <p class="inline">{{ Auth::user()->weight?? 'N/A'}}</p></div>
+                    @endif
                 </div>
 
                 <!-- Buttons -->

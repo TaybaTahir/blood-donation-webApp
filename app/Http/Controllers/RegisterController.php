@@ -3,16 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
-use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 
-// Correct import
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Str;
-use App\Mail\ForgotPasswordMail;
+
 
 class RegisterController extends Controller
 {
@@ -37,7 +32,7 @@ class RegisterController extends Controller
             'profile_pic' => 'nullable|image|mimes:jpeg,png,jpg',
             'weight' => 'nullable|numeric',
             'last_donation_date' => 'nullable|date',
-            'reason' => 'nullable|text|max:500'
+            'reason' => 'nullable|string'
 
         ]);
 
@@ -69,10 +64,8 @@ class RegisterController extends Controller
             $user->profile_pic = 'uploads/profile_pictures/' . $filename;
         }
 
-        // Save user before assigning role
         $user->save();
 
-        // Assign role based on the role input
         switch ($request->input('role')) {
             case '0':
                 $user->assignRole('Admin');
@@ -129,36 +122,5 @@ class RegisterController extends Controller
     public function reset()
     {
         return view('auth.reset-password');
-    }
-
-    public function resetSubmit(Request $request)
-    {
-        $request->validate([
-            'email' => 'required|email|exists:users,email',
-            'password' => 'required|confirmed|min:8',
-            'token' => 'required|exists:password_resets_tokens,token', // Ensure the token is valid
-        ]);
-
-        // Find the user by email
-        $user = User::where('email', $request->email)->first();
-
-        // Check if the token is valid
-        $tokenData = DB::table('password_resets_tokens')
-            ->where('email', $request->email)
-            ->where('token', $request->token)
-            ->first();
-
-        if (!$tokenData) {
-            return back()->withErrors(['token' => 'Invalid token or token has expired.']);
-        }
-
-        // Update the user's password
-        $user->password = Hash::make($request->password);
-        $user->save();
-
-        // Delete the token after using it
-        DB::table('password_resets_tokens')->where('email', $request->email)->delete();
-
-        return redirect()->route('login')->with('success', 'Your password has been successfully reset.');
     }
 }

@@ -4,6 +4,15 @@
     <div class="mt-16 mx-4 mb-2 p-6 w-[97%] overflow-hidden shadow-sm bg-white rounded-xl">
         <div class="w-full lg:w-1/2 px-4 sm:px-12">
             <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Find Donors</h2>
+            <!-- Location (Map) -->
+            <div class="w-full md:w-1/3">
+                <label class="block mt-4 text-sm">
+                    <span class="text-gray-700 dark:text-gray-400">Current Location</span>
+                </label>
+                <!-- Map Container -->
+                <div id="map" style="height: 400px; width: 100%;"></div>
+            </div>
+
             <form action="{{ route('recipients.findDonors') }}" method="GET"
                   class="flex flex-col md:flex-row md:items-end gap-6 justify-center">
                 <div class="w-full md:w-4/12">
@@ -53,6 +62,36 @@
                     </button>
                 </div>
             </form>
+            <script>
+                document.addEventListener('DOMContentLoaded', function () {
+                    if (navigator.geolocation) {
+                        // Try to get the user's current location
+                        navigator.geolocation.getCurrentPosition(function(position) {
+                            const latitude = position.coords.latitude;
+                            const longitude = position.coords.longitude;
+
+                            // Initialize the map and set its view to the user's location
+                            const map = L.map('map').setView([latitude, longitude], 13);  // Set zoom level to 13
+
+                            // Add OpenStreetMap tile layer
+                            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                            }).addTo(map);
+
+                            // Add a marker at the user's location
+                            L.marker([latitude, longitude]).addTo(map)
+                                .bindPopup('You are here!')
+                                .openPopup();
+                        }, function(error) {
+                            // If there's an error, show an alert
+                            alert('Unable to retrieve your location. Please enable location services in your browser.');
+                        });
+                    } else {
+                        alert("Geolocation is not supported by this browser.");
+                    }
+                });
+            </script>
+
         </div>
 
         @if(request('blood_group') && request('location_id'))

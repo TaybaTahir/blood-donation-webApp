@@ -11,6 +11,8 @@
     <link rel="stylesheet" href="{{asset('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.css')}}"/>
     <script src="{{asset('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.js')}}" defer></script>
     <script src="{{asset('./assets/js/charts-lines.js')}}" defer></script>
+    <link rel="stylesheet" href="{{asset('https://unpkg.com/leaflet@1.7.1/dist/leaflet.css')}}" />
+    <script src="{{asset('https://unpkg.com/leaflet@1.7.1/dist/leaflet.js')}}"></script>
     <script src="{{asset('./assets/js/charts-pie.js')}}" defer></script>
     @vite('resources/css/app.css')
 </head>

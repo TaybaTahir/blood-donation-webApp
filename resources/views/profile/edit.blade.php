@@ -25,7 +25,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Name</label>
-                            <input type="text" name="name" placeholder="John Doe" required value="{{ old('name', Auth::user()->name) }}"
+                            <input type="text" name="name" placeholder="John Doe"  value="{{ old('name', Auth::user()->name) }}"
                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"/>
                             <span class="text-xs text-red-600 dark:text-red-400">{{$errors->first('name')}}</span>
                         </div>
@@ -33,17 +33,17 @@
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">DOB</label>
                             <input type="date" name="dob" value="{{ old('dob', Auth::user()->dob) }}"
-                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" required/>
+                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"/>
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Contact No.</label>
                             <input type="text" name="contact_no" value="{{ old('contact_no', Auth::user()->contact_no) }}"
-                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="03000000000" required/>
+                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="03000000000" />
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Blood Group</label>
                             <select name="blood_group"
-                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" required>
+                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" >
                                 <option value="A+" {{ old('blood_group', Auth::user()->blood_group) == 'A+' ? 'selected' : '' }}>A+</option>
                                 <option value="A-" {{ old('blood_group', Auth::user()->blood_group) == 'A-' ? 'selected' : '' }}>A-</option>
                                 <option value="B+" {{ old('blood_group', Auth::user()->blood_group) == 'B+' ? 'selected' : '' }}>B+</option>
@@ -58,7 +58,7 @@
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Gender</label>
                             <select name="gender"
-                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" required>
+                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" >
                                 <option value="Male" {{ old('gender', Auth::user()->gender) == 'Male' ? 'selected' : '' }}>Male</option>
                                 <option value="Female" {{ old('gender', Auth::user()->gender) == 'Female' ? 'selected' : '' }}>Female</option>
                             </select>
@@ -66,7 +66,7 @@
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Weight</label>
                             <input type="number" name="weight" value="{{ old('weight', Auth::User()->weight) }}"
-                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="123 Street, City" required>
+                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="123 Street, City">
                         </div>
                         <div class="w-full md:w-1/3">
                             <label class="block text-sm">
@@ -76,8 +76,7 @@
                                 @endphp
                                 <div class="relative">
                                     <select name="location_id"
-                                            class="block w-full mt-1 text-sm appearance-none dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input pr-10"
-                                            required>
+                                            class="block w-full mt-1 text-sm appearance-none dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input pr-10">
                                         <option value="">Select City</option>
                                         @foreach($cities as $city)
                                             <option value="{{ $city->id }}"
@@ -98,12 +97,12 @@
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Last Donation Date</label>
                             <input type="date" name="last_donation_date" value="{{ old('last_donation_date', Auth::user()->last_donation_date) }}"
-                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="123 Street, City" required>
+                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="123 Street, City">
                         </div>
                         <div class="col-span-2">
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Address</label>
                             <input type="text" name="address" value="{{ old('address', Auth::user()->address) }}"
-                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="123 Street, City" required>
+                                   class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="123 Street, City">
                         </div>
                     </div>
 

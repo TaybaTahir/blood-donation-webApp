@@ -62,8 +62,13 @@ class RecipientController extends Controller
             })
             ->get();
 
-        // Pass donors to the view
-        return view('recipients.findDonors', compact('donors'));
+        // Get latitude and longitude for the selected location (city)
+        $locationData = \App\Models\Location::find($location);
+        $latitude = $locationData ? $locationData->latitude : null;
+        $longitude = $locationData ? $locationData->longitude : null;
+
+        // Pass donors and location data to the view
+        return view('recipients.findDonors', compact('donors', 'latitude', 'longitude'));
     }
 
     public function destroy($id)

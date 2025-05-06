@@ -53,7 +53,8 @@
                         </select>
                     </label>
                 </div>
-
+                <input type="hidden" name="latitude" id="latitude">
+                <input type="hidden" name="longitude" id="longitude">
                 <!-- Search Button -->
                 <div class="w-full md:w-auto">
                     <button type="submit"
@@ -70,21 +71,16 @@
                             const latitude = position.coords.latitude;
                             const longitude = position.coords.longitude;
 
-                            // Initialize the map and set its view to the user's location
-                            const map = L.map('map').setView([latitude, longitude], 13);  // Set zoom level to 13
+                            // Fill the hidden fields in the form
+                            document.getElementById('latitude').value = latitude;
+                            document.getElementById('longitude').value = longitude;
 
-                            // Add OpenStreetMap tile layer
+                            // Show map
+                            const map = L.map('map').setView([latitude, longitude], 13);
                             L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                                attribution: '&copy; OpenStreetMap contributors'
                             }).addTo(map);
-
-                            // Add a marker at the user's location
-                            L.marker([latitude, longitude]).addTo(map)
-                                .bindPopup('You are here!')
-                                .openPopup();
-                        }, function(error) {
-                            // If there's an error, show an alert
-                            alert('Unable to retrieve your location. Please enable location services in your browser.');
+                            L.marker([latitude, longitude]).addTo(map).bindPopup('You are here!').openPopup();
                         });
                     } else {
                         alert("Geolocation is not supported by this browser.");
@@ -93,7 +89,6 @@
             </script>
 
         </div>
-
         @if(request('blood_group') && request('location_id'))
             @if($donors->count() > 0)
                 <div class="w-full mt-8 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">

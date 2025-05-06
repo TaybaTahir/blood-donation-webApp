@@ -49,26 +49,30 @@ class RecipientController extends Controller
 
     public function findDonors(Request $request)
     {
-        $bloodGroup = $request->input('blood_group'); // Get selected blood group
-        $location = $request->input('location_id'); // Get selected location (city)
+        $bloodGroup = $request->input('blood_group');
+        $latitude = $request->input('latitude');
+        $longitude = $request->input('longitude');
+        $radius = 10; // 10 KM
 
-        // Query donors based on selected filters (blood group and location)
-        $donors = User::where('role', 1) // Assuming role 1 is for donors
-        ->when($bloodGroup, function ($query, $bloodGroup) {
-            return $query->where('blood_group', $bloodGroup);
-        })
-            ->when($location, function ($query, $location) {
-                return $query->where('location_id', $location); // Ensure this matches your database structure
-            })
-            ->get();
+        $query = User::where('role', 1)
+            ->where('blood_group', $bloodGroup);
 
-        // Get latitude and longitude for the selected location (city)
-        $locationData = \App\Models\Location::find($location);
-        $latitude = $locationData ? $locationData->latitude : null;
-        $longitude = $locationData ? $locationData->longitude : null;
+        if ($latitude && $longitude) {
+            $haversine = "(6371 * acos(cos(radians($latitude))
+                      * cos(radians(latitude))
+                      * cos(radians(longitude) - radians($longitude))
+                      + sin(radians($latitude))
+                      * sin(radians(latitude))))";
 
-        // Pass donors and location data to the view
-        return view('recipients.findDonors', compact('donors', 'latitude', 'longitude'));
+            $query->select('*')
+                ->selectRaw("$haversine AS distance")
+                ->having('distance', '<=', $radius)
+                ->orderBy('distance');
+        }
+
+        $donors = $query->get();
+
+        return view('recipients.findDonors', compact('donors'));
     }
 
     public function destroy($id)

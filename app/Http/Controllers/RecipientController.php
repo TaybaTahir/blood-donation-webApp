@@ -52,29 +52,33 @@ class RecipientController extends Controller
         $bloodGroup = $request->input('blood_group');
         $latitude = $request->input('latitude');
         $longitude = $request->input('longitude');
-        $radius = 10; // 10 KM
+        $radius = 20; // in KM
 
-        $query = User::where('role', 1)
-            ->where('blood_group', $bloodGroup);
+        $query = User::where('role', 1);
+
+        if ($bloodGroup) {
+            $query->where('blood_group', $bloodGroup);
+        }
 
         if ($latitude && $longitude) {
-            $haversine = "(6371 * acos(cos(radians($latitude))
-                      * cos(radians(latitude))
-                      * cos(radians(longitude) - radians($longitude))
-                      + sin(radians($latitude))
-                      * sin(radians(latitude))))";
+            $haversine = "(6371 * acos(
+                cos(radians(?)) *
+                cos(radians(latitude)) *
+                cos(radians(longitude) - radians(?)) +
+                sin(radians(?)) *
+                sin(radians(latitude))
+            ))";
 
             $query->select('*')
-                ->selectRaw("$haversine AS distance")
+                ->selectRaw("$haversine AS distance", [$latitude, $longitude, $latitude])
                 ->having('distance', '<=', $radius)
                 ->orderBy('distance');
         }
 
         $donors = $query->get();
 
-        return view('recipients.findDonors', compact('donors'));
+        return view('recipients.findDonors', compact('donors', 'latitude', 'longitude', 'bloodGroup'));
     }
-
     public function destroy($id)
     {
         $recipient = User::findOrFail($id);

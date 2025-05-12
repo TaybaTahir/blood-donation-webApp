@@ -11,7 +11,10 @@
     <link rel="stylesheet" href="{{asset('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.css')}}"/>
     <script src="{{asset('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.js')}}" defer></script>
     <script src="{{asset('./assets/js/charts-lines.js')}}" defer></script>
-    <script async defer src="https://maps.googleapis.com/maps/api/js?AIzaSyBUk2EhK0RwhmOMdFo_WEiimP_P7Vo2kZg&callback=initMap"></script>
+    <!-- Leaflet CSS and JS -->
+    <link rel="stylesheet" href="{{asset('https://unpkg.com/leaflet/dist/leaflet.css')}}" />
+    <script src="{{asset('https://unpkg.com/leaflet/dist/leaflet.js')}}"></script>
+
     @vite('resources/css/app.css')
 </head>
 <body>

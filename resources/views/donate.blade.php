@@ -101,7 +101,7 @@
                         <!-- Last Donation Date -->
                         <div class="mb-3">
                             <label
-                                class="block text-sm font-medium text-gray-700 dark:text-gray-400">Last Donation Date (optional)</label>
+                                class="block text-sm font-medium text-gray-700 dark:text-gray-400">Last Donation Date</label>
                             <input type="date" name="last_donation_date" value="{{ old('last_donation_date') }}"
                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple">
                         </div>

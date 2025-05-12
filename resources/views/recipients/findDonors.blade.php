@@ -65,7 +65,7 @@
                                 </thead>
                                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
                                 @foreach($donors as $donor)
-                                    <tr class="text-gray-700 dark:text-gray-400">
+                                    <tr class="text-gray-700 dark:text-gray-400" >
                                         <td class="px-4 py-3">{{ $donor->name }}</td>
                                         <td class="px-4 py-3">{{ $donor->blood_group }}</td>
                                         <td class="px-4 py-3">{{ number_format($donor->distance ?? 0, 2) }} km</td>
@@ -86,11 +86,57 @@
             @endif
         </div>
     </div>
+{{--    ***********************************Map Using Google API**************************************--}}
+{{--    <script>--}}
+{{--            function initMap() {--}}
+{{--            var lat = parseFloat("{{ $latitude ?? '0' }}");--}}
+{{--            var lng = parseFloat("{{ $longitude ?? '0' }}");--}}
 
+{{--            if (!lat || !lng) {--}}
+{{--                if (navigator.geolocation) {--}}
+{{--                    navigator.geolocation.getCurrentPosition(function(position) {--}}
+{{--                        document.getElementById('latitude').value = position.coords.latitude;--}}
+{{--                        document.getElementById('longitude').value = position.coords.longitude;--}}
+{{--                        document.forms[0].submit();--}}
+{{--                    }, function() {--}}
+{{--                        alert("Location permission is required.");--}}
+{{--                    });--}}
+{{--                } else {--}}
+{{--                    alert("Geolocation not supported.");--}}
+{{--                }--}}
+{{--                return;--}}
+{{--            }--}}
+
+{{--            const map = new google.maps.Map(document.getElementById('map'), {--}}
+{{--                center: { lat: lat, lng: lng },--}}
+{{--                zoom: 13--}}
+{{--            });--}}
+
+{{--            const userMarker = new google.maps.Marker({--}}
+{{--                position: { lat: lat, lng: lng },--}}
+{{--                map: map,--}}
+{{--                title:"You are here",--}}
+{{--                icon: "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"--}}
+{{--            });--}}
+
+{{--            @foreach($donors as $donor)--}}
+{{--            new google.maps.Marker({--}}
+{{--                position: { lat: {{ $donor->latitude }}, lng: {{ $donor->longitude }} },--}}
+{{--                map: map,--}}
+{{--                title: "{{ $donor->name }} {{ $donor->blood_group }}",--}}
+{{--            });--}}
+{{--            @endforeach--}}
+{{--        }--}}
+
+{{--    </script>--}}
+
+
+
+{{--    **********************************Map Using Leaflet.js+OpenStreetMap***********************************--}}
     <script>
-            function initMap() {
-            var lat = parseFloat("{{ $latitude ?? '0' }}");
-            var lng = parseFloat("{{ $longitude ?? '0' }}");
+        document.addEventListener("DOMContentLoaded", function () {
+            var lat = parseFloat("{{ $latitude ?? 0 }}");
+            var lng = parseFloat("{{ $longitude ?? 0 }}");
 
             if (!lat || !lng) {
                 if (navigator.geolocation) {
@@ -107,25 +153,23 @@
                 return;
             }
 
-            const map = new google.maps.Map(document.getElementById('map'), {
-                center: { lat: lat, lng: lng },
-                zoom: 13
-            });
+            var map = L.map('map').setView([lat, lng], 13);
 
-            const userMarker = new google.maps.Marker({
-                position: { lat: lat, lng: lng },
-                map: map,
-                icon: "http://maps.google.com/mapfiles/ms/icons/blue-dot.png"
-            });
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            L.marker([lat, lng], {title: "You are here", color: 'coral'}).addTo(map)
+                .bindPopup("You are here")
+                .openPopup();
 
             @foreach($donors as $donor)
-            new google.maps.Marker({
-                position: { lat: {{ $donor->latitude }}, lng: {{ $donor->longitude }} },
-                map: map,
-                title: "{{ $donor->name }} {{ $donor->blood_group }}",
-            });
+            L.marker([{{ $donor->latitude }}, {{ $donor->longitude }}])
+                .addTo(map)
+                .bindPopup("<strong>{{ $donor->name }}</strong><br>{{ $donor->blood_group }}");
             @endforeach
-        }
-
+        });
     </script>
+
 @endsection

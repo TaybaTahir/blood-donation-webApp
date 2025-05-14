@@ -99,16 +99,20 @@
                 </span>
 
                                         <div class="mt-2 flex space-x-2">
-                                            <form action="{{ route('notification.accept', $notification->id) }}" method="POST">
+                                            <form action="{{ route('notification.accept', $notification->id) }}"
+                                                  method="POST">
                                                 @csrf
-                                                <button type="submit" class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-green-700">
+                                                <button type="submit"
+                                                        class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-green-700">
                                                     Accept
                                                 </button>
                                             </form>
 
-                                            <form action="{{ route('notification.reject', $notification->id) }}" method="POST">
+                                            <form action="{{ route('notification.reject', $notification->id) }}"
+                                                  method="POST">
                                                 @csrf
-                                                <button type="submit" class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">
+                                                <button type="submit"
+                                                        class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">
                                                     Reject
                                                 </button>
                                             </form>
@@ -119,7 +123,6 @@
                         @empty
                             <li class="px-2 py-1 text-sm text-gray-500">No new notifications</li>
                         @endforelse
-
 
 
                     </ul>

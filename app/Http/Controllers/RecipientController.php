@@ -89,7 +89,7 @@ class RecipientController extends Controller
     }
     public function showRequestForm(Request $request)
     {
-        // Handle showing the request form with donors selected
+
         $donorIds = $request->input('selected_donors');
 
         if (empty($donorIds)) {
@@ -118,7 +118,6 @@ class RecipientController extends Controller
 
         $recipient_id = auth()->user()->id;
 
-        // Create the blood request
         $bloodRequest = BloodRequest::create([
             'recipient_id' => $recipient_id,
             'name' => $validated['name'],
@@ -130,14 +129,11 @@ class RecipientController extends Controller
             'reason' => $validated['reason'],
         ]);
 
-        // Only attach donors if selected_donors are present
         if (!empty($validated['selected_donors'])) {
             $bloodRequest->donors()->attach($validated['selected_donors']);
 
-            // Fetch donor users
             $donors = User::whereIn('id', $validated['selected_donors'])->get();
 
-            // Notify each donor
             foreach ($donors as $donor) {
                 $donor->notify(new BloodRequestNotification($bloodRequest));
             }

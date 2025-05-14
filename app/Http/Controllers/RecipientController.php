@@ -4,7 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Http\Request;
-
+use App\Models\BloodRequest;
+use App\Notifications\BloodRequestNotification;
 class RecipientController extends Controller
 {
     public function index()
@@ -85,6 +86,57 @@ class RecipientController extends Controller
         $recipient->delete();
         return redirect()->route('recipient')->with('success', 'Recipient deleted successfully!');
     }
+    public function showRequestForm(Request $request)
+    {
+        // Handle showing the request form with donors selected
+        $donorIds = $request->input('selected_donors');
+
+        if (empty($donorIds)) {
+            return redirect()->back()->with('error', 'Please select at least one donor.');
+        }
+
+        return view('recipients.request_form', ['selectedDonorIds' => $donorIds]);
+    }
+
+    public function submitRequest(Request $request)
+    {
+        \Log::info('Request Data:', $request->all());
+
+        $validated = $request->validate([
+            'name' => 'required|string|max:255',
+            'contact_no' => 'required|string|max:20',
+            'blood_group' => 'required|string',
+            'needed_by' => 'required|date',
+            'urgency' => 'required|string',
+            'location' => 'required|string',
+            'reason' => 'required|string',
+            'confirmation' => 'accepted',
+            'selected_donors' => 'nullable|array', // Marked as nullable
+            'selected_donors.*' => 'exists:users,id',
+        ]);
+
+        $recipient_id = auth()->user()->id;
+
+        // Create the blood request
+        $bloodRequest = BloodRequest::create([
+            'recipient_id' => $recipient_id,
+            'name' => $validated['name'],
+            'contact_no' => $validated['contact_no'],
+            'blood_group' => $validated['blood_group'],
+            'needed_by' => $validated['needed_by'],
+            'urgency' => $validated['urgency'],
+            'location' => $validated['location'],
+            'reason' => $validated['reason'],
+        ]);
+
+        // Only attach donors if selected_donors are present
+        if (!empty($validated['selected_donors'])) {
+            $bloodRequest->donors()->attach($validated['selected_donors']);
+        }
+
+        return redirect()->route('recipients.findDonors')->with('success', 'Request submitted successfully.');
+    }
+
 
 
 }

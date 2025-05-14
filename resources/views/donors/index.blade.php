@@ -14,8 +14,6 @@
                     <th class="px-4 py-3">Blood Group</th>
                     <th class="px-4 py-3">Address</th>
                     <th class="px-4 py-3">City</th>
-                    <th class="px-4 py-3">Longitude</th>
-                    <th class="px-4 py-3">Latitude</th>
                     <th class="px-4 py-3">Contact No.</th>
                     <th class="px-4 py-3">Email</th>
                     <th class="px-4 py-3">Last Donation</th>
@@ -58,16 +56,6 @@
                         <td class="px-4 py-3">
                             <div class="flex items-center text-sm">
                                 <h2>{{$donor->location->city}}</h2>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3">
-                            <div class="flex items-center text-sm">
-                                <h2>{{$donor->longitude}}</h2>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3">
-                            <div class="flex items-center text-sm">
-                                <h2>{{$donor->latitude}}</h2>
                             </div>
                         </td>
                         <td class="px-4 py-3">

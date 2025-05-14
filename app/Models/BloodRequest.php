@@ -1,0 +1,31 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class BloodRequest extends Model
+{
+    protected $fillable = [
+        'recipient_id',
+        'blood_group',
+        'needed_by',
+        'urgency',
+        'reason',
+        'location',
+        'confirmation',
+    ];
+
+    // Donors attached to the request (many-to-many)
+    public function donors()
+    {
+        return $this->belongsToMany(User::class, 'blood_request_donor', 'request_id', 'donor_id');
+    }
+
+    // Optional: Who created the request
+    public function recipient()
+    {
+        return $this->belongsTo(User::class, 'recipient_id');
+    }
+
+}

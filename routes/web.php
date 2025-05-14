@@ -36,6 +36,13 @@ Route::get('/recipient/{id}/edit', [RecipientController::class, 'edit'])->name('
 Route::put('/recipient/{id}', [RecipientController::class, 'update'])->name('recipient.update');
 Route::delete('/recipient/{id}', [RecipientController::class, 'destroy'])->name('recipient.destroy');
 Route::get('/findDonors', [RecipientController::class, 'findDonors'])->name('recipients.findDonors');
+Route::get('/request-form', function () {
+    return view('recipients.request_form'); // Adjust the view name if needed
+})->name('recipients.requestForm');
+
+Route::post('/request-form', [RecipientController::class, 'showRequestForm'])->name('recipients.showRequestForm');
+Route::post('/request-blood', [RecipientController::class, 'submitRequest'])->name('recipients.submitRequest');
+
 
 // Roles related
 Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');

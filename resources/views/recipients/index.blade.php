@@ -12,8 +12,6 @@
                     <th class="px-4 py-3">Blood Group</th>
                     <th class="px-4 py-3">City</th>
                     <th class="px-4 py-3">Address</th>
-                    <th class="px-4 py-3">Longitude</th>
-                    <th class="px-4 py-3">Latitude</th>
                     <th class="px-4 py-3">Contact No.</th>
                     <th class="px-4 py-3">Reason</th>
                     <th class="px-4 py-3">Email</th>
@@ -51,16 +49,6 @@
                         <td class="px-4 py-3">
                             <div class="flex items-center text-sm">
                                 <h2>{{$recipient->address}}</h2>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3">
-                            <div class="flex items-center text-sm">
-                                <h2>{{$recipient->longitude}}</h2>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3">
-                            <div class="flex items-center text-sm">
-                                <h2>{{$recipient->latitude}}</h2>
                             </div>
                         </td>
                         <td class="px-4 py-3">

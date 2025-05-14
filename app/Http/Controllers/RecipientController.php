@@ -50,6 +50,7 @@ class RecipientController extends Controller
 
     public function findDonors(Request $request)
     {
+
         $bloodGroup = $request->input('blood_group');
         $latitude = $request->input('latitude');
         $longitude = $request->input('longitude');
@@ -132,13 +133,21 @@ class RecipientController extends Controller
         // Only attach donors if selected_donors are present
         if (!empty($validated['selected_donors'])) {
             $bloodRequest->donors()->attach($validated['selected_donors']);
-        }
+
+            // Fetch donor users
+            $donors = User::whereIn('id', $validated['selected_donors'])->get();
+
+            // Notify each donor
+            foreach ($donors as $donor) {
+                $donor->notify(new BloodRequestNotification($bloodRequest));
+            }
 
         return redirect()->route('recipients.findDonors')->with('success', 'Request submitted successfully.');
     }
 
 
 
+}
 }
 
 

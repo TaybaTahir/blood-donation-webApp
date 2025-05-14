@@ -11,44 +11,43 @@ class BloodRequestNotification extends Notification
 {
     use Queueable;
 
-    /**
-     * Create a new notification instance.
-     */
-    public function __construct()
+    protected $request;
+
+    public function __construct($request)
     {
-        //
+        $this->request = $request;
     }
 
-    /**
-     * Get the notification's delivery channels.
-     *
-     * @return array<int, string>
-     */
-    public function via(object $notifiable): array
+    // Define the channels: Email + Database
+    public function via($notifiable)
     {
-        return ['mail'];
+        return ['mail', 'database'];
     }
 
-    /**
-     * Get the mail representation of the notification.
-     */
-    public function toMail(object $notifiable): MailMessage
+    // Email notification content
+    public function toMail($notifiable)
     {
         return (new MailMessage)
-            ->line('The introduction to the notification.')
-            ->action('Notification Action', url('/'))
-            ->line('Thank you for using our application!');
+            ->subject('Blood Request')
+            ->greeting("Hello {$notifiable->name},")
+            ->line("A blood donation is needed urgently.")
+            ->line("Blood Group: {$this->request->blood_group}")
+            ->line("Location: {$this->request->location}")
+            ->line("Urgency: {$this->request->urgency}")
+            ->line("Needed By: {$this->request->needed_by}")
+            ->action('Respond Now', url('/login'))
+            ->line('Thank you for being a lifesaver!');
     }
 
-    /**
-     * Get the array representation of the notification.
-     *
-     * @return array<string, mixed>
-     */
-    public function toArray(object $notifiable): array
+    // Data stored in the notifications table
+    public function toArray($notifiable)
     {
         return [
-            //
+            'blood_group' => $this->request->blood_group,
+            'location' => $this->request->location,
+            'urgency' => $this->request->urgency,
+            'needed_by' => $this->request->needed_by,
+            'recipient_name' => auth()->user()->name,
         ];
     }
 }

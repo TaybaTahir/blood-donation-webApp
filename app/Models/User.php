@@ -63,4 +63,7 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Location::class);
     }
+    public function routeNotificationForTwilio(){
+        return $this->contact_no;
+    }
 }

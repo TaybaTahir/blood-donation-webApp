@@ -39,9 +39,11 @@ Route::get('/findDonors', [RecipientController::class, 'findDonors'])->name('rec
 Route::get('/request-form', function () {
     return view('recipients.request_form'); // Adjust the view name if needed
 })->name('recipients.requestForm');
-
 Route::post('/request-form', [RecipientController::class, 'showRequestForm'])->name('recipients.showRequestForm');
 Route::post('/request-blood', [RecipientController::class, 'submitRequest'])->name('recipients.submitRequest');
+
+Route::post('/notification/{id}/accept', [App\Http\Controllers\NotificationController::class, 'accept'])->name('notification.accept');
+Route::post('/notification/{id}/reject', [App\Http\Controllers\NotificationController::class, 'reject'])->name('notification.reject');
 
 
 // Roles related

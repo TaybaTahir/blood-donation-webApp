@@ -84,22 +84,43 @@
                         @keydown.escape="closeNotificationsMenu"
                         class="absolute right-0 w-56 p-2 mt-2 space-y-2 text-gray-600 bg-white border border-gray-100 rounded-md shadow-md dark:text-gray-300 dark:border-gray-700 dark:bg-gray-700"
                     >
-                        @forelse ($notifications as $notification)
+                        @forelse (auth()->user()->unreadNotifications as $notification)
                             <li class="flex">
-                                <a href="#" class="inline-flex items-start justify-between w-full px-2 py-1 text-sm font-semibold transition-colors duration-150 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800">
-                                    <div class="flex flex-col">
-                <span class="font-bold">
-                    {{ $notification->data['blood_group'] }} needed
+                                <div class="w-full px-2 py-2 border-b border-gray-200 dark:border-gray-700">
+                                    <div class="flex flex-col space-y-1">
+                <span class="font-bold text-purple-600">
+                    Urgent need for {{ $notification->data['blood_group'] }} blood
                 </span>
                                         <span class="text-xs text-gray-500">
-                    {{ $notification->data['urgency'] }} - {{ $notification->data['location'] }}
+                    {{ $notification->data['urgency'] }} urgency – Location: {{ $notification->data['location'] }}
                 </span>
+                                        <span class="text-xs text-gray-400">
+                    Requested by {{ $notification->data['recipient_name'] }} – Needed by {{ \Carbon\Carbon::parse($notification->data['needed_by'])->format('M d, Y') }}
+                </span>
+
+                                        <div class="mt-2 flex space-x-2">
+                                            <form action="{{ route('notification.accept', $notification->id) }}" method="POST">
+                                                @csrf
+                                                <button type="submit" class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-green-700">
+                                                    Accept
+                                                </button>
+                                            </form>
+
+                                            <form action="{{ route('notification.reject', $notification->id) }}" method="POST">
+                                                @csrf
+                                                <button type="submit" class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">
+                                                    Reject
+                                                </button>
+                                            </form>
+                                        </div>
                                     </div>
-                                </a>
+                                </div>
                             </li>
                         @empty
                             <li class="px-2 py-1 text-sm text-gray-500">No new notifications</li>
                         @endforelse
+
+
 
                     </ul>
                 </template>

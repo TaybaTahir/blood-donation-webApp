@@ -30,13 +30,12 @@ class BloodRequestNotification extends Notification
         return (new MailMessage)
             ->subject('Urgent Blood Donation Needed')
             ->greeting("Hello {$notifiable->name},")
-            ->line("Someone nearby urgently needs your help.")
+            ->line("{$this->request->name} nearby you urgently needs your help.")
             ->line("Blood Group: {$this->request->blood_group}")
             ->line("Location: {$this->request->location}")
             ->line("Urgency: {$this->request->urgency}")
+            ->line("Contact Number: {$this->request->contact_no}")
             ->line("Needed By: {$this->request->needed_by}")
-            ->line("Recipient: {$this->request->recipient_name}")
-            ->line("Contact: {$this->request->contact_no}")
             ->line("Reason: {$this->request->reason}")
             ->action('Respond Now', url('/login')) // or custom route to view request
             ->line('Thank you for being a lifesaver!');

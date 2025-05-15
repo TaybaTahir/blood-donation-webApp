@@ -105,7 +105,7 @@ class RecipientController extends Controller
 
         $validated = $request->validate([
             'name' => 'required|string|max:255',
-            'contact_no' => 'required|string|max:20',
+            'contact_no' => 'required|string|max:11',
             'blood_group' => 'required|string',
             'needed_by' => 'required|date',
             'urgency' => 'required|string',

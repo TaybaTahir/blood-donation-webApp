@@ -36,12 +36,15 @@ Route::get('/recipient/{id}/edit', [RecipientController::class, 'edit'])->name('
 Route::put('/recipient/{id}', [RecipientController::class, 'update'])->name('recipient.update');
 Route::delete('/recipient/{id}', [RecipientController::class, 'destroy'])->name('recipient.destroy');
 Route::get('/findDonors', [RecipientController::class, 'findDonors'])->name('recipients.findDonors');
+
+//Request
 Route::get('/request-form', function () {
     return view('recipients.request_form'); // Adjust the view name if needed
 })->name('recipients.requestForm');
 Route::post('/request-form', [RecipientController::class, 'showRequestForm'])->name('recipients.showRequestForm');
 Route::post('/request-blood', [RecipientController::class, 'submitRequest'])->name('recipients.submitRequest');
 
+//Notification
 Route::post('/notification/{id}/accept', [App\Http\Controllers\NotificationController::class, 'accept'])->name('notification.accept');
 Route::post('/notification/{id}/reject', [App\Http\Controllers\NotificationController::class, 'reject'])->name('notification.reject');
 
@@ -62,9 +65,6 @@ Route::get('/faq', [FaqController::class, 'index'])->name('faq.index');
 Route::get('/types', [BloodTypeController::class, 'index'])->name('types.index');
 
 
-Route::get('/request', function () {
-    return view('request');
-});
 Route::get('/donate', function () {
     return view('donate');
 });

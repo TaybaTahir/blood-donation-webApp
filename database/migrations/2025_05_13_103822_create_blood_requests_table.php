@@ -15,9 +15,11 @@ return new class extends Migration
             $table->id();
             $table->unsignedBigInteger('recipient_id')->nullable()->change();
             $table->foreignId('recipient_id')->constrained('users')->onDelete('cascade');
+            $table->string('name');
             $table->string('blood_group');
             $table->dateTime('needed_by');
             $table->string('urgency');
+            $table->string('contact_no');
             $table->text('reason');
             $table->string('location')->nullable();
             $table->boolean('confirmation')->default(false);

@@ -12,6 +12,8 @@ class BloodRequest extends Model
         'needed_by',
         'urgency',
         'reason',
+        'contact_no',
+        'name',
         'location',
         'confirmation',
     ];

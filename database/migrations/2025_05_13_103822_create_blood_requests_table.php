@@ -13,8 +13,7 @@ return new class extends Migration
     {
         Schema::create('blood_requests', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('recipient_id')->nullable()->change();
-            $table->foreignId('recipient_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('recipient_id')->nullable()->constrained('users')->onDelete('cascade');
             $table->string('name');
             $table->string('blood_group');
             $table->dateTime('needed_by');

@@ -21,7 +21,8 @@ class BloodRequest extends Model
     // Donors attached to the request (many-to-many)
     public function donors()
     {
-        return $this->belongsToMany(User::class, 'blood_request_donor', 'request_id', 'donor_id');
+        return $this->belongsToMany(User::class, 'blood_request_donor', 'request_id', 'donor_id')->withPivot('status')
+            ->withTimestamps();
     }
 
     // Optional: Who created the request

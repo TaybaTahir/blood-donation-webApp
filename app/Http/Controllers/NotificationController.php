@@ -2,28 +2,54 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\BloodRequest;
+use App\Models\User;
+use App\Notifications\DonationResponseMail;
 use Illuminate\Http\Request;
-use Illuminate\Notifications\DatabaseNotification;
 
 class NotificationController extends Controller
 {
-
-    public function accept($id)
+    public function accept(string $notificationId)
     {
-        $notification = DatabaseNotification::findOrFail($id);
+        $donor = auth()->user();
+        $notification = $donor->notifications()->findOrFail($notificationId);
+
+        // 1) pull request ID from payload
+        $requestId = $notification->data['blood_request_id'];
+
+        // 2) update pivot table status
+        $bloodRequest = BloodRequest::findOrFail($requestId);
+        $bloodRequest
+            ->donors()
+            ->updateExistingPivot($donor->id, ['status' => 'accepted']);
+
+        // 3) mark the notification read
         $notification->markAsRead();
 
-        // Optional: Log response, notify recipient, etc.
-        return back()->with('success', 'You accepted the blood request.');
+        // 4) notify the **recipient**
+        $recipient = $bloodRequest->recipient; // assuming your BloodRequest model has recipient() relationship
+        $recipient->notify(new DonationResponseMail($bloodRequest, $donor, 'accepted'));
+
+        return back()->with('success', 'You have accepted the request.');
     }
 
-    public function reject($id)
+    public function reject(string $notificationId)
     {
-        $notification = DatabaseNotification::findOrFail($id);
-        $notification->delete(); // or mark as read if you want to keep it
+        $donor = auth()->user();
+        $notification = $donor->notifications()->findOrFail($notificationId);
 
-        // Optional: Log rejection, notify recipient, etc.
-        return back()->with('info', 'You rejected the blood request.');
+        $requestId = $notification->data['blood_request_id'];
+        $bloodRequest = BloodRequest::findOrFail($requestId);
+
+        $bloodRequest
+            ->donors()
+            ->updateExistingPivot($donor->id, ['status' => 'rejected']);
+
+        $notification->markAsRead();
+
+        $recipient = $bloodRequest->recipient;
+        $recipient->notify(new DonationResponseMail($bloodRequest, $donor, 'rejected'));
+
+        return back()->with('info', 'You rejected the request.');
     }
-
 }

@@ -133,8 +133,9 @@ class RecipientController extends Controller
         ]);
 
         if (!empty($validated['selected_donors'])) {
-            $bloodRequest->donors()->attach($validated['selected_donors']);
-
+            $bloodRequest->donors()->attach($validated['selected_donors'], [
+                'status' => 'pending'
+            ]);
             $donors = User::whereIn('id', $validated['selected_donors'])->get();
 
             foreach ($donors as $donor) {
@@ -150,17 +151,12 @@ class RecipientController extends Controller
 
         $bloodRequest = BloodRequest::findOrFail($requestId);
         $donor = User::findOrFail($donorId);
-        $recipient = User::findOrFail($bloodRequest->user_id); // The recipient who created the request
+        $recipient = User::findOrFail($bloodRequest->user_id);
 
-        // Send email to recipient
         Mail::to($recipient->email)->send(new DonationResponseMail($donor, $response, $bloodRequest));
-
-        // Store database notification
         $recipient->notify(new DonationResponseMail($donor, $response, $bloodRequest));
 
-        return view('donation.response_thankyou', [
-            'response' => $response
-        ]);
+        return view('donation.response_thankyou', ['response' => $response]);
     }
 }
 

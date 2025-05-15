@@ -3,9 +3,12 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use App\Notifications\DonationResponseMail;
 use Illuminate\Http\Request;
 use App\Models\BloodRequest;
 use App\Notifications\BloodRequestNotification;
+use Illuminate\Support\Facades\Mail;
+
 class RecipientController extends Controller
 {
     public function index()
@@ -138,12 +141,27 @@ class RecipientController extends Controller
                 $donor->notify(new BloodRequestNotification($bloodRequest));
             }
 
-        return redirect()->route('recipients.findDonors')->with('success', 'Request submitted successfully.');
+            return redirect()->route('recipients.findDonors')->with('success', 'Request submitted successfully.');
+        }
     }
+    public function handleResponse(Request $request, $requestId, $donorId)
+    {
+        $response = $request->query('response'); // 'accept' or 'reject'
 
+        $bloodRequest = BloodRequest::findOrFail($requestId);
+        $donor = User::findOrFail($donorId);
+        $recipient = User::findOrFail($bloodRequest->user_id); // The recipient who created the request
 
+        // Send email to recipient
+        Mail::to($recipient->email)->send(new DonationResponseMail($donor, $response, $bloodRequest));
 
-}
+        // Store database notification
+        $recipient->notify(new DonationResponseMail($donor, $response, $bloodRequest));
+
+        return view('donation.response_thankyou', [
+            'response' => $response
+        ]);
+    }
 }
 
 

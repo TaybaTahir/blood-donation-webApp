@@ -27,18 +27,13 @@ class BloodRequestNotification extends Notification
     // Email notification content
     public function toMail($notifiable)
     {
+        // Passing the request and the notifiable user to the Blade view
         return (new MailMessage)
             ->subject('Urgent Blood Donation Needed')
-            ->greeting("Hello {$notifiable->name},")
-            ->line("{$this->request->name} nearby you urgently needs your help.")
-            ->line("Blood Group: {$this->request->blood_group}")
-            ->line("Location: {$this->request->location}")
-            ->line("Urgency: {$this->request->urgency}")
-            ->line("Contact Number: {$this->request->contact_no}")
-            ->line("Needed By: {$this->request->needed_by}")
-            ->line("Reason: {$this->request->reason}")
-            ->action('Respond Now', url('/login')) // or custom route to view request
-            ->line('Thank you for being a lifesaver!');
+            ->markdown('emails.request_email', [
+                'notifiable' => $notifiable,
+                'request' => $this->request
+            ]);
     }
 
     // Data stored in the notifications table

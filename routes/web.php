@@ -47,6 +47,7 @@ Route::post('/request-blood', [RecipientController::class, 'submitRequest'])->na
 //Notification
 Route::post('/notification/{id}/accept', [App\Http\Controllers\NotificationController::class, 'accept'])->name('notification.accept');
 Route::post('/notification/{id}/reject', [App\Http\Controllers\NotificationController::class, 'reject'])->name('notification.reject');
+Route::get('/donation/respond/{request}/{donor}', [RecipientController::class, 'handleResponse'])->name('donation.handleResponse');
 
 
 // Roles related

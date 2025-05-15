@@ -70,10 +70,16 @@
                         ></path>
                     </svg>
                     <!-- Notification badge -->
-                    <span
-                        aria-hidden="true"
-                        class="absolute top-0 right-0 inline-block w-3 h-3 transform translate-x-1 -translate-y-1 bg-red-600 border-2 border-white rounded-full dark:border-gray-800"
-                    ></span>
+                    @php
+                        $unreadCount = auth()->user()->unreadNotifications->count();
+                    @endphp
+
+                    @if ($unreadCount > 0)
+                        <span
+                            class="absolute top-0 right-0 flex items-center justify-center w-4 h-4 text-xs font-bold text-white bg-red-600 rounded-full transform translate-x-1 -translate-y-1"
+                        >
+                        {{ $unreadCount }}
+                    @endif
                 </button>
                 <template x-if="isNotificationsMenuOpen">
                     <ul
@@ -208,4 +214,5 @@
         </ul>
     </div>
 </nav>
+
 

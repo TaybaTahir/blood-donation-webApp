@@ -7,6 +7,7 @@ use App\Http\Controllers\FaqController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecipientController;
 use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\RequestController;
 use App\Http\Controllers\RoleController;
 use Illuminate\Support\Facades\Route;
 
@@ -38,16 +39,13 @@ Route::delete('/recipient/{id}', [RecipientController::class, 'destroy'])->name(
 Route::get('/findDonors', [RecipientController::class, 'findDonors'])->name('recipients.findDonors');
 
 //Request
-Route::get('/request-form', function () {
-    return view('recipients.request_form'); // Adjust the view name if needed
-})->name('recipients.requestForm');
-Route::post('/request-form', [RecipientController::class, 'showRequestForm'])->name('recipients.showRequestForm');
-Route::post('/request-blood', [RecipientController::class, 'submitRequest'])->name('recipients.submitRequest');
+Route::post('/request-form', [RequestController::class, 'showRequestForm'])->name('recipients.showRequestForm');
+Route::post('/request-blood', [RequestController::class, 'submitRequest'])->name('recipients.submitRequest');
+Route::get('/donation/respond/{request}/{donor}', [RequestController::class, 'handleResponse'])->name('donation.handleResponse');
 
 //Notification
-Route::post('/notification/{id}/accept', [App\Http\Controllers\NotificationController::class, 'accept'])->name('notification.accept');
-Route::post('/notification/{id}/reject', [App\Http\Controllers\NotificationController::class, 'reject'])->name('notification.reject');
-Route::get('/donation/respond/{request}/{donor}', [RecipientController::class, 'handleResponse'])->name('donation.handleResponse');
+Route::match(['get', 'post'], '/notification/{id}/accept', [App\Http\Controllers\NotificationController::class, 'accept'])->name('notification.accept');
+Route::match(['get', 'post'], '/notification/{id}/reject', [App\Http\Controllers\NotificationController::class, 'reject'])->name('notification.reject');
 
 
 // Roles related

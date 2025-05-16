@@ -11,7 +11,7 @@
 </head>
 <body style="background-color: #f7fafc; padding: 20px; font-family: Arial, sans-serif;">
 
-<div style="max-width: 600px; margin: auto; background-color: #ffffff; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);">
+<div style="max-width: 600px; margin: auto; background-color: skyblue; padding: 30px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);">
 
     <h2 style="color: #2d3748; font-size: 22px; margin-bottom: 16px;">Urgent Blood Donation Request</h2>
 

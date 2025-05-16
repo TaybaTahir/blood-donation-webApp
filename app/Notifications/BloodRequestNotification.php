@@ -40,6 +40,7 @@ class BloodRequestNotification extends Notification
     public function toArray($notifiable)
     {
         return [
+            'type' => 'donor_request',
             'request_id'    => $this->request->id,       // ← add this line
             'blood_group' => $this->request->blood_group,
             'location' => $this->request->location,

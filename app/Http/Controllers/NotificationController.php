@@ -13,21 +13,16 @@ class NotificationController extends Controller
     {
         $donor = auth()->user();
         $notification = $donor->notifications()->findOrFail($notificationId);
+        $requestId = $notification->data['request_id'];
 
-        // 1) pull request ID from payload
-        $requestId = $notification->data['blood_request_id'];
-
-        // 2) update pivot table status
         $bloodRequest = BloodRequest::findOrFail($requestId);
         $bloodRequest
             ->donors()
             ->updateExistingPivot($donor->id, ['status' => 'accepted']);
 
-        // 3) mark the notification read
         $notification->markAsRead();
 
-        // 4) notify the **recipient**
-        $recipient = $bloodRequest->recipient; // assuming your BloodRequest model has recipient() relationship
+        $recipient = $bloodRequest->recipient;
         $recipient->notify(new DonationResponseMail($bloodRequest, $donor, 'accepted'));
 
         return back()->with('success', 'You have accepted the request.');
@@ -38,7 +33,7 @@ class NotificationController extends Controller
         $donor = auth()->user();
         $notification = $donor->notifications()->findOrFail($notificationId);
 
-        $requestId = $notification->data['blood_request_id'];
+        $requestId = $notification->data['request_id'];
         $bloodRequest = BloodRequest::findOrFail($requestId);
 
         $bloodRequest
@@ -52,4 +47,6 @@ class NotificationController extends Controller
 
         return back()->with('info', 'You rejected the request.');
     }
+
+
 }

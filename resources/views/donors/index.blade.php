@@ -17,6 +17,7 @@
                     <th class="px-4 py-3">Contact No.</th>
                     <th class="px-4 py-3">Email</th>
                     <th class="px-4 py-3">Last Donation</th>
+                    <th class="px-4 py-3">Status</th>
                     <th class="px-4 py-3">Actions</th>
                 </tr>
                 </thead>

@@ -47,6 +47,13 @@ class NotificationController extends Controller
 
         return back()->with('info', 'You rejected the request.');
     }
+    public function markAsRead($id)
+    {
+        $notification = auth()->user()->notifications()->findOrFail($id);
+        $notification->markAsRead();
+
+        return back()->with('success', 'Notification marked as read.');
+    }
 
 
 }

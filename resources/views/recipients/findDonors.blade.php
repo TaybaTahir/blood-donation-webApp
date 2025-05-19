@@ -61,6 +61,7 @@
                                     <th class="px-4 py-3"></th>
                                     <th class="px-4 py-3">Name</th>
                                     <th class="px-4 py-3">Blood Group</th>
+                                    <th class="px-4 py-3">Contact no</th>
                                     <th class="px-4 py-3">Distance</th>
                                     <th class="px-4 py-3">Address</th>
                                     <th class="px-4 py-3">City</th>
@@ -74,6 +75,7 @@
                                         </td>
                                         <td class="px-4 py-3">{{ $donor->name }}</td>
                                         <td class="px-4 py-3">{{ $donor->blood_group }}</td>
+                                        <td class="px-4 py-3">{{ $donor->contact_no }}</td>
                                         <td class="px-4 py-3">{{ number_format($donor->distance ?? 0, 2) }} km</td>
                                         <td class="px-4 py-3">{{ $donor->address }}</td>
                                         <td class="px-4 py-3">{{ $donor->location->city }}</td>

@@ -134,16 +134,32 @@
                                 </li>
 
                             @elseif ($type === 'recipient_update')
-                                <li class="inline texr-xs">
-                                        <p><strong>Message:</strong> {{ $notification->data['message'] ?? 'No message available' }}</p>
-                                        <p><strong>Date:</strong> {{ $notification->created_at->format('M d, Y h:i A') }}</p>
+
+                                <li class="inline">
+                                    <div
+                                        class="flex flex-col space-y-1 px-2 py-2 border-b border-gray-200 dark:border-gray-700">
+                                        <span class="font-bold text-purple-600 text-lg">Request Response</span>
+                                        <p class="text-sm">
+                                            <strong>Message:</strong> {{ $notification->data['message'] ?? 'No message available' }}
+                                        </p>
+                                        <p class="text-xs">
+                                            <strong>Date:</strong> {{ $notification->created_at->format('M d, Y h:i A') }}
+                                        </p>
+
+                                        <form method="POST"
+                                              action="{{ route('notifications.markAsRead', $notification->id) }}">
+                                            @csrf
+                                            <button type="submit"
+                                                    class="mt-2 text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">
+                                                Mark as Read
+                                            </button>
+                                        </form>
+                                    </div>
                                 </li>
                             @endif
                         @empty
                             <li class="px-2 py-1 text-sm text-gray-500">No new notifications</li>
                         @endforelse
-
-
                     </ul>
                 </template>
             </li>

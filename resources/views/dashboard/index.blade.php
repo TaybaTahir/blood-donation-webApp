@@ -96,13 +96,24 @@
         </div>
     @elseif(Auth::user() && Auth::user()->role == '1')
         <div class="mt-16 flex items-center justify-center bg-gray-50">
-            <div
-                class="bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center space-x-4">
+            <div class="w-full bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center">
+
+                <div class="flex-grow">
+                    <p class="text-md text-gray-700 italic mt-1 text-center">
+                <span class="text-xl font-semibold text-purple-800">
+                    Welcome, {{ Auth::user()->name }}
+                </span>
+                        — One donation can save up to 3 lives! Donate now to save lives.
+                    </p>
+                </div>
+
                 <div>
-                    <h2 class="text-xl font-semibold text-purple-800 text-center">
-                        Welcome, {{ Auth::user()->name }} </h2>
-                    <p class="text-sm text-gray-700 italic mt-1 text-center">"One donation can save up to 3 lives!
-                        Donate Now to save lives "</p>
+                    <form method="POST" action="{{route('donated')}}">
+                        @csrf
+                        <button type="submit" class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">
+                            Donated
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>

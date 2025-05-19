@@ -4,6 +4,7 @@ use App\Http\Controllers\BloodTypeController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DonorController;
 use App\Http\Controllers\FaqController;
+use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecipientController;
 use App\Http\Controllers\RegisterController;
@@ -44,8 +45,10 @@ Route::post('/request-blood', [RequestController::class, 'submitRequest'])->name
 Route::get('/donation/respond/{request}/{donor}', [RequestController::class, 'handleResponse'])->name('donation.handleResponse');
 
 //Notification
-Route::match(['get', 'post'], '/notification/{id}/accept', [App\Http\Controllers\NotificationController::class, 'accept'])->name('notification.accept');
-Route::match(['get', 'post'], '/notification/{id}/reject', [App\Http\Controllers\NotificationController::class, 'reject'])->name('notification.reject');
+Route::match(['get', 'post'], '/notification/{id}/accept', [NotificationController::class, 'accept'])->name('notification.accept');
+Route::match(['get', 'post'], '/notification/{id}/reject', [NotificationController::class, 'reject'])->name('notification.reject');
+Route::post('/notifications/{id}/mark-as-read', [NotificationController::class, 'markAsRead'])->name('notifications.markAsRead');
+Route::post('/donated', [DonorController::class, 'donated'])->name('donated');
 
 
 // Roles related

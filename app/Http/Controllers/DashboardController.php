@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Donation;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
 {
@@ -38,4 +40,11 @@ class DashboardController extends Controller
             'femaleRecipients'
         ));
     }
+    public function dashboard(){
+        $user = Auth::user();
+        $latestDonation = Donation::where('user_id', $user->id)->latest('donation_date')->first();
+        return view('home', [
+            'donor' => $latestDonation,
+            'user' => $user,
+        ]);    }
 }

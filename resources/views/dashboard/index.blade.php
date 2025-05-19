@@ -96,7 +96,7 @@
         </div>
     @elseif(Auth::user() && Auth::user()->role == '1')
         <div class="mt-16 flex items-center justify-center bg-gray-50">
-            <div class="w-full bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center">
+            <div class="mx-8 w-full bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center">
 
                 <div class="flex-grow">
                     <p class="text-md text-gray-700 italic mt-1 text-center">
@@ -120,24 +120,39 @@
         <div
             class="mt-16 ml-4 w-[97%] overflow-hidden shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
             <div class="w-full mr-4">
-                <table class="w-full whitespace-no-wrap">
-                    <thead>
-                    <tr class="text-xs font-semibold tracking-wide text-left  text-white bg-purple-600  uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
-                        <th class="px-4 py-3">Name</th>
-                        <th class="px-4 py-3">DOB</th>
-                        <th class="px-4 py-3">Gender</th>
-                        <th class="px-4 py-3">Weight</th>
-                        <th class="px-4 py-3">Blood Group</th>
-                        <th class="px-4 py-3">Address</th>
-                        <th class="px-4 py-3">Contact No.</th>
-                        <th class="px-4 py-3">Email</th>
-                        <th class="px-4 py-3">Last Donation</th>
-                        <th class="px-4 py-3">Actions</th>
-                    </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
-                    </tbody>
-                </table>
+                        <table class="w-full whitespace-no-wrap">
+                            <thead>
+                            <tr
+                                class="text-xs font-semibold tracking-wide text-left text-gray-500 uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
+                                <th class="px-4 py-3">Name</th>
+                                <th class="px-4 py-3">Weight</th>
+                                <th class="px-4 py-3">Blood Group</th>
+                                <th class="px-4 py-3">Last Donation Date</th>
+                                <th class="px-4 py-3">Donation Status</th>
+                            </tr>
+                            </thead>
+                            <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
+                            <tr class="text-gray-700 dark:text-gray-400">
+                                <td class="px-4 py-3">
+                                    <div class="flex items-center text-sm">
+                                        {{Auth()->user()->name }}
+                                    </div>
+                                </td>
+                                <td class="px-4 py-3 text-sm">
+                                    {{ Auth()->user()->weight ?? 'N/A' }}
+                                </td>
+                                <td class="px-4 py-3 text-sm">
+                                    {{ Auth()->user()->blood_group ?? 'N/A' }}
+                                </td>
+                                <td class="px-4 py-3 text-sm">
+                                    {{ $donor?->donation_date ? \Carbon\Carbon::parse($donor->donation_date)->format('d M Y') : 'N/A' }}
+                                </td>
+                                <td class="px-4 py-3 text-sm">
+                                    {{ $donor?->status ?? 'N/A' }}
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
             </div>
         </div>
 

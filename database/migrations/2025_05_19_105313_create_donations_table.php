@@ -13,14 +13,14 @@ return new class extends Migration
     {
         Schema::create('donations', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');  // Foreign key to the users table
-            $table->dateTime('donation_date');
+            $table->foreignId('user_id')->constrained()->onDelete('cascade'); // donor
+            $table->foreignId('request_id')->constrained('blood_requests')->onDelete('cascade');
+            $table->foreignId('recipient_id')->constrained('users')->onDelete('cascade');
+            $table->date('donation_date');
             $table->string('blood_group');
-            $table->string('location');
-            $table->enum('status', ['Donated', 'Pending'])->default('Pending');  // Status of the donation
+            $table->foreignId('location_id')->constrained('locations')->onDelete('cascade');
+            $table->enum('status', ['Donated', 'Pending'])->default('Donated');
             $table->timestamps();
-
-            $table->foreign('user_id')->references('id')->on('users')->onDelete('cascade');
         });
     }
 

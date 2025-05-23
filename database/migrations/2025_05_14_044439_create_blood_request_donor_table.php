@@ -13,8 +13,8 @@ return new class extends Migration
     {
         Schema::create('blood_request_donor', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('request_id')->constrained('blood_requests')->onDelete('cascade');
             $table->foreignId('donor_id')->constrained('users')->onDelete('cascade');
+            $table->foreignId('blood_request_id')->constrained('blood_requests')->onDelete('cascade');
             $table->enum('status', ['pending', 'accepted', 'rejected'])->default('pending');
             $table->timestamps();
         });

@@ -107,17 +107,33 @@
                     </p>
                 </div>
 
-                <div>
-                    <form method="POST" action="{{route('donated')}}">
-                        @csrf
-                        <button type="submit" class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">
-                            Donated
-                        </button>
-                    </form>
-                </div>
+{{--                <div>--}}
+{{--                    <form method="POST" action="{{route('donated')}}">--}}
+{{--                        @csrf--}}
+{{--                        <button type="submit" class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">--}}
+{{--                            Donated--}}
+{{--                        </button>--}}
+{{--                    </form>--}}
+{{--                </div>--}}
             </div>
         </div>
-{{--        <div class="mt-16 ml-4 w-full shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">--}}
+        <h2>Accepted Blood Requests</h2>
+
+        @foreach (auth()->user()->requestsReceived->where('pivot.status', 'accepted') as $request)
+            <div class="border p-4 mb-3">
+                <p><strong>Recipient:</strong> {{ $request->name }}</p>
+                <p><strong>Blood Group:</strong> {{ $request->blood_group }}</p>
+                <p><strong>Needed By:</strong> {{ $request->needed_by }}</p>
+
+                <form action="{{ route('donation.store') }}" method="POST">
+                    @csrf
+                    <input type="hidden" name="request_id" value="{{ $request->id }}">
+                    <button type="submit" class="bg-purple-600 text-white px-3 py-1">Donated</button>
+                </form>
+            </div>
+        @endforeach
+
+        {{--        <div class="mt-16 ml-4 w-full shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">--}}
 {{--            <div class="overflow-auto">--}}
 {{--                <table class="w-full text-sm">--}}
 {{--                    <thead class="bg-purple-600 text-white sticky top-0 z-10">--}}

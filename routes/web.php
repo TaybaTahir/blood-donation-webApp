@@ -9,6 +9,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecipientController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\RequestController;
+use App\Http\Controllers\DonationController;
 use App\Http\Controllers\RoleController;
 use Illuminate\Support\Facades\Route;
 
@@ -48,7 +49,6 @@ Route::get('/donation/respond/{request}/{donor}', [RequestController::class, 'ha
 Route::match(['get', 'post'], '/notification/{id}/accept', [NotificationController::class, 'accept'])->name('notification.accept');
 Route::match(['get', 'post'], '/notification/{id}/reject', [NotificationController::class, 'reject'])->name('notification.reject');
 Route::post('/notifications/{id}/mark-as-read', [NotificationController::class, 'markAsRead'])->name('notifications.markAsRead');
-Route::post('/donated', [DonorController::class, 'donated'])->name('donated');
 
 
 // Roles related
@@ -70,3 +70,6 @@ Route::get('/types', [BloodTypeController::class, 'index'])->name('types.index')
 Route::get('/donate', function () {
     return view('donate');
 });
+
+
+Route::post('/donation', [DonationController::class, 'store'])->name('donation.store');

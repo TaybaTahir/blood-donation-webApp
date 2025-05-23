@@ -63,7 +63,10 @@ class User extends Authenticatable
     {
         return $this->belongsTo(Location::class);
     }
-    public function routeNotificationForTwilio(){
-        return $this->contact_no;
+    public function requestsReceived(){
+        return $this->belongsToMany(bloodRequest::class,'blood_request_donor','donor_id','blood_request_id')
+            ->withPivot('status')
+            ->withTimestamps();
     }
+
 }

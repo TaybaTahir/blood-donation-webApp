@@ -1,7 +1,7 @@
 @extends('layouts.app')
 @section('content')
     @if(Auth::user() && Auth::user()->role == '0')
-        <div class="ml-4 mr-4">
+        <div class="mx-8">
             <div class="grid gap-6 mb-8 mt-16 md:grid-cols-2 xl:grid-cols-4">
                 <!-- Card -->
                 <div class="flex w-full items-center p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
@@ -106,70 +106,77 @@
                         One donation can save up to 3 lives! Donate now to save lives.
                     </p>
                 </div>
-
-{{--                <div>--}}
-{{--                    <form method="POST" action="{{route('donated')}}">--}}
-{{--                        @csrf--}}
-{{--                        <button type="submit" class="px-4 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">--}}
-{{--                            Donated--}}
-{{--                        </button>--}}
-{{--                    </form>--}}
-{{--                </div>--}}
             </div>
         </div>
-        <h2>Accepted Blood Requests</h2>
-
-        @foreach (auth()->user()->requestsReceived->where('pivot.status', 'accepted') as $request)
-            <div class="border p-4 mb-3">
-                <p><strong>Recipient:</strong> {{ $request->name }}</p>
-                <p><strong>Blood Group:</strong> {{ $request->blood_group }}</p>
-                <p><strong>Needed By:</strong> {{ $request->needed_by }}</p>
-
-                <form action="{{ route('donation.store') }}" method="POST">
-                    @csrf
-                    <input type="hidden" name="request_id" value="{{ $request->id }}">
-                    <button type="submit" class="bg-purple-600 text-white px-3 py-1">Donated</button>
-                </form>
+        <div class="mt-16 mx-4 mb-12 w-full shadow-xs bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+            <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Accepted Blood Requests</h2>
+            <div class="overflow-x-auto">
+                <table class="min-w-full text-sm">
+                    <thead class="bg-purple-600 text-white sticky top-0 z-10">
+                    <tr class="text-xs font-semibold tracking-wide text-left uppercase border-b border-gray-700 bg-purple-600 dark:text-gray-200">
+                        <th class="px-4 py-3">Recipient</th>
+                        <th class="px-4 py-3">Blood Group</th>
+                        <th class="px-4 py-3">Needed By</th>
+                        <th class="px-4 py-3">Status</th>
+                        <th class="px-4 py-3">Action</th>
+                    </tr>
+                    </thead>
+                    <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
+                    @forelse (auth()->user()->requestsReceived->where('pivot.status', 'accepted') as $request)
+                        @php $pivotStatus = $request->pivot->status; @endphp
+                        <tr class="text-gray-700 dark:text-gray-400">
+                            <td class="px-4 py-3">
+                                <div class="flex items-center text-sm">
+                                    {{ $request->name }}
+                                </div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="flex items-center text-sm">
+                                    {{ $request->blood_group }}
+                                </div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="flex items-center text-sm">
+                                    {{ $request->needed_by }}
+                                </div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="flex items-center text-sm">
+                                    @if($pivotStatus === 'donated')
+                                        <span class="text-green-600 font-semibold">Donated</span>
+                                    @else
+                                        <span class="text-yellow-600 font-semibold capitalize">{{ $pivotStatus }}</span>
+                                    @endif
+                                </div>
+                            </td>
+                            <td class="px-4 py-3">
+                                <div class="flex items-center space-x-2 text-sm">
+                                    @if($pivotStatus !== 'donated')
+                                        <form action="{{ route('donation.store') }}" method="POST">
+                                            @csrf
+                                            <input type="hidden" name="request_id" value="{{ $request->id }}">
+                                            <button type="submit"
+                                                    class="flex items-center justify-between px-3 py-2 text-sm font-medium leading-5 text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:shadow-outline-gray">
+                                                 Donated
+                                            </button>
+                                        </form>
+                                    @else
+                                        <span class="text-green-600 font-medium">Already Donated</span>
+                                    @endif
+                                </div>
+                            </td>
+                        </tr>
+                    @empty
+                        <tr>
+                            <td colspan="5" class="px-4 py-4 text-center text-gray-500 dark:text-gray-400">
+                                No accepted requests found.
+                            </td>
+                        </tr>
+                    @endforelse
+                    </tbody>
+                </table>
             </div>
-        @endforeach
-
-        {{--        <div class="mt-16 ml-4 w-full shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">--}}
-{{--            <div class="overflow-auto">--}}
-{{--                <table class="w-full text-sm">--}}
-{{--                    <thead class="bg-purple-600 text-white sticky top-0 z-10">--}}
-{{--                    <tr class="text-xs font-semibold tracking-wide text-left  text-white bg-purple-600  uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">--}}
-{{--                                <th class="px-4 py-3">Name</th>--}}
-{{--                                <th class="px-4 py-3">Weight</th>--}}
-{{--                                <th class="px-4 py-3">Blood Group</th>--}}
-{{--                                <th class="px-4 py-3">Last Donation Date</th>--}}
-{{--                                <th class="px-4 py-3">Donation Status</th>--}}
-{{--                            </tr>--}}
-{{--                            </thead>--}}
-{{--                            <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">--}}
-{{--                            <tr class="text-gray-700 dark:text-gray-400">--}}
-{{--                                <td class="px-4 py-3">--}}
-{{--                                    <div class="flex items-center text-sm">--}}
-{{--                                        {{Auth()->user()->name }}--}}
-{{--                                    </div>--}}
-{{--                                </td>--}}
-{{--                                <td class="px-4 py-3 text-sm">--}}
-{{--                                    {{ Auth()->user()->weight ?? 'N/A' }}--}}
-{{--                                </td>--}}
-{{--                                <td class="px-4 py-3 text-sm">--}}
-{{--                                    {{ Auth()->user()->blood_group ?? 'N/A' }}--}}
-{{--                                </td>--}}
-{{--                                <td class="px-4 py-3 text-sm">--}}
-{{--                                    {{ $donor?->donation_date ? \Carbon\Carbon::parse($donor->donation_date)->format('d M Y') : 'N/A' }}--}}
-{{--                                </td>--}}
-{{--                                <td class="px-4 py-3 text-sm">--}}
-{{--                                    {{ $donor?->status ?? 'N/A' }}--}}
-{{--                                </td>--}}
-{{--                            </tr>--}}
-{{--                            </tbody>--}}
-{{--                        </table>--}}
-{{--            </div>--}}
-{{--        </div>--}}
-
+        </div>
     @elseif(Auth::user() && Auth::user()->role == '2')
         <div class="mt-16 flex items-center justify-center bg-gray-50">
             <div

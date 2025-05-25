@@ -29,6 +29,7 @@ class DonationMadeNotification extends Notification
     public function toDatabase($notifiable)
     {
         return [
+            'type' => 'donation_made',
             'donation_id' => $this->donation->id,
             'blood_group' => $this->donation->blood_group,
             'location' => $this->donation->location['city'] ?? 'Unknown',

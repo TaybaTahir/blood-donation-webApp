@@ -18,7 +18,8 @@ return new class extends Migration
             $table->foreignId('recipient_id')->constrained('users')->onDelete('cascade');
             $table->date('donation_date');
             $table->string('blood_group');
-            $table->foreignId('location_id')->constrained('locations')->onDelete('cascade');
+            $table->unsignedBigInteger('location_id')->nullable();
+            $table->foreign('location_id')->references('id')->on('locations')->onDelete('set null');
             $table->enum('status', ['Donated', 'Pending'])->default('Donated');
             $table->timestamps();
         });

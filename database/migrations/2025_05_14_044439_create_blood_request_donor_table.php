@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('donor_id')->constrained('users')->onDelete('cascade');
             $table->foreignId('blood_request_id')->constrained('blood_requests')->onDelete('cascade');
-            $table->enum('status', ['pending', 'accepted', 'rejected'])->default('pending');
+            $table->enum('status', ['pending', 'accepted', 'rejected','donated'])->default('pending');
             $table->timestamps();
         });
 

@@ -75,6 +75,11 @@
                             </div>
                         </td>
                         <td class="px-4 py-3">
+                            <div class="flex items-center text-sm">
+                                <h2>{{ $donor->status ?? 'N/A' }}</h2>
+                            </div>
+                        </td>
+                        <td class="px-4 py-3">
                             <div class="flex items-center space-x-2 text-sm">
                                 <a
                                     href="{{ route('donor.edit', $donor->id)}}"

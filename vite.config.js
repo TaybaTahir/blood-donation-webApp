@@ -12,7 +12,7 @@ export default defineConfig({
     ],
     build: {
         manifest: true,
-        outDir: 'public/build',
+        outDir: 'public/build', // Change to 'public/build' to match Laravel's default
         rollupOptions: {
             input: 'resources/js/app.js',
         },

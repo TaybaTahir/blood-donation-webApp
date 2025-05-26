@@ -68,41 +68,53 @@
                         <!-- Age -->
                         <div class="mb-3">
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Age</label>
-                            <input type="date" name="age" min="18" max="65" required value="{{ old('age') }}"
+                            <input type="date" name="age" min="18" max="65" required value="{{ old('dob', Auth::user()->dob) }}"
                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" />
-                            <p class="text-xs text-gray-500 dark:text-gray-400">* Donors must be between 18–65 years old.</p>
+                            <p class="text-xs text-gray-500 dark:text-gray-400">Donors must be between 18–65 years old.</p>
                             <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('age') }}</span>
                         </div>
 
                         <!-- Weight -->
                         <div class="mb-3">
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Weight (kg)</label>
-                            <input type="number" name="weight" min="45" placeholder="45" required value="{{ old('weight') }}"
+                            <input type="number" name="weight" min="45" placeholder="45" required value="{{ old('weight', Auth::user()->weight) }}"
                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" />
                             <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('weight') }}</span>
                         </div>
 
                         <!-- City -->
-                        <div class="mb-3">
-                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">City</label>
-                            @php
-                                $cities = ['Lahore', 'Islamabad', 'Karachi', 'Faisalabad', 'Multan', 'Rawalpindi', 'Peshawar'];
-                            @endphp
-                            <select name="city" required
-                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple">
-                                <option value="">Select City</option>
-                                @foreach($cities as $city)
-                                    <option value="{{ $city }}" {{ old('city') == $city ? 'selected' : '' }}>{{ $city }}</option>
-                                @endforeach
-                            </select>
-                            <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('city') }}</span>
+                                              <div class="w-full md:w-1/3">
+                            <label class="block text-sm">
+                                <span class="text-gray-700 dark:text-gray-400">City</span>
+                                @php
+                                    $cities = App\Models\Location::all();
+                                @endphp
+                                <div class="relative">
+                                    <select name="location_id"
+                                            class="block w-full mt-1 text-sm appearance-none dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input pr-10">
+                                        <option value="">Select City</option>
+                                        @foreach($cities as $city)
+                                            <option value="{{ $city->id }}"
+                                                {{ old('location_id', Auth::User()->location_id) == $city->id ? 'selected' : '' }}>
+                                                {{ $city->city }}
+                                            </option>
+
+                                        @endforeach
+                                    </select>
+                                    <div class="pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-500">
+                                        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 10.939l3.71-3.71a.75.75 0 011.08 1.04l-4.24 4.25a.75.75 0 01-1.08 0L5.25 8.27a.75.75 0 01-.02-1.06z" clip-rule="evenodd" />
+                                        </svg>
+                                    </div>
+                                </div>
+                            </label>
                         </div>
 
                         <!-- Last Donation Date -->
                         <div class="mb-3">
                             <label
                                 class="block text-sm font-medium text-gray-700 dark:text-gray-400">Last Donation Date</label>
-                            <input type="date" name="last_donation_date" value="{{ old('last_donation_date') }}"
+                            <input type="date" name="last_donation_date" value="{{ old('last_donation_date',Auth::user()->last_donation_date) }}"
                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple">
                         </div>
 

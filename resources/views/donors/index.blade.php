@@ -75,10 +75,19 @@
                             </div>
                         </td>
                         <td class="px-4 py-3">
-                            <div class="flex items-center text-sm">
-                                <h2>{{ $donor->status ?? 'N/A' }}</h2>
-                            </div>
+                            @php
+                                $st = $donor->status ?? 'N/A';
+                                // normalize to lowercase for the switch:
+                                $lower = strtolower($st);
+                            @endphp
+                            <span class="font-medium
+                                      {{ $lower === 'pending'   ? 'text-red-600 bg-red-200 py-1 px-2 rounded-xl '   : '' }}
+                                      {{ $lower === 'donated'   ? 'text-green-600 bg-green-200 py-1 px-2 rounded-xl' : '' }}
+                                  ">
+                                {{ ucfirst($st) }}
+  </span>
                         </td>
+
                         <td class="px-4 py-3">
                             <div class="flex items-center space-x-2 text-sm">
                                 <a

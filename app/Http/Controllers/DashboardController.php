@@ -34,7 +34,7 @@ class DashboardController extends Controller
                 $lastDonationDate = Carbon::parse($donor->donation_date);
                 // Using diffInRealDays for fractional day calculation
                 $daysSinceLastDonation = Carbon::now()->diffInRealDays($lastDonationDate);
-                
+
                 // Debug log - uncomment for debugging
                 // \Log::info("User ID {$user->id} last donation date: {$lastDonationDate}, days since last donation: {$daysSinceLastDonation}");
 
@@ -59,28 +59,4 @@ class DashboardController extends Controller
     }
 
     // Optional: Separate dashboard method for home or redirect
-    public function dashboard()
-    {
-        $user = Auth::user();
-        $latestDonation = Donation::where('user_id', $user->id)->latest('donation_date')->first();
-
-        // Eligibility check for the home dashboard
-        $eligible = null;
-        if ($user && $user->role == '1') {
-            if ($latestDonation) {
-                $lastDonationDate = Carbon::parse($latestDonation->donation_date);
-                $daysSinceLastDonation = Carbon::now()->diffInRealDays($lastDonationDate);
-                $waitingPeriod = 90;
-                $eligible = $daysSinceLastDonation >= $waitingPeriod;
-            } else {
-                $eligible = true;
-            }
-        }
-
-        return view('home', [
-            'donor' => $latestDonation,
-            'user' => $user,
-            'eligible' => $eligible,
-        ]);
-    }
 }

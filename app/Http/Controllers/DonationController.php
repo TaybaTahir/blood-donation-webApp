@@ -4,7 +4,9 @@ namespace App\Http\Controllers;
 
 use App\Models\Donation;
 use App\Models\BloodRequest;
+use Illuminate\Support\Facades\DB;
 use App\Models\User;
+use Illuminate\Support\Facades\Notification;
 use App\Notifications\DonationMadeNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -13,37 +15,63 @@ class DonationController extends Controller
 {
     public function store(Request $request)
     {
-        $user = Auth::user(); // donor
+        $user = Auth::user(); // Donor
         $bloodRequest = BloodRequest::findOrFail($request->input('request_id'));
+        $requests = $user->requestsReceived()->wherePivot('status', 'accepted')->get();
 
-        // Update pivot table status
-        $user->requestsReceived()->updateExistingPivot($bloodRequest->id, ['status' => 'donated']);
+        $donation = Donation::firstOrCreate(
+            [
+                'donor_id' => $user->id,
+                'recipient_id' => $bloodRequest->recipient_id,
+                'blood_request_id' => $bloodRequest->id,
+            ],
+            [
+                'donor_id' => $user->id,
+                'recipient_id' => $bloodRequest->recipient_id,
+                'blood_request_id' => $bloodRequest->id,
+                'donor_confirmed_at' => now(),
+                'status' => 'partial',
+            ]
+        );
 
-        // Optionally update user's donation_date or status
-        $user->last_donation_date = now();
-        $user->status            = 'Donated';
-        $user->save();
+        if ($donation->recipient_confirmed_at) {
+            $donation->status = 'confirmed';
+            $donation->save();
+        }
+        $admins = User::where('role', 0)->get();
+
+        // Send notification to all admins
+        Notification::send($admins, new DonationMadeNotification($donation));
+        return redirect()->back()->with('success', 'Donation marked as Donated.');
+    }
 
 
 
-        // Record donation in Donation table
-        $donation = Donation::create([
-            'user_id' => $user->id,
-            'request_id' => $bloodRequest->id,
-            'recipient_id' => $bloodRequest->recipient_id,
-            'donation_date' => now(),
-            'blood_group' => $user->blood_group,
-            'location_id' => $user->location_id,
-            'status' => 'Donated'
-        ]);
+    public function markAsReceived(Request $request)
+    {
+        $donorId = $request->input('donor_id');
+        $requestId = $request->input('request_id');
 
-        // Send notification to recipient user (assuming recipient_id is user id)
-        $recipientUser = User::find($bloodRequest->recipient_id);
+        $donation = Donation::where('donor_id', $donorId)
+            ->where('blood_request_id', $requestId)
+            ->first();
 
-        if ($recipientUser) {
-            $recipientUser->notify(new DonationMadeNotification($donation));
+        if (!$donation) {
+            return redirect()->back()->with('error', 'Donation not found.');
         }
 
-        return redirect()->back()->with('success', 'Donation recorded and recipient notified!');
+        $donation->recipient_confirmed_at = now();
+
+        if ($donation->donor_confirmed_at) {
+            $donation->status = 'confirmed';
+        } else {
+            $donation->status = 'partial';
+        }
+
+        $donation->save();
+
+        return redirect()->back()->with('success', 'Donation marked as received.');
     }
+
+
 }

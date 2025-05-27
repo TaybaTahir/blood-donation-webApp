@@ -13,16 +13,19 @@ return new class extends Migration
     {
         Schema::create('donations', function (Blueprint $table) {
             $table->id();
-            $table->foreignId('user_id')->constrained()->onDelete('cascade'); // donor
-            $table->foreignId('request_id')->constrained('blood_requests')->onDelete('cascade');
-            $table->foreignId('recipient_id')->constrained('users')->onDelete('cascade');
-            $table->date('donation_date');
-            $table->string('blood_group');
-            $table->unsignedBigInteger('location_id')->nullable();
-            $table->foreign('location_id')->references('id')->on('locations')->onDelete('set null');
-            $table->enum('status', ['Donated', 'Pending'])->default('Donated');
+            $table->unsignedBigInteger('donor_id');
+            $table->unsignedBigInteger('recipient_id');
+            $table->unsignedBigInteger('blood_request_id');
+            $table->timestamp('donor_confirmed_at')->nullable();
+            $table->timestamp('recipient_confirmed_at')->nullable();
+            $table->enum('status', ['pending', 'partial', 'confirmed'])->default('pending');
             $table->timestamps();
+
+            $table->foreign('donor_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('recipient_id')->references('id')->on('users')->onDelete('cascade');
+            $table->foreign('blood_request_id')->references('id')->on('blood_requests')->onDelete('cascade');
         });
+
     }
 
     /**

@@ -1,7 +1,6 @@
 @extends('layouts.app')
 @section('content')
-    <div
-        class="mt-16 ml-4 w-full shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+    <div class="mt-16 ml-4 w-full shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
         <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Donors</h2>
         <div class="overflow-x-auto">
             <table class="min-w-full text-sm">
@@ -21,7 +20,7 @@
                     <th class="px-4 py-3">Actions</th>
                 </tr>
                 </thead>
-                <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
+                <tbody class="bg-white divide-y">
                 @foreach($donors as $donor)
                     <tr class="text-gray-700 dark:text-gray-400">
                         <td class="px-4 py-3">
@@ -75,17 +74,26 @@
                             </div>
                         </td>
                         <td class="px-4 py-3">
-                            @php
-                                $st = $donor->status ?? 'N/A';
-                                // normalize to lowercase for the switch:
-                                $lower = strtolower($st);
-                            @endphp
-                            <span class="font-medium
-                                      {{ $lower === 'pending'   ? 'text-red-600 bg-red-200 py-1 px-2 rounded-xl '   : '' }}
-                                      {{ $lower === 'donated'   ? 'text-green-600 bg-green-200 py-1 px-2 rounded-xl' : '' }}
-                                  ">
-                                {{ ucfirst($st) }}
-  </span>
+                          @php
+    // Assuming each donor has many donations, get latest donation
+    $latestDonation = $donor->donations()->latest()->first();
+
+    $status = 'Pending';
+    if ($latestDonation && $latestDonation->donor_confirmed_at) {
+        $status = 'Donated';
+    }
+
+    $statusLower = strtolower($status);
+@endphp
+
+<span class="font-medium
+      {{ $statusLower === 'pending' ? 'text-red-600 bg-red-200 py-1 px-2 rounded-xl' : '' }}
+      {{ $statusLower === 'donated' ? 'text-green-600 bg-green-200 py-1 px-2 rounded-xl' : '' }}
+    ">
+    {{ $status }}
+</span>
+
+
                         </td>
 
                         <td class="px-4 py-3">

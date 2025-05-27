@@ -7,13 +7,14 @@ use Illuminate\Database\Eloquent\Model;
 class Donation extends Model
 {
     protected $fillable = [
-        'user_id', 'request_id', 'recipient_id',
-        'donation_date', 'blood_group', 'location', 'status'
+        'donor_id', 'recipient_id', 'blood_request_id', 'donor_confirmed_at', 'recipient_confirmed_at', 'status',
     ];
+
+
 
     public function donor()
     {
-        return $this->belongsTo(User::class, 'user_id');
+        return $this->belongsTo(User::class, 'donor_id');
     }
 
     public function recipient()
@@ -25,4 +26,9 @@ class Donation extends Model
     {
         return $this->belongsTo(BloodRequest::class, 'request_id');
     }
+    public function donations()
+    {
+        return $this->hasMany(Donation::class, 'donor_id');
+    }
+
 }

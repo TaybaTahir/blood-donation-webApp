@@ -14,11 +14,9 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
 
-        // Stats for admin or general dashboard (role 0)
         $totalDonors = User::where('role', '1')->count();
         $maleDonors = User::where('role', '1')->where('gender', 'Male')->count();
         $femaleDonors = User::where('role', '1')->where('gender', 'Female')->count();
-
         $totalRecipients = User::where('role', '2')->count();
         $maleRecipients = User::where('role', '2')->where('gender', 'Male')->count();
         $femaleRecipients = User::where('role', '2')->where('gender', 'Female')->count();
@@ -27,24 +25,18 @@ class DashboardController extends Controller
         $eligible = null;
         $donor = null;
 
-        if ($user && $user->role == '1') {
-            $donor = Donation::where('user_id', $user->id)->latest('donation_date')->first();
+    if ($user && $user->role == '1') {
+        $donor = Donation::where('donor_id', $user->id)->latest('donor_confirmed_at')->first();
+        if ($donor && $donor->donor_confirmed_at) {
+            $lastDonationDate = Carbon::parse($donor->donor_confirmed_at);
+            $daysSinceLastDonation = Carbon::now()->diffInRealDays($lastDonationDate);
 
-            if ($donor) {
-                $lastDonationDate = Carbon::parse($donor->donation_date);
-                // Using diffInRealDays for fractional day calculation
-                $daysSinceLastDonation = Carbon::now()->diffInRealDays($lastDonationDate);
-
-                // Debug log - uncomment for debugging
-                // \Log::info("User ID {$user->id} last donation date: {$lastDonationDate}, days since last donation: {$daysSinceLastDonation}");
-
-                $waitingPeriod = 90; // days needed between donations
-                $eligible = $daysSinceLastDonation >= $waitingPeriod;
-            } else {
-                // No prior donation means eligible
-                $eligible = true;
-            }
+            $waitingPeriod = 90; 
+            $eligible = $daysSinceLastDonation >= $waitingPeriod;
+        } else {
+            $eligible = true; 
         }
+    }
 
         return view('dashboard.index', compact(
             'totalDonors',
@@ -58,5 +50,4 @@ class DashboardController extends Controller
         ));
     }
 
-    // Optional: Separate dashboard method for home or redirect
 }

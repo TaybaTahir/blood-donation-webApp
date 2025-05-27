@@ -12,7 +12,7 @@ class DonorController extends Controller
 {
     public function index()
     {
-        $donors = User::where('role', '1')->get();
+$donors = User::where('role', '1')->with('donations')->get();
         return view('donors.index', compact('donors'));
     }
 

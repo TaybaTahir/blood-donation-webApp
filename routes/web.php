@@ -71,5 +71,6 @@ Route::get('/donate', function () {
     return view('donate');
 });
 
-
+//donation history
 Route::post('/donation', [DonationController::class, 'store'])->name('donation.store');
+Route::post('/markReceived', [DonationController::class, 'markAsReceived'])->name('donation.markReceived');

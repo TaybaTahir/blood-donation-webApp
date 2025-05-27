@@ -69,5 +69,10 @@ class User extends Authenticatable
             ->withPivot('status')
             ->withTimestamps();
     }
+    
+    public function bloodRequests(){
+        return $this->hasMany(BloodRequest::class, 'recipient_id');
+    }
+
 
 }

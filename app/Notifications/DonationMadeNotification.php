@@ -11,7 +11,7 @@ class DonationMadeNotification extends Notification
 {
     use Queueable;
 
-    public $id; // ✅ Define the $id property manually
+    public $id; 
 
     protected $donation;
 
@@ -35,4 +35,5 @@ class DonationMadeNotification extends Notification
             'location' => $this->donation->location['city'] ?? 'Unknown',
         ];
     }
+    
 }

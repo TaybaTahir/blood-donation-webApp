@@ -15,6 +15,7 @@
                     <th class="px-4 py-3">Contact No.</th>
                     <th class="px-4 py-3">Reason</th>
                     <th class="px-4 py-3">Email</th>
+                    <th class="px-4 py-3">Status</th>
                     <th class="px-4 py-3">Actions</th>
                 </tr>
                 </thead>
@@ -65,6 +66,18 @@
                             <div class="flex items-center text-sm">
                                 <h2>{{$recipient->email}}</h2>
                             </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            @php
+                                $st = strtolower($recipient->status ?? 'pending');
+                                $classes = [
+                                  'pending'  => 'text-red-600 bg-red-200',
+                                  'received' => 'text-green-600 bg-green-200',
+                                ];
+                            @endphp
+                            <span class="font-medium px-2 py-1 rounded-xl {{ $classes[$st] ?? '' }}">
+                                {{ ucfirst($recipient->status) }}
+                            </span>
                         </td>
                         <td class="px-4 py-3">
                             <div class="flex items-center space-x-2 text-sm">

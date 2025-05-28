@@ -74,26 +74,16 @@
                             </div>
                         </td>
                         <td class="px-4 py-3">
-                          @php
-    // Assuming each donor has many donations, get latest donation
-    $latestDonation = $donor->donations()->latest()->first();
-
-    $status = 'Pending';
-    if ($latestDonation && $latestDonation->donor_confirmed_at) {
-        $status = 'Donated';
-    }
-
-    $statusLower = strtolower($status);
-@endphp
-
-<span class="font-medium
-      {{ $statusLower === 'pending' ? 'text-red-600 bg-red-200 py-1 px-2 rounded-xl' : '' }}
-      {{ $statusLower === 'donated' ? 'text-green-600 bg-green-200 py-1 px-2 rounded-xl' : '' }}
-    ">
-    {{ $status }}
-</span>
-
-
+                            @php
+                                $st = strtolower($donor->status ?? 'pending');
+                                $classes = [
+                                  'pending'  => 'text-red-600 bg-red-200',
+                                  'donated' => 'text-green-600 bg-green-200',
+                                ];
+                            @endphp
+                            <span class="font-medium px-2 py-1 rounded-xl {{ $classes[$st] ?? '' }}">
+                                {{ ucfirst($donor->status) }}
+                            </span>
                         </td>
 
                         <td class="px-4 py-3">

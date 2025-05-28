@@ -28,43 +28,51 @@ class RequestController extends Controller
         \Log::info('Request Data:', $request->all());
 
         $validated = $request->validate([
-            'name' => 'required|string|max:255',
-            'contact_no' => 'required|string|max:11',
-            'blood_group' => 'required|string',
-            'needed_by' => 'required|date',
-            'urgency' => 'required|string',
-            'location' => 'required|string',
-            'reason' => 'required|string',
-            'confirmation' => 'accepted',
-            'selected_donors' => 'nullable|array', // Marked as nullable
+            'name'            => 'required|string|max:255',
+            'contact_no'      => 'required|string|max:11',
+            'blood_group'     => 'required|string',
+            'needed_by'       => 'required|date',
+            'urgency'         => 'required|string',
+            'location'        => 'required|string',
+            'reason'          => 'required|string',
+            'confirmation'    => 'accepted',
+            'selected_donors' => 'nullable|array',
             'selected_donors.*' => 'exists:users,id',
         ]);
 
-        $recipient_id = auth()->user()->id;
+        $recipient = auth()->user();
 
+        // 1) Create the blood request
         $bloodRequest = BloodRequest::create([
-            'recipient_id' => $recipient_id,
-            'name' => $validated['name'],
-            'contact_no' => $validated['contact_no'],
-            'blood_group' => $validated['blood_group'],
-            'needed_by' => $validated['needed_by'],
-            'urgency' => $validated['urgency'],
-            'location' => $validated['location'],
-            'reason' => $validated['reason'],
+            'recipient_id' => $recipient->id,
+            'name'         => $validated['name'],
+            'contact_no'   => $validated['contact_no'],
+            'blood_group'  => $validated['blood_group'],
+            'needed_by'    => $validated['needed_by'],
+            'urgency'      => $validated['urgency'],
+            'location'     => $validated['location'],
+            'reason'       => $validated['reason'],
         ]);
 
-        if (!empty($validated['selected_donors'])) {
+        // 2) Reset the recipient's own status back to "Pending"
+        $recipient->status = 'Pending';
+        $recipient->save();
+
+        // 3) Notify each selected donor
+        if (! empty($validated['selected_donors'])) {
             $bloodRequest->donors()->attach($validated['selected_donors'], [
                 'status' => 'pending'
             ]);
-            $donors = User::whereIn('id', $validated['selected_donors'])->get();
 
+            $donors = User::whereIn('id', $validated['selected_donors'])->get();
             foreach ($donors as $donor) {
                 $donor->notify(new BloodRequestNotification($bloodRequest));
             }
-
-            return redirect()->route('recipients.findDonors')->with('success', 'Request submitted successfully.');
         }
+
+        return redirect()
+            ->route('recipients.findDonors')
+            ->with('success', 'Request submitted successfully.');
     }
 
     public function handleResponse($requestId, $donorId, Request $request)

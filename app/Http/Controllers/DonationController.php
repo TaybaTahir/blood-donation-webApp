@@ -40,6 +40,8 @@ class DonationController extends Controller
         }
         $admins = User::where('role', 0)->get();
 
+        $user->status = 'Donated';
+        $user->save();
         // Send notification to all admins
         Notification::send($admins, new DonationMadeNotification($donation));
         return redirect()->back()->with('success', 'Donation marked as Donated.');
@@ -49,6 +51,8 @@ class DonationController extends Controller
 
     public function markAsReceived(Request $request)
     {
+        $user = Auth::user(); // Donor
+
         $donorId = $request->input('donor_id');
         $requestId = $request->input('request_id');
 
@@ -70,6 +74,8 @@ class DonationController extends Controller
 
         $donation->save();
 
+        $user->status = 'Received';
+        $user->save();
         return redirect()->back()->with('success', 'Donation marked as received.');
     }
 

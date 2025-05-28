@@ -31,10 +31,10 @@ class DashboardController extends Controller
             $lastDonationDate = Carbon::parse($donor->donor_confirmed_at);
             $daysSinceLastDonation = Carbon::now()->diffInRealDays($lastDonationDate);
 
-            $waitingPeriod = 90; 
+            $waitingPeriod = 90;
             $eligible = $daysSinceLastDonation >= $waitingPeriod;
         } else {
-            $eligible = true; 
+            $eligible = true;
         }
     }
 

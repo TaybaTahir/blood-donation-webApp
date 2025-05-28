@@ -2,12 +2,12 @@
 
 namespace App\Models;
 
-// use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
+use App\Models\Donation;
+
 
 class User extends Authenticatable
 {
@@ -69,9 +69,17 @@ class User extends Authenticatable
             ->withPivot('status')
             ->withTimestamps();
     }
-    
+
     public function bloodRequests(){
         return $this->hasMany(BloodRequest::class, 'recipient_id');
+    }
+    public function donations()
+    {
+        return $this->hasMany(Donation::class, 'donor_id');
+    }
+    public function receivedDonations()
+    {
+        return $this->hasMany(Donation::class, 'recipient_id');
     }
 
 

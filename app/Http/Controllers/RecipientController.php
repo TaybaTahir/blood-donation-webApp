@@ -13,7 +13,10 @@ class RecipientController extends Controller
 {
     public function index()
     {
-        $recipients = User::where('role', '2')->get();
+        $recipients = User::where('role', '2')
+            ->with(['location','receivedDonations'])
+            ->get();
+
         return view('recipients.index', compact('recipients'));
     }
 
@@ -59,7 +62,7 @@ class RecipientController extends Controller
         $longitude = $request->input('longitude');
         $radius = 20; // in KM
 
-        $query = User::where('role', 1);
+        $query = User::where('role', 1)->where('status', 'pending');
 
         if ($bloodGroup) {
             $query->where('blood_group', $bloodGroup);
@@ -91,5 +94,6 @@ class RecipientController extends Controller
         return redirect()->route('recipient')->with('success', 'Recipient deleted successfully!');
     }
 }
+
 
 

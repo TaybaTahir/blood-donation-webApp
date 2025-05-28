@@ -113,73 +113,63 @@
                 </div>
             </div>
         </div>
-     <div class="mt-16 ml-4 w-full shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
-        <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Donors</h2>
-        <div class="overflow-x-auto">
-            <table class="min-w-full text-sm">
-                    <thead class="bg-purple-600 text-white sticky top-0 z-10">
-                <tr class="text-xs font-semibold tracking-wide text-left  text-white bg-purple-600  uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
-                    <th class="px-4 py-3">Recipient</th>
-                        <th class="px-4 py-3">Blood Group</th>
-                        <th class="px-4 py-3">Needed By</th>
-                        <th class="px-4 py-3">Status</th>
-                        <th class="px-4 py-3">Action</th>
-                    </tr>
-                    </thead>
-                    <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
-                    @forelse (auth()->user()->requestsReceived->where('pivot.status', 'accepted') as $request)
-                        @php $pivotStatus = $request->pivot->status; @endphp
-                        <tr class="text-gray-700 dark:text-gray-400">
-                            <td class="px-4 py-3">
-                                <div class="flex items-center text-sm">
-                                    {{ $request->name }}
-                                </div>
-                            </td>
-                            <td class="px-4 py-3">
-                                <div class="flex items-center text-sm">
-                                    {{ $request->blood_group }}
-                                </div>
-                            </td>
-                            <td class="px-4 py-3">
-                                <div class="flex items-center text-sm">
-                                    {{ $request->needed_by }}
-                                </div>
-                            </td>
-                            <td class="px-4 py-3">
-                                <div class="flex items-center text-sm">
-                                        <span class="text-yellow-600 bg-yellow-200 py-1 px-2 rounded-xl font-semibold capitalize">{{ $pivotStatus }}</span>
-                                </div>
-                            </td>
-                            <td class="px-4 py-3">
-                                <div class="flex items-center space-x-2 text-sm">
-                                @if(is_null($request->donor_confirmed_at))
-                                        <form action="{{ route('donation.store') }}" method="POST">
-                                            @csrf
-                                            <input type="hidden" name="request_id" value="{{ $request->id }}">
-                                            <button type="submit"
-                                                    class="flex items-center justify-between px-3 py-2 text-sm font-medium leading-5 text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:shadow-outline-gray">
+             <div class="mt-16 ml-4 w-full shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+                 <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">
+                     Accepted Blood Requests
+                 </h2>
+                 <div class="overflow-x-auto">
+                     <table class="min-w-full text-sm">
+                         <thead class="bg-purple-600 text-white sticky top-0 z-10">
+                         <tr class="text-xs font-semibold uppercase">
+                             <th class="px-4 py-3">Recipient</th>
+                             <th class="px-4 py-3">Blood Group</th>
+                             <th class="px-4 py-3">Needed By</th>
+                             <th class="px-4 py-3">Status</th>
+                             <th class="px-4 py-3">Action</th>
+                         </tr>
+                         </thead>
+                         @if (Auth::user()->status === 'Pending')
+                         <tbody class="bg-white divide-y">
+                         @forelse(auth()->user()->requestsReceived->where('pivot.status','accepted') as $request)
+                             @php $pivotStatus = $request->pivot->status; @endphp
+                             <tr>
+                                 <td class="px-4 py-3">{{ $request->name }}</td>
+                                 <td class="px-4 py-3">{{ $request->blood_group }}</td>
+                                 <td class="px-4 py-3">{{ $request->needed_by }}</td>
+                                 <td class="px-4 py-3">
+                <span class="px-2 py-1 rounded
+                  {{ $pivotStatus==='donated' ? 'text-green-600 bg-green-200' : 'text-yellow-600 bg-yellow-200' }}">
+                  {{ ucfirst($pivotStatus) }}
+                </span>
+                                 </td>
+                                 <td class="px-4 py-3">
+                                     @if($pivotStatus!=='donated')
+                                         <form action="{{ route('donation.store') }}" method="POST">
+                                             @csrf
+                                             <input name="request_id" value="{{ $request->id }}" hidden>
+                                             <button class="px-3 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">
                                                  Donated
-                                            </button>
-                                        </form>
-                                    @else
-                                        <span class="text-green-600 font-medium">Already Donated</span>
-                                    @endif
-                                </div>
-                            </td>
-                        </tr>
-                    @empty
-                        <tr>
-                            <td colspan="5" class="px-4 py-4 text-center text-gray-500 dark:text-gray-400">
-                                No accepted requests found.
-                            </td>
-                        </tr>
-                    @endforelse
-                    </tbody>
-                </table>
-            </div>
-        </div>
+                                             </button>
+                                         </form>
+                                     @else
+                                         <span class="text-green-600">Already Donated</span>
+                                     @endif
+                                 </td>
+                             </tr>
+                         @empty
+                             <tr>
+                                 <td colspan="5" class="px-4 py-4 text-center text-gray-500">
+                                     No accepted requests found.
+                                 </td>
+                             </tr>
+                         @endforelse
+                         </tbody>
+                     </table>
+                 </div>
+             </div>
+         @endif
     @elseif(Auth::user() && Auth::user()->role == '2')
-    
+
         <div class="mt-16 flex items-center justify-center bg-gray-50">
             <div
                 class="bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex
@@ -204,7 +194,8 @@
                     <th class="px-4 py-3">Action</th>
                 </tr>
             </thead>
-            <tbody class="bg-white dark:bg-gray-800 divide-y dark:divide-gray-700">
+                @if (Auth::user()->status === 'Pending')
+                <tbody class="bg-white dark:bg-gray-800 divide-y dark:divide-gray-700">
                 @foreach(Auth::user()->bloodRequests as $request)
                     @foreach($request->donors->where('pivot.status', 'accepted') as $donor)
                         <tr>
@@ -234,6 +225,7 @@
                     @endforeach
                 @endforeach
             </tbody>
+                @endif
         </table>
     </div>
 </div>

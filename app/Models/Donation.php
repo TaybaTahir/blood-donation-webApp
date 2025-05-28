@@ -26,9 +26,5 @@ class Donation extends Model
     {
         return $this->belongsTo(BloodRequest::class, 'request_id');
     }
-    public function donations()
-    {
-        return $this->hasMany(Donation::class, 'donor_id');
-    }
 
 }

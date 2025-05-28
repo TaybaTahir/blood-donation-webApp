@@ -53,6 +53,7 @@
                     @csrf
                     <div class="mt-8 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
                     @if($donors->count()>0)
+
                         <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Matching Donors</h2>
                         <div class="overflow-x-auto">
                             <table class="w-full text-left whitespace-no-wrap">
@@ -69,7 +70,7 @@
                                 </thead>
                                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
                                 @foreach($donors as $donor)
-                                    <tr class="text-gray-700 dark:text-gray-400" >
+                                        <tr class="text-gray-700 dark:text-gray-400" >
                                         <td class="px-4 py-3">
                                             <input type="checkbox" name="selected_donors[]" value="{{ $donor->id }}" class="form-checkbox text-purple-600 border border-purple-600">
                                         </td>

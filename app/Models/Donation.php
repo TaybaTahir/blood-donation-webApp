@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Donation extends Model
 {
+
     protected $fillable = [
         'donor_id', 'recipient_id', 'blood_request_id', 'donor_confirmed_at', 'recipient_confirmed_at', 'status',
     ];

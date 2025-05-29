@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Donation;
 use App\Models\BloodRequest;
+use App\Notifications\DonationReceivedNotification;
 use Illuminate\Support\Facades\DB;
 use App\Models\User;
 use Illuminate\Support\Facades\Notification;
@@ -73,9 +74,10 @@ class DonationController extends Controller
         }
 
         $donation->save();
-
+        $admins = User::where('role', 0)->get();
         $user->status = 'Received';
         $user->save();
+        Notification::send($admins, new DonationReceivedNotification($donation));
         return redirect()->back()->with('success', 'Donation marked as received.');
     }
 

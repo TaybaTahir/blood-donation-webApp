@@ -30,6 +30,7 @@ return new class extends Migration
             $table->decimal('longitude', 10, 7)->nullable();
             $table->string('profile_pic')->default('https://images.unsplash.com/photo-1502378735452-bc7d86632805?ixlib=rb-0.3.5&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=200&fit=max&s=aa3a807e1bbdfd4364d1f449eaa96d82')->nullable();
             $table->timestamps();
+            $table->rememberToken()->nullable();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

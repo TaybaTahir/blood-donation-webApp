@@ -11,7 +11,7 @@ class DonationMadeNotification extends Notification
 {
     use Queueable;
 
-    public $id; 
+    public $id;
 
     protected $donation;
 
@@ -31,9 +31,9 @@ class DonationMadeNotification extends Notification
         return [
             'type' => 'donation_made',
             'donation_id' => $this->donation->id,
-            'blood_group' => $this->donation->blood_group,
-            'location' => $this->donation->location['city'] ?? 'Unknown',
+            'name' => $this->donation->donor->name ?? 'Unknown',
+            'blood_group' => $this->donation->donor->blood_group ?? 'Unknown',
         ];
     }
-    
+
 }

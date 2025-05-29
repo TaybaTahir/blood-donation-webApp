@@ -24,6 +24,14 @@ Route::post('/home', [RegisterController::class, 'loginPost'])->name('loginPost'
 // Logout
 Route::post('logout', [RegisterController::class, 'logout'])->name('logout');
 
+//Forgot and Reset Password
+
+Route::get('/forgot-password', [RegisterController::class, 'forgot'])->name('password.request');
+Route::post('/forgot-password', [RegisterController::class, 'sendResetLink'])->name('password.email');
+
+Route::get('/reset-password/{token}', [RegisterController::class, 'reset'])->name('password.reset');
+Route::post('/reset-password', [RegisterController::class, 'resetPassword'])->name('password.update');
+
 // Dashboard
 Route::get('/home', [DashboardController::class, 'index'])->name('home');
 

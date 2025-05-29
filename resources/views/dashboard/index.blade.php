@@ -120,7 +120,7 @@
                  <div class="overflow-x-auto">
                      <table class="min-w-full text-sm">
                          <thead class="bg-purple-600 text-white sticky top-0 z-10">
-                         <tr class="text-xs font-semibold uppercase">
+                         <tr class="text-xs font-semibold tracking-wide text-left  text-white bg-purple-600  uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
                              <th class="px-4 py-3">Recipient</th>
                              <th class="px-4 py-3">Blood Group</th>
                              <th class="px-4 py-3">Needed By</th>
@@ -137,10 +137,10 @@
                                  <td class="px-4 py-3">{{ $request->blood_group }}</td>
                                  <td class="px-4 py-3">{{ $request->needed_by }}</td>
                                  <td class="px-4 py-3">
-                <span class="px-2 py-1 rounded
-                  {{ $pivotStatus==='donated' ? 'text-green-600 bg-green-200' : 'text-yellow-600 bg-yellow-200' }}">
-                  {{ ucfirst($pivotStatus) }}
-                </span>
+                                    <span class="px-2 py-1 rounded
+                                      {{ $pivotStatus==='donated' ? 'text-green-600 bg-green-200' : 'text-yellow-600 bg-yellow-200' }}">
+                                      {{ ucfirst($pivotStatus) }}
+                                    </span>
                                  </td>
                                  <td class="px-4 py-3">
                                      @if($pivotStatus!=='donated')
@@ -169,7 +169,6 @@
              </div>
          @endif
     @elseif(Auth::user() && Auth::user()->role == '2')
-
         <div class="mt-16 flex items-center justify-center bg-gray-50">
             <div
                 class="bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex
@@ -190,6 +189,7 @@
                 <tr class="text-xs font-semibold tracking-wide text-left  text-white bg-purple-600  uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
                     <th class="px-4 py-3">Donor Name</th>
                     <th class="px-4 py-3">Email</th>
+                    <th class="px-4 py-3">Contact no</th>
                     <th class="px-4 py-3">Status</th>
                     <th class="px-4 py-3">Action</th>
                 </tr>
@@ -201,6 +201,7 @@
                         <tr>
                             <td class="px-4 py-3">{{ $donor->name }}</td>
                             <td class="px-4 py-3">{{ $donor->email }}</td>
+                            <td class="px-4 py-3">{{ $donor->contact_no }}</td>
                             <td class="px-4 py-3">
                                <div class="flex items-center text-sm">
                                         <span class="text-yellow-600 bg-yellow-200 py-1 px-2 rounded-xl font-semibold capitalize">{{ $donor->pivot->status }}</span>
@@ -212,7 +213,7 @@
                                 @csrf
                                 <input type="hidden" name="donor_id" value="{{ $donor->pivot->donor_id }}">
                                 <input type="hidden" name="request_id" value="{{ $donor->pivot->blood_request_id }}">
-                               <button type="submit"
+                                <button type="submit"
                                                     class="flex items-center justify-between px-3 py-2 text-sm font-medium leading-5 text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:shadow-outline-gray">
                                                Received
                                             </button>
@@ -229,7 +230,5 @@
         </table>
     </div>
 </div>
-
-
     @endif
 @endsection

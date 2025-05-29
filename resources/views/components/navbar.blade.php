@@ -49,8 +49,6 @@
             </div>
         </div>
         <ul class="flex items-center flex-shrink-0 space-x-6">
-            <!-- Theme toggler -->
-            <!-- Notifications menu -->
             <li class="relative">
                 <button
                     class="relative align-middle rounded-md focus:outline-none focus:shadow-outline-purple"
@@ -101,15 +99,15 @@
                                 <li class="flex">
                                     <div class="w-full px-2 py-2 border-b border-gray-200 dark:border-gray-700">
                                         <div class="flex flex-col space-y-1">
-                    <span class="font-bold text-purple-600">
-                        Urgent need for {{ $notification->data['blood_group'] ?? 'Unknown' }} blood
-                    </span>
+                                            <span class="font-bold text-purple-600">
+                                                Urgent need for {{ $notification->data['blood_group'] ?? 'Unknown' }} blood
+                                            </span>
                                             <span class="text-xs text-gray-500">
-                        {{ $notification->data['urgency'] ?? 'Normal' }} urgency – Location: {{ $notification->data['location'] ?? 'Unknown' }}
-                    </span>
+                                                {{ $notification->data['urgency'] ?? 'Normal' }} urgency – Location: {{ $notification->data['location'] ?? 'Unknown' }}
+                                            </span>
                                             <span class="text-xs text-gray-400">
-                        Requested by {{ $notification->data['recipient_name'] ?? 'Unknown' }} – Needed by {{ \Carbon\Carbon::parse($notification->data['needed_by'] ?? now())->format('M d, Y') }}
-                    </span>
+                                             Requested by {{ $notification->data['recipient_name'] ?? 'Unknown' }} – Needed by {{ \Carbon\Carbon::parse($notification->data['needed_by'] ?? now())->format('M d, Y') }}
+                                            </span>
                                             <div class="mt-2 flex space-x-2">
                                                 <form action="{{ route('notification.accept', $notification->id) }}"
                                                       method="POST">
@@ -134,7 +132,6 @@
                                 </li>
 
                             @elseif ($type === 'recipient_update')
-
                                 <li class="inline">
                                     <div
                                         class="flex flex-col space-y-1 px-2 py-2 border-b border-gray-200 dark:border-gray-700">
@@ -145,9 +142,7 @@
                                         <p class="text-xs">
                                             <strong>Date:</strong> {{ $notification->created_at->format('M d, Y h:i A') }}
                                         </p>
-
-                                        <form method="POST"
-                                              action="{{ route('notifications.markAsRead', $notification->id) }}">
+                                        <form method="POST" action="{{ route('notifications.markAsRead', $notification->id) }}">
                                             @csrf
                                             <button type="submit"
                                                     class="mt-2 text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">
@@ -159,18 +154,46 @@
                             @elseif ($type === 'donation_made')
                                 <li class="flex px-2 py-2 border-b border-gray-200 dark:border-gray-700">
                                     <div class="flex flex-col space-y-1 w-full">
-            <span class="font-semibold text-purple-600">
-                Donation received
-            </span>
+                                        <span class="font-semibold text-purple-600">
+                                            Blood donated
+                                        </span>
                                         <span class="text-sm text-gray-700 dark:text-gray-300">
-                A donor has donated blood group <strong>{{ $notification->data['blood_group'] ?? 'Unknown' }}</strong> at <strong>{{ $notification->data['location'] ?? 'Unknown' }}</strong>.
-            </span>
+                                            A <strong>{{ $notification->data['name'] ?? 'Unknown' }}</strong>
+                                            has donated blood group
+                                            <strong>{{ $notification->data['blood_group'] ?? 'Unknown' }}</strong>
+                                        </span>
                                         <span class="text-xs text-gray-500 dark:text-gray-400">
-                {{ $notification->created_at->diffForHumans() }}
-            </span>
-                                        <form action="{{ route('notifications.markAsRead', $notification->id) }}" method="POST" class="mt-1">
+                                            {{ $notification->created_at->diffForHumans() }}
+                                        </span>
+                                        <form action="{{ route('notifications.markAsRead', $notification->id) }}"
+                                              method="POST" class="mt-1">
                                             @csrf
-                                            <button type="submit" class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">
+                                            <button type="submit"
+                                                    class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">
+                                                Mark as Read
+                                            </button>
+                                        </form>
+                                    </div>
+                                </li>
+                            @elseif ($type === 'donation_received')
+                                <li class="flex px-2 py-2 border-b border-gray-200 dark:border-gray-700">
+                                    <div class="flex flex-col space-y-1 w-full">
+                                        <span class="font-semibold text-purple-600">
+                                            Blood Received
+                                        </span>
+                                        <span class="text-sm text-gray-700 dark:text-gray-300">
+                                            A <strong>{{ $notification->data['name'] ?? 'Unknown' }}</strong>
+                                            has received blood group
+                                            <strong>{{ $notification->data['blood_group'] ?? 'Unknown' }}</strong>
+                                        </span>
+                                        <span class="text-xs text-gray-500 dark:text-gray-400">
+                                            {{ $notification->created_at->diffForHumans() }}
+                                        </span>
+                                        <form action="{{ route('notifications.markAsRead', $notification->id) }}"
+                                              method="POST" class="mt-1">
+                                            @csrf
+                                            <button type="submit"
+                                                    class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">
                                                 Mark as Read
                                             </button>
                                         </form>

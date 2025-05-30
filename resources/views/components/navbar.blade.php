@@ -283,6 +283,14 @@
                     </ul>
                 </template>
             </li>
+@if(Auth::user()->role == '1')
+    <li>
+        <h2 class="text-lg font-semibold">
+            {{ $eligible ? 'Eligible to Donate' : 'Not Eligible to Donate' }}
+        </h2>
+    </li>
+@endif
+
         </ul>
     </div>
 </nav>

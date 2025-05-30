@@ -109,7 +109,7 @@
                             <label class="block text-sm">
                                 <span class="text-gray-700">Contact No.</span>
                                 <input type="text" name="contact_no" required
-                                       placeholder="03000000000"
+                                       placeholder="+923000000000"
                                        class="form-input block w-full mt-1 text-sm border-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple"/>
                             </label>
                         </div>

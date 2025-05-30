@@ -22,10 +22,10 @@ class RegisterController extends Controller
         $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users',
-            'password' => 'required|min:8',
+            'password' => ['required','min:8','regex:/^(?=.*[A-Z])(?=.*[!@#$%^&*()\-_=+{};:,<.>]).+$/'],
             'role' => 'required',
             'address' => 'required',
-            'contact_no' => 'required',
+            'contact_no' => ['required', 'regex:/^\+92[0-9]{10}$/'],
             'dob' => 'required|date',
             'gender' => 'required|in:Male,Female',
             'blood_group' => 'required',

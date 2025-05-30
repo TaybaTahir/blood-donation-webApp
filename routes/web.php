@@ -10,6 +10,7 @@ use App\Http\Controllers\RecipientController;
 use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\RequestController;
 use App\Http\Controllers\DonationController;
+use App\Http\Controllers\DonateController;
 use App\Http\Controllers\RoleController;
 use Illuminate\Support\Facades\Route;
 
@@ -24,11 +25,11 @@ Route::post('/home', [RegisterController::class, 'loginPost'])->name('loginPost'
 // Logout
 Route::post('logout', [RegisterController::class, 'logout'])->name('logout');
 
-//Forgot and Reset Password
-
+//Forgot Password
 Route::get('/forgot-password', [RegisterController::class, 'forgot'])->name('password.request');
 Route::post('/forgot-password', [RegisterController::class, 'sendResetLink'])->name('password.email');
 
+// Reset Password
 Route::get('/reset-password/{token}', [RegisterController::class, 'reset'])->name('password.reset');
 Route::post('/reset-password', [RegisterController::class, 'resetPassword'])->name('password.update');
 
@@ -82,3 +83,8 @@ Route::get('/donate', function () {
 //donation history
 Route::post('/donation', [DonationController::class, 'store'])->name('donation.store');
 Route::post('/markReceived', [DonationController::class, 'markAsReceived'])->name('donation.markReceived');
+
+
+//Re-donate
+Route::get('/donate', [DonateController::class, 'create'])->name('donate.create');
+Route::post('/donate', [DonateController::class, 'store'])->name('donate.store');

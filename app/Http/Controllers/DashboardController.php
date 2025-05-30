@@ -21,22 +21,9 @@ class DashboardController extends Controller
         $maleRecipients = User::where('role', '2')->where('gender', 'Male')->count();
         $femaleRecipients = User::where('role', '2')->where('gender', 'Female')->count();
 
-        // Eligibility logic for donors (role 1)
-        $eligible = null;
-        $donor = null;
+        
 
-    if ($user && $user->role == '1') {
-        $donor = Donation::where('donor_id', $user->id)->latest('donor_confirmed_at')->first();
-        if ($donor && $donor->donor_confirmed_at) {
-            $lastDonationDate = Carbon::parse($donor->donor_confirmed_at);
-            $daysSinceLastDonation = Carbon::now()->diffInRealDays($lastDonationDate);
-
-            $waitingPeriod = 90;
-            $eligible = $daysSinceLastDonation >= $waitingPeriod;
-        } else {
-            $eligible = true;
-        }
-    }
+   
 
         return view('dashboard.index', compact(
             'totalDonors',
@@ -45,8 +32,6 @@ class DashboardController extends Controller
             'totalRecipients',
             'maleRecipients',
             'femaleRecipients',
-            'donor',
-            'eligible'
         ));
     }
 

@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('donations', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('donor_id');
-            $table->unsignedBigInteger('recipient_id');
+            $table->unsignedBigInteger('recipient_id')->nullable();
             $table->unsignedBigInteger('blood_request_id');
             $table->timestamp('donor_confirmed_at')->nullable();
             $table->timestamp('recipient_confirmed_at')->nullable();

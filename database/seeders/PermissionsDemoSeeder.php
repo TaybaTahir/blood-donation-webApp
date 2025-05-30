@@ -45,7 +45,19 @@ class PermissionsDemoSeeder extends Seeder
         //give permissions
         $donor->givePermissionTo(['view faq', 'view blood types','donate blood']);
         $recipient->givePermissionTo(['find donors', 'view faq', 'view blood types']);
-        $admin->givePermissionTo(Permission::all());
+        $admin->givePermissionTo([
+            'view donors',
+            'view recipients',
+            'find donors',
+            'view faq',
+            'view blood types',
+            'view roles and permissions',
+            'edit profile',
+            'edit donors',
+            'edit recipients',
+            'delete donors',
+            'delete recipients',
+        ]);
 
 
         // Create default admin user

@@ -7,6 +7,7 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Spatie\Permission\Traits\HasRoles;
 use App\Models\Donation;
+use Carbon\Carbon;
 
 
 class User extends Authenticatable
@@ -69,7 +70,15 @@ class User extends Authenticatable
             ->withPivot('status')
             ->withTimestamps();
     }
+public function getIsEligibleAttribute()
+{
+    if (!$this->last_donation_date) {
+        return true; // No donations yet = eligible
+    }
 
+    $days = Carbon::parse($this->last_donation_date)->diffInDays(now());
+    return $days >= 90;
+}
     public function bloodRequests(){
         return $this->hasMany(BloodRequest::class, 'recipient_id');
     }

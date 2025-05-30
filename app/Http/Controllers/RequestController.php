@@ -29,7 +29,7 @@ class RequestController extends Controller
 
         $validated = $request->validate([
             'name'            => 'required|string|max:255',
-            'contact_no'      => 'required|string|max:11',
+            'contact_no' => ['required', 'regex:/^\+92[0-9]{10}$/'],
             'blood_group'     => 'required|string',
             'needed_by'       => 'required|date',
             'urgency'         => 'required|string',

@@ -279,10 +279,18 @@
                                 </button>
                             </form>
                         </li>
-
                     </ul>
                 </template>
             </li>
+            @if(Auth::user()->role=='1')
+            <li>
+                <div class="flex items-center px-8">
+                    <h2 class="text-lg font-semibold {{ $eligible ? 'text-green-600' : 'text-red-600' }}">
+                        {{ $status }}
+                    </h2>
+                </div>
+            </li>
+            @endif
         </ul>
     </div>
 </nav>

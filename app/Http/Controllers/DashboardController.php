@@ -21,22 +21,28 @@ class DashboardController extends Controller
         $maleRecipients = User::where('role', '2')->where('gender', 'Male')->count();
         $femaleRecipients = User::where('role', '2')->where('gender', 'Female')->count();
 
-        // Eligibility logic for donors (role 1)
-        $eligible = null;
-        $donor = null;
+        // ✅ Donation Eligibility Logic
+        $status = '';
+        $eligible = false;
 
-    if ($user && $user->role == '1') {
-        $donor = Donation::where('donor_id', $user->id)->latest('donor_confirmed_at')->first();
-        if ($donor && $donor->donor_confirmed_at) {
-            $lastDonationDate = Carbon::parse($donor->donor_confirmed_at);
-            $daysSinceLastDonation = Carbon::now()->diffInRealDays($lastDonationDate);
+        if ($user->role == 1) { // only for donors
+            if (!$user->last_donation_date) {
+                $status = 'You have not donated yet. You are eligible to donate.';
+                $eligible = true;
+            } else {
+                $lastDonation = Carbon::parse($user->last_donation_date);
+                $nextEligibleDate = $lastDonation->copy()->addDays(90);
+                $today = Carbon::now();
 
-            $waitingPeriod = 90;
-            $eligible = $daysSinceLastDonation >= $waitingPeriod;
-        } else {
-            $eligible = true;
+                if ($today->greaterThanOrEqualTo($nextEligibleDate)) {
+                    $status = 'You are eligible to donate again.';
+                    $eligible = true;
+                } else {
+                    $status = 'Not eligible until ' . $nextEligibleDate->toDateString();
+                    $eligible = false;
+                }
+            }
         }
-    }
 
         return view('dashboard.index', compact(
             'totalDonors',
@@ -45,9 +51,10 @@ class DashboardController extends Controller
             'totalRecipients',
             'maleRecipients',
             'femaleRecipients',
-            'donor',
+            'status',
             'eligible'
         ));
     }
+
 
 }

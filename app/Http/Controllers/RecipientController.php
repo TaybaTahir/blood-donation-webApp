@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use App\Models\BloodRequest;
 use App\Notifications\BloodRequestNotification;
 use Illuminate\Support\Facades\Mail;
+use Carbon\Carbon;
 
 class RecipientController extends Controller
 {
@@ -31,7 +32,7 @@ class RecipientController extends Controller
         $request->validate([
             'name' => 'required|string|max:255',
             'dob' => 'required|date',
-            'contact_no' => 'required|string|max:15',
+            'contact_no' => ['required', 'regex:/^\+92[0-9]{10}$/'],
             'blood_group' => 'required|string|max:5',
             'gender' => 'required|string|max:10',
             'address' => 'required|string|max:255',
@@ -62,8 +63,10 @@ class RecipientController extends Controller
         $longitude = $request->input('longitude');
         $radius = 20; // in KM
 
-        $query = User::where('role', 1)->where('status', 'pending');
+        $dateThreshold = Carbon::now()->subDays(90)->toDateString();
 
+        $query = User::where('role', 1)
+            ->whereDate('last_donation_date', '<=', $dateThreshold);
         if ($bloodGroup) {
             $query->where('blood_group', $bloodGroup);
         }

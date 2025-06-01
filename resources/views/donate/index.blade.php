@@ -1,9 +1,9 @@
 @extends('layouts.app')
-
 @section('content')
 
     <div class="mt-8 flex items-center justify-center p-6">
         <div class="w-[70%] overflow-hidden">
+            @extends('components.errorMsg')
 
             <!-- Form Container -->
             <div class="bg-white shadow-xl border rounded-xl p-8 sm:p-12">
@@ -18,7 +18,7 @@
                 @endif
 
                 <!-- Form Start -->
-                <form action="" method="POST">
+                <form action="{{ route('donate.store') }}" method="POST">
                     @csrf
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-2">
@@ -42,25 +42,25 @@
                         <!-- Phone Number -->
                         <div class="mb-3">
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Phone Number</label>
-                            <input type="tel" name="phone" placeholder="03000000000" required value="{{ old('contact_no', Auth::user()->contact_no) }}"
+                            <input type="tel" name="contact_no" placeholder="03000000000" required value="{{ old('contact_no', Auth::user()->contact_no) }}"
                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" />
-                            <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('phone') }}</span>
+                            <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('contact_no') }}</span>
                         </div>
 
                         <!-- Blood Type -->
                         <div class="mb-3">
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Blood Type</label>
-                            <select name="blood_type" required
+                            <select name="blood_group" required
                                     class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple">
                                 <option value="">Select Blood Type</option>
-                                    <option value="A+" {{ old('blood_group', Auth::user()->blood_group) == 'A+' ? 'selected' : '' }}>A+</option>
-                                    <option value="A-" {{ old('blood_group', Auth::user()->blood_group) == 'A-' ? 'selected' : '' }}>A-</option>
-                                    <option value="B+" {{ old('blood_group', Auth::user()->blood_group) == 'B+' ? 'selected' : '' }}>B+</option>
-                                    <option value="B-" {{ old('blood_group', Auth::user()->blood_group) == 'B-' ? 'selected' : '' }}>B-</option>
-                                    <option value="O+" {{ old('blood_group', Auth::user()->blood_group) == 'O+' ? 'selected' : '' }}>O+</option>
-                                    <option value="O-" {{ old('blood_group', Auth::user()->blood_group) == 'O-' ? 'selected' : '' }}>O-</option>
-                                    <option value="AB+" {{ old('blood_group', Auth::user()->blood_group) == 'AB+' ? 'selected' : '' }}>AB+</option>
-                                    <option value="AB-" {{ old('blood_group', Auth::user()->blood_group) == 'AB-' ? 'selected' : '' }}>AB-</option>
+                                <option value="A+" {{ old('blood_group', Auth::user()->blood_group) == 'A+' ? 'selected' : '' }}>A+</option>
+                                <option value="A-" {{ old('blood_group', Auth::user()->blood_group) == 'A-' ? 'selected' : '' }}>A-</option>
+                                <option value="B+" {{ old('blood_group', Auth::user()->blood_group) == 'B+' ? 'selected' : '' }}>B+</option>
+                                <option value="B-" {{ old('blood_group', Auth::user()->blood_group) == 'B-' ? 'selected' : '' }}>B-</option>
+                                <option value="O+" {{ old('blood_group', Auth::user()->blood_group) == 'O+' ? 'selected' : '' }}>O+</option>
+                                <option value="O-" {{ old('blood_group', Auth::user()->blood_group) == 'O-' ? 'selected' : '' }}>O-</option>
+                                <option value="AB+" {{ old('blood_group', Auth::user()->blood_group) == 'AB+' ? 'selected' : '' }}>AB+</option>
+                                <option value="AB-" {{ old('blood_group', Auth::user()->blood_group) == 'AB-' ? 'selected' : '' }}>AB-</option>
                             </select>
                             <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('blood_type') }}</span>
                         </div>
@@ -68,7 +68,7 @@
                         <!-- Age -->
                         <div class="mb-3">
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Age</label>
-                            <input type="date" name="age" min="18" max="65" required value="{{ old('dob', Auth::user()->dob) }}"
+                            <input type="date" name="dob" min="18" max="65" required value="{{ old('dob', Auth::user()->dob) }}"
                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 form-input dark:text-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" />
                             <p class="text-xs text-gray-500 dark:text-gray-400">Donors must be between 18–65 years old.</p>
                             <span class="text-xs text-red-600 dark:text-red-400">{{ $errors->first('age') }}</span>
@@ -83,7 +83,7 @@
                         </div>
 
                         <!-- City -->
-                                              <div class="w-full md:w-1/3">
+                        <div class="w-full md:w-1/3">
                             <label class="block text-sm">
                                 <span class="text-gray-700 dark:text-gray-400">City</span>
                                 @php

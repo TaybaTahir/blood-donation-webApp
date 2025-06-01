@@ -12,7 +12,7 @@ class DonorController extends Controller
 {
     public function index()
     {
-$donors = User::where('role', '1')->with('donations')->get();
+        $donors = User::where('role', '1')->with('donations')->get();
         return view('donors.index', compact('donors'));
     }
 
@@ -27,7 +27,7 @@ $donors = User::where('role', '1')->with('donations')->get();
         $request->validate([
             'name' => 'required|string|max:255',
             'dob' => 'required|date',
-            'contact_no' => 'required|string|max:15',
+            'contact_no' => ['required', 'regex:/^\+92[0-9]{10}$/'],
             'blood_group' => 'required|string|max:5',
             'gender' => 'required|string|max:10',
             'address' => 'required|string|max:255',

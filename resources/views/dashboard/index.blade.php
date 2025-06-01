@@ -95,11 +95,6 @@
             </div>
         </div>
     @elseif(Auth::user() && Auth::user()->role == '1')
-        <div class="flex items-center text-sm px-8 mt-16">
-            <h2 class="text-lg font-semibold">
-                {{ $eligible ? 'Eligible to Donate' : 'Not Eligible to Donate Yet' }}
-            </h2>
-        </div>
         <div class="mt-16 flex items-center justify-center bg-gray-50">
             <div class="mx-8 w-[60%] bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center">
 

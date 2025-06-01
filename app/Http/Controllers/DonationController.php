@@ -42,6 +42,7 @@ class DonationController extends Controller
         $admins = User::where('role', 0)->get();
 
         $user->status = 'Donated';
+        $user->last_donation_date = now();
         $user->save();
         // Send notification to all admins
         Notification::send($admins, new DonationMadeNotification($donation));

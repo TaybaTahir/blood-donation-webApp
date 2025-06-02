@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('content')
-    <div class="mt-8 flex items-center justify-center p-6">
+    <div class="mt-4 flex items-center justify-center p-6">
         <div class="p-[2px] bg-gradient-to-r from-purple-300 via-pink-400 to-purple-600 rounded-2xl shadow-lg lg:w-1/2">
 
             <div class="bg-white rounded-2xl p-6 w-full">

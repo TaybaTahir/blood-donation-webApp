@@ -1,10 +1,10 @@
 @include('components.header')
 
-<div class="flex h-screen bg-white dark:bg-gray-900">
-    <div class="w-[15%]">
+<div class="flex h-screen bg-white">
+    <div class="md:w-[15%]">
         @include('components.sidebar')
     </div>
-    <div class="flex flex-col flex-1 w-[85%] bg-gray-50">
+    <div class="flex flex-col flex-1 md:w-[85%] bg-gray-50">
         <div>
             @include('components.navbar')
         </div>

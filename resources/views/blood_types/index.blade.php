@@ -1,8 +1,8 @@
 @extends('layouts.app')
 
 @section('content')
-    <div x-data="{ isModalOpen: false, bloodType: '', info: [] }" class=" min-h-screen py-10">
-        <div class="mx-8 mt-16 mb-5 px-6 bg-white shadow-sm p-6 rounded-xl">
+    <div x-data="{ isModalOpen: false, bloodType: '', info: [] }">
+    <div class="mt-16 mx-8 p-6 w-[95%] shadow-sm bg-white overflow-hidden rounded-xl">
             <h2 class="text-2xl font-semibold text-purple-600 dark:text-white mb-8">Blood Types</h2>
 
             <div class="grid gap-6 mb-8 md:grid-cols-2 xl:grid-cols-4">

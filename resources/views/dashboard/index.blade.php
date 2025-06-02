@@ -95,6 +95,8 @@
             </div>
         </div>
     @elseif(Auth::user() && Auth::user()->role == '1')
+                @extends('components.errorMsg')
+
         <div class="mt-16 flex items-center justify-center bg-gray-50">
             <div class="mx-8 w-[60%] bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center">
 
@@ -177,7 +179,7 @@
             </div>
         </div>
         <div class="mt-16 ml-4 w-full shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
-        <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Donors</h2>
+        <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Request Accepted Donors</h2>
         <div class="overflow-x-auto">
             <table class="min-w-full text-sm">
                     <thead class="bg-purple-600 text-white sticky top-0 z-10">

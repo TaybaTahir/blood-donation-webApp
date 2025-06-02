@@ -1,5 +1,4 @@
 @include('components.header')
-@include('components.errorMsg')
 
 <div class="min-h-screen bg-gray-100 flex items-center justify-center">
     <div class="flex flex-col md:flex-row w-full m-4 max-w-6xl border border-black shadow-lg rounded-2xl overflow-hidden">

@@ -8,9 +8,6 @@
     <link rel="stylesheet" href="{{asset('./assets/css/tailwind.output.css')}}" />
     <script src="{{asset('https://cdn.jsdelivr.net/gh/alpinejs/alpine@v2.x.x/dist/alpine.min.js')}}" defer></script>
     <script src="{{asset('./assets/js/init-alpine.js')}}"></script>
-    <link rel="stylesheet" href="{{asset('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.css')}}"/>
-    <script src="{{asset('https://cdnjs.cloudflare.com/ajax/libs/Chart.js/2.9.3/Chart.min.js')}}" defer></script>
-    <script src="{{asset('./assets/js/charts-lines.js')}}" defer></script>
     <!-- Leaflet CSS and JS -->
     <link rel="stylesheet" href="{{asset('https://unpkg.com/leaflet/dist/leaflet.css')}}" />
     <script src="{{asset('https://unpkg.com/leaflet/dist/leaflet.js')}}"></script>

@@ -12,7 +12,30 @@ class DonateController extends Controller
 
     public function index()
     {
+$user = Auth::user();
+        $status = '';
+        $eligible = false;
 
+        if ($user && $user->role == 1) { // only for donors
+            if (!$user->last_donation_date) {
+                $status = 'You have not donated yet. You are eligible to donate.';
+                $eligible = true;
+            } else {
+                $lastDonation = Carbon::parse($user->last_donation_date);
+                $nextEligibleDate = $lastDonation->copy()->addDays(90);
+                $today = Carbon::now();
+
+                if ($today->greaterThanOrEqualTo($nextEligibleDate)) {
+                    $status = 'Eligible to donate';
+                    $eligible = true;
+                } else {
+                    $status = 'Not eligible to donate until ' . $nextEligibleDate->toDateString();
+                    $eligible = false;
+                }
+            }
+        }
+        // Pass variables to view here
+        
         return view('donate.index');
     }
 

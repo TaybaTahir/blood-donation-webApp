@@ -32,6 +32,7 @@ public function boot(): void
     });
 
     View::composer('*', function ($view) { 
+        
         $user = Auth::user();
         $status = '';
         $eligible = false;

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('content')
-    <div class="mt-16 ml-4 w-full shadow-xs mr-4 mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+    <div class="mt-16 mx-8 p-6 w-[95%] shadow-xs mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
         <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Recipients</h2>
         <div class="overflow-auto">
             <table class="w-full text-sm">

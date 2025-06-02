@@ -1,4 +1,4 @@
-<nav class="z-10 py-4 bg-white shadow-md dark:bg-gray-800">
+<nav class="z-10 py-4 bg-white shadow-md dark:bg-gray-800 fix-top">
     <div
         class="container flex items-center justify-between h-full py-2 px-6 mx-auto text-purple-600 dark:text-purple-300"
     >
@@ -284,14 +284,14 @@
                 </template>
             </li>
               @if(Auth::user()->role=='1')
-                            <li class="flex">
-                                <div class="flex items-center">
-                                    <h2 class="text-xs font-semibold px-2 py-1 rounded-xl {{ $eligible ? 'bg-green-200 text-green-600' : 'bg-red-200 text-red-600' }}">
-                                        {{ $status }}
-                                    </h2>
-                                </div>
-                            </li>
-                        @endif
+                        <li class="flex">
+                             <div class="flex items-center">
+                                <h2 class="text-xs font-semibold px-2 py-1 rounded-xl {{ $eligible ? 'bg-green-200 text-green-600' : 'bg-red-200 text-red-600' }}">
+                                     {{ $status }}
+                                </h2>
+                             </div>
+                        </li>
+                @endif
         </ul>
     </div>
 </nav>

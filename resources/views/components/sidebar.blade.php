@@ -1,5 +1,5 @@
 <!-- Desktop sidebar -->
-<aside class="z-20 hidden md:block w-64 overflow-y-auto overflow-x-hidden bg-white dark:bg-gray-800 flex-shrink-0">
+<aside class="z-20 hidden md:block  overflow-y-auto overflow-x-hidden bg-white dark:bg-gray-800 flex-shrink-0">
     <div class="mt-4 justify-center">
         <a class="inline-flex items-center w-full ml-6  text-2xl font-bold text-gray-800 dark:text-gray-200 "
            href="#">

@@ -10,11 +10,15 @@ use App\Notifications\Notification;
 
 class DonorController extends Controller
 {
-    public function index()
-    {
-        $donors = User::where('role', '1')->with('donations')->get();
-        return view('donors.index', compact('donors'));
-    }
+public function index()
+{
+    $donors = User::where('role', '1')
+        ->orderByRaw("FIELD(status, 'Pending', 'Donated', 'Received')")
+        ->get();
+
+    return view('donors.index', compact('donors'));
+}
+
 
     public function edit($id)
     {

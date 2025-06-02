@@ -16,7 +16,7 @@ class DonationController extends Controller
 {
     public function store(Request $request)
     {
-        $user = Auth::user(); // Donor
+        $user = Auth::user();
         $bloodRequest = BloodRequest::findOrFail($request->input('request_id'));
         $requests = $user->requestsReceived()->wherePivot('status', 'accepted')->get();
 
@@ -35,10 +35,15 @@ class DonationController extends Controller
             ]
         );
 
-        if ($donation->recipient_confirmed_at) {
+        $donation->donor_confirmed_at = now();
+
+        if ($donation->donor_confirmed_at && $donation->recipient_confirmed_at) {
             $donation->status = 'confirmed';
-            $donation->save();
+        } else {
+            $donation->status = 'partial';
         }
+        $donation->save();
+
         $admins = User::where('role', 0)->get();
 
         $user->status = 'Donated';
@@ -53,7 +58,7 @@ class DonationController extends Controller
 
     public function markAsReceived(Request $request)
     {
-        $user = Auth::user(); // Donor
+        $user = Auth::user(); 
 
         $donorId = $request->input('donor_id');
         $requestId = $request->input('request_id');
@@ -65,14 +70,16 @@ class DonationController extends Controller
         if (!$donation) {
             return redirect()->back()->with('error', 'Donation not found.');
         }
-
+// In markAsReceived()
         $donation->recipient_confirmed_at = now();
 
-        if ($donation->donor_confirmed_at) {
+        if ($donation->donor_confirmed_at && $donation->recipient_confirmed_at) {
             $donation->status = 'confirmed';
         } else {
             $donation->status = 'partial';
         }
+        $donation->save();
+
 
         $donation->save();
         $admins = User::where('role', 0)->get();

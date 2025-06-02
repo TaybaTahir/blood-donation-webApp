@@ -33,7 +33,7 @@ class User extends Authenticatable
         'role',
         'profile_pic',
         'location_id',
-        'staus',
+        'status',
         'last_donation_date',
         'reason',
     ];

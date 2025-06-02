@@ -49,6 +49,7 @@
             </div>
         </div>
         <ul class="flex items-center flex-shrink-0 space-x-6">
+            
             <li class="relative">
                 <button
                     class="relative align-middle rounded-md focus:outline-none focus:shadow-outline-purple"
@@ -282,15 +283,15 @@
                     </ul>
                 </template>
             </li>
-            @if(Auth::user()->role=='1')
-            <li>
-                <div class="flex items-center px-8">
-                    <h2 class="text-lg font-semibold {{ $eligible ? 'text-green-600' : 'text-red-600' }}">
-                        {{ $status }}
-                    </h2>
-                </div>
-            </li>
-            @endif
+              @if(Auth::user()->role=='1')
+                            <li class="flex">
+                                <div class="flex items-center">
+                                    <h2 class="text-xs font-semibold px-2 py-1 rounded-xl {{ $eligible ? 'bg-green-200 text-green-600' : 'bg-red-200 text-red-600' }}">
+                                        {{ $status }}
+                                    </h2>
+                                </div>
+                            </li>
+                        @endif
         </ul>
     </div>
 </nav>

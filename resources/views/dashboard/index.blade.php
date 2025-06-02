@@ -134,7 +134,7 @@
                                  <td class="px-4 py-3">{{ $request->blood_group }}</td>
                                  <td class="px-4 py-3">{{ $request->needed_by }}</td>
                                  <td class="px-4 py-3">
-                                    <span class="px-2 py-1 rounded
+                                    <span class="px-2 py-1 rounded-xl
                                       {{ $pivotStatus==='donated' ? 'text-green-600 bg-green-200' : 'text-yellow-600 bg-yellow-200' }}">
                                       {{ ucfirst($pivotStatus) }}
                                     </span>

@@ -47,10 +47,10 @@ public function boot(): void
                 $today = Carbon::now();
 
                 if ($today->greaterThanOrEqualTo($nextEligibleDate)) {
-                    $status = 'Eligible to donate';
+                    $status = 'Eligible';
                     $eligible = true;
                 } else {
-                    $status = 'Not eligible to donate until ' . $nextEligibleDate->toDateString();
+                    $status = 'Not eligible';
                     $eligible = false;
                 }
             }

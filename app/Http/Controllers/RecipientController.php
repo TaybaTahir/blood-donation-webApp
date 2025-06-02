@@ -15,9 +15,10 @@ class RecipientController extends Controller
     public function index()
     {
         $recipients = User::where('role', '2')
-            ->with(['location','receivedDonations'])
+            ->with(['location','receivedDonations'])->orderByRaw("FIELD(status, 'Pending', 'Donated', 'Received')")
             ->get();
 
+            
         return view('recipients.index', compact('recipients'));
     }
 
@@ -66,7 +67,8 @@ class RecipientController extends Controller
         $dateThreshold = Carbon::now()->subDays(90)->toDateString();
 
         $query = User::where('role', 1)
-            ->whereDate('last_donation_date', '<=', $dateThreshold);
+            ->whereDate('last_donation_date', '<=', $dateThreshold)
+            ->where('status', 'pending');
         if ($bloodGroup) {
             $query->where('blood_group', $bloodGroup);
         }

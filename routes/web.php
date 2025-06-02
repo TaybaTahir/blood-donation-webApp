@@ -75,11 +75,6 @@ Route::get('/faq', [FaqController::class, 'index'])->name('faq.index');
 //blood_types
 Route::get('/types', [BloodTypeController::class, 'index'])->name('types.index');
 
-
-Route::get('/donate', function () {
-    return view('donate');
-});
-
 //donation history
 Route::post('/donation', [DonationController::class, 'store'])->name('donation.store');
 Route::post('/markReceived', [DonationController::class, 'markAsReceived'])->name('donation.markReceived');

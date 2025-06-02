@@ -63,10 +63,10 @@ class RecipientController extends Controller
         $longitude = $request->input('longitude');
         $radius = 20; // in KM
 
-$dateThreshold = Carbon::now()->subDays(90)->toDateString();
+        $dateThreshold = Carbon::now()->subDays(90)->toDateString();
 
-    $query = User::where('role', 1)
-                 ->whereDate('last_donation_date', '<=', $dateThreshold);
+        $query = User::where('role', 1)
+            ->whereDate('last_donation_date', '<=', $dateThreshold);
         if ($bloodGroup) {
             $query->where('blood_group', $bloodGroup);
         }

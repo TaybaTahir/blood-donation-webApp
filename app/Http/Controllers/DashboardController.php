@@ -21,9 +21,28 @@ class DashboardController extends Controller
         $maleRecipients = User::where('role', '2')->where('gender', 'Male')->count();
         $femaleRecipients = User::where('role', '2')->where('gender', 'Female')->count();
 
-        
+        // ✅ Donation Eligibility Logic
+        $status = '';
+        $eligible = false;
 
-   
+        if ($user->role == 1) { // only for donors
+            if (!$user->last_donation_date) {
+                $status = 'You have not donated yet. You are eligible to donate.';
+                $eligible = true;
+            } else {
+                $lastDonation = Carbon::parse($user->last_donation_date);
+                $nextEligibleDate = $lastDonation->copy()->addDays(90);
+                $today = Carbon::now();
+
+                if ($today->greaterThanOrEqualTo($nextEligibleDate)) {
+                    $status = 'You are eligible to donate again.';
+                    $eligible = true;
+                } else {
+                    $status = 'Not eligible until ' . $nextEligibleDate->toDateString();
+                    $eligible = false;
+                }
+            }
+        }
 
         return view('dashboard.index', compact(
             'totalDonors',
@@ -32,7 +51,10 @@ class DashboardController extends Controller
             'totalRecipients',
             'maleRecipients',
             'femaleRecipients',
+            'status',
+            'eligible'
         ));
     }
+
 
 }

@@ -20,7 +20,7 @@ Route::post('/register', [RegisterController::class, 'register']);
 
 // Login
 Route::get('/login', [RegisterController::class, 'login'])->name('login');
-Route::post('/home', [RegisterController::class, 'loginPost'])->name('loginPost');
+Route::post('/login', [RegisterController::class, 'loginPost'])->name('loginPost');
 
 // Logout
 Route::post('logout', [RegisterController::class, 'logout'])->name('logout');

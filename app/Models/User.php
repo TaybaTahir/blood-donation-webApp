@@ -61,31 +61,40 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+//location
     public function location()
     {
         return $this->belongsTo(Location::class);
     }
+
+//Request
     public function requestsReceived(){
         return $this->belongsToMany(bloodRequest::class,'blood_request_donor','donor_id','blood_request_id')
             ->withPivot('status')
             ->withTimestamps();
     }
-public function getIsEligibleAttribute()
-{
-    if (!$this->last_donation_date) {
-        return true; // No donations yet = eligible
-    }
 
-    $days = Carbon::parse($this->last_donation_date)->diffInDays(now());
-    return $days >= 90;
-}
     public function bloodRequests(){
         return $this->hasMany(BloodRequest::class, 'recipient_id');
     }
+
+//Donation eligibility
+    public function getIsEligibleAttribute()
+    {
+        if (!$this->last_donation_date) {
+            return true; // No donations yet = eligible
+        }
+
+        $days = Carbon::parse($this->last_donation_date)->diffInDays(now());
+        return $days >= 90;
+    }
+    
+//Donation
     public function donations()
     {
         return $this->hasMany(Donation::class, 'donor_id');
     }
+    
     public function receivedDonations()
     {
         return $this->hasMany(Donation::class, 'recipient_id');

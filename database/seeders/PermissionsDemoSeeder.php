@@ -57,6 +57,7 @@ class PermissionsDemoSeeder extends Seeder
             'edit recipients',
             'delete donors',
             'delete recipients',
+            'donate blood'
         ]);
 
 

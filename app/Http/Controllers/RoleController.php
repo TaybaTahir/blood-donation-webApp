@@ -8,7 +8,6 @@ use Spatie\Permission\Models\Permission;
 
 class RoleController extends Controller
 {
-// View all roles and permissions
     public function index()
     {
         $roles = Role::all();
@@ -17,7 +16,7 @@ class RoleController extends Controller
         return view('roles', compact('roles', 'permissions'));
     }
 
-// Update permissions for multiple roles
+// Update permissions
     public function updatePermissions(Request $request)
     {
         foreach ($request->permissions ?? [] as $roleId => $permissionNames) {

@@ -16,7 +16,7 @@ class RegisterController extends Controller
     {
         return view('auth.register');
     }
-
+//Registr
     public function register(Request $request)
     {
         $request->validate([
@@ -82,7 +82,7 @@ class RegisterController extends Controller
 
         return redirect()->route('login')->with('success', 'Registered Successfully.');
     }
-
+//Login
     public function login()
     {
         return view('auth.login');
@@ -96,16 +96,16 @@ class RegisterController extends Controller
         ]);
 
         if (Auth::attempt($credentials)) {
-            $request->session()->regenerate(); // Regenerate session for security
+            $request->session()->regenerate(); 
 
-            return redirect()->intended('/home'); // Redirect to intended URL or home
+            return redirect()->intended('/home'); 
         }
 
         return back()->withErrors([
             'email' => 'The provided credentials do not match our records.',
         ])->onlyInput('email');
     }
-
+//Logout
     public function logout(Request $request)
     {
         Auth::logout(); // Log the user out
@@ -115,7 +115,7 @@ class RegisterController extends Controller
         return redirect()->route('login')->with('success', 'You have been logged out successfully.');
     }
 
-
+//Forgot Password
     public function forgot()
     {
         return view('auth.forgot-password');
@@ -137,7 +137,7 @@ class RegisterController extends Controller
     {
         return view('auth.reset-password', ['token' => $token]);
     }
-
+//Reset Password
     public function resetPassword(Request $request)
     {
         $request->validate([

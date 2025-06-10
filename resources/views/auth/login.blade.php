@@ -1,6 +1,7 @@
 @include('components.header')
 
 <div class="min-h-screen bg-gray-100 flex items-center justify-center">
+
     <div class="flex flex-col md:flex-row w-full m-4 max-w-6xl border border-black shadow-lg rounded-2xl overflow-hidden">
 
         <!-- Image section -->
@@ -11,13 +12,13 @@
         <!-- Form section -->
         <div class="w-full md:w-8/12">
             <div class="bg-white p-6 w-full h-full">
-            <h1 class="mb-4 text-xl font-semibold text-purple-600 dark:text-gray-200">Login</h1>
-            @include('components.errorMsg')
+                    <h1 class="text-xl font-semibold text-purple-600 dark:text-gray-200">Login</h1>
 
-            <form action="{{ route('loginPost') }}" method="POST">
+                    @include('components.errorMsg')
+                <form action="{{ route('loginPost') }}" method="POST">
                 @csrf
 
-                <label class="block text-sm mb-4">
+                <label class="block text-sm mb-4 mt-4">
                     <span class="text-gray-700 dark:text-gray-400">Email</span>
                     <input
                         class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"

@@ -2,7 +2,7 @@
 @section('content')
     @if(Auth::user() && Auth::user()->role == '0')
         <div class="mx-8">
-            <div class="grid gap-6 mb-8 mt-16 md:grid-cols-2 xl:grid-cols-4">
+            <div class="grid gap-2 mb-8 mt-16 md:grid-cols-3 xl:grid-cols-6">
                 <!-- Card -->
                 <div class="flex w-full items-center p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
                     <div
@@ -93,13 +93,48 @@
                     </div>
                 </div>
             </div>
-        </div>
-    @elseif(Auth::user() && Auth::user()->role == '1')
-                @extends('components.errorMsg')
+            <div class="grid grid-cols-2 md:grid-cols-2 gap-4 p-4">
 
+                <div class="w-full h-64 mb-10">
+                    <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
+                        Total Requests
+                    </h4>
+                    <canvas id="totalChart" class="w-full h-full"></canvas>
+                </div>
+                <div class="w-full h-64 mb-10">
+                    <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
+                        Pending Requests
+                    </h4>
+                    <canvas id="pendingChart" class="w-full h-full"></canvas>
+                </div>
+                <div class="w-full h-64 mb-10">
+                    <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
+                        Accepted Requests
+                    </h4>
+                    <canvas id="acceptedChart" class="w-full h-full"></canvas>
+                </div>
+                <div class="w-full h-64">
+                    <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
+                        Rejected Requests
+                    </h4>
+                    <canvas id="rejectedChart" class="w-full h-full"></canvas>
+                </div>
+            </div>
+
+
+            <script>
+                window.chartTotal = {!! json_encode($total) !!};
+                window.chartPending = {!! json_encode($pending) !!};
+                window.chartAccepted = {!! json_encode($accepted) !!};
+                window.chartRejected = {!! json_encode($rejected) !!};
+            </script>
+
+
+        </div>
+
+    @elseif(Auth::user() && Auth::user()->role == '1')
         <div class="mt-16 flex items-center justify-center bg-gray-50">
             <div class="mx-8 w-[60%] bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center">
-
                 <div class="flex-grow">
                     <p class="text-md text-gray-700 italic mt-1 text-center">
                 <span class="text-xl font-semibold text-purple-800">

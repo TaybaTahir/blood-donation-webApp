@@ -3,8 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\Donation;
+use Illuminate\Support\Facades\DB;
 use App\Models\User;
-use Illuminate\Http\Request;
+use App\Models\BloodRequest;
 use Illuminate\Support\Facades\Auth;
 use Carbon\Carbon;
 
@@ -44,6 +45,32 @@ class DashboardController extends Controller
             }
         }
 
+
+        $total = [];
+        $pending = [];
+        $accepted = [];
+        $rejected = [];
+
+        foreach (range(1, 12) as $month) {
+            $total[] = DB::table('blood_requests')
+                ->whereMonth('created_at', $month)
+                ->count();
+
+            $pending[] = DB::table('blood_request_donor')
+                ->whereMonth('created_at', $month)
+                ->where('status', 'pending')
+                ->count();
+
+            $accepted[] = DB::table('blood_request_donor')
+                ->whereMonth('created_at', $month)
+                ->where('status', 'accepted')
+                ->count();
+
+            $rejected[] = DB::table('blood_request_donor')
+                ->whereMonth('created_at', $month)
+                ->where('status', 'rejected')
+                ->count();
+        }
         return view('dashboard.index', compact(
             'totalDonors',
             'maleDonors',
@@ -52,8 +79,11 @@ class DashboardController extends Controller
             'maleRecipients',
             'femaleRecipients',
             'status',
-            'eligible'
+            'eligible',
+            'total', 'pending', 'accepted', 'rejected'
+
         ));
+
     }
 
 

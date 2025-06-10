@@ -3,19 +3,12 @@
 
     <div class="mt-8 flex items-center justify-center p-6">
         <div class="w-[70%] overflow-hidden">
-            @extends('components.errorMsg')
 
             <!-- Form Container -->
             <div class="bg-white shadow-xl border rounded-xl p-8 sm:p-12">
 
                 <!-- Title -->
                 <h1 class="text-2xl font-semibold text-purple-600 dark:text-blue-700 mb-4">Donate Now</h1>
-
-                @if(session('success'))
-                    <div class="bg-green-100 text-green-800 p-3 rounded mb-4">
-                        {{ session('success') }}
-                    </div>
-                @endif
 
                 <!-- Form Start -->
                 <form action="{{ route('donate.store') }}" method="POST">

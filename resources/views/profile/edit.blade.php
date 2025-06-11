@@ -18,7 +18,7 @@
                                  class="w-32 h-32 rounded-full object-cover shadow-md border-2 border-purple-400">
 
                             <input type="file" name="profile_pic" accept="image/*"
-                                   class="block w-[20%] mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input">
+                                   class="block w-[50%] text-sm text-black file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-black file:text-white hover:file:bg-gray-800 mt-1 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400">
                         </div>
                     </div>
 

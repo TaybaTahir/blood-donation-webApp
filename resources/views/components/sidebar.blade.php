@@ -115,27 +115,6 @@
             </li>
         @endcan
     </ul>
-        <div class="mt-auto px-6 py-4 flex justify-center">
-      @can('donate blood')
-        @if($eligible === true)
-            <a href="donate"
-            class="px-8 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg shadow-md transition duration-300 ease-in-out">
-                Donate Now
-            </a>
-        @else
-                    @php
-                        $nextEligibleDate = \Carbon\Carbon::parse(Auth::user()->last_donation_date)->addDays(90)->toDateString();
-                    @endphp
-
-                    <a href="#" onclick="alert('You are not eligible to donate until {{ $nextEligibleDate }}')"
-                        class ="px-8 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg shadow-md transition duration-300 ease-in-out cursor-not-allowed">
-                        Donate Now
-                    </a>
-        @endif
-    @endcan
-
-    </div>
-
 </aside>
 <!-- Mobile sidebar -->
 <div

@@ -1,11 +1,10 @@
 @extends('layouts.app')
-
 @section('content')
+@include('components.errorMsg')
+
     <div class="mt-16 mx-4 mb-2 p-6 w-[97%] overflow-hidden shadow-sm bg-white rounded-xl">
         <div class="w-full lg:w-1/2 px-4 sm:px-12">
             <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Find Donors</h2>
-            @include('components.errorMsg')
-
             <div id="map" style="width: 100%; height: 400px;" class="mb-6"></div>
 
             <form method="GET" action="{{ route('recipients.findDonors') }}" class="flex flex-col md:flex-row md:items-end gap-6 justify-center">

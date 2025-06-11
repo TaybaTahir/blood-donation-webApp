@@ -14,10 +14,11 @@ public function index()
 {
     $donors = User::where('role', '1')
         ->orderByRaw("FIELD(status, 'Pending', 'Donated', 'Received')")
-        ->get();
+        ->paginate(10); // Show 10 donors per page
 
     return view('donors.index', compact('donors'));
 }
+
 
 
     public function edit($id)

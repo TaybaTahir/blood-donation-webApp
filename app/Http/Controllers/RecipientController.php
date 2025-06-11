@@ -16,7 +16,7 @@ class RecipientController extends Controller
     {
         $recipients = User::where('role', '2')
             ->with(['location','receivedDonations'])->orderByRaw("FIELD(status, 'Pending', 'Donated', 'Received')")
-            ->get();
+            ->paginate(10);
 
             
         return view('recipients.index', compact('recipients'));

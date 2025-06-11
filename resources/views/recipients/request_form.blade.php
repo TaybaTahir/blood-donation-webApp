@@ -58,6 +58,7 @@
                             <span class="text-xs text-red-600 dark:text-red-400">{{$errors->first('needed_by')}}</span>
                         </div>
 
+
                         <!-- Urgency Level -->
                         <div class="mb-3 relative">
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Urgency Level</label>
@@ -102,6 +103,12 @@
                                 </svg>
                             </div>
                         </div>
+                        <!-- Hospital location -->
+                        <div class="mb-3 col-span-2">
+                            <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Hospital Address</label>
+                            <textarea name="hospital" rows="1" class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="Civil hospital..." required>{{ old('hospital') }}</textarea>
+                            <span class="text-xs text-red-600 dark:text-red-400">{{$errors->first('hospital')}}</span>
+                        </div>
 
                         <!-- Reason for Blood Request -->
                         <div class="mb-3 col-span-2">
@@ -109,6 +116,7 @@
                             <textarea name="reason" rows="4" class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="Explain the reason for your blood request..." required>{{old('reason')}}</textarea>
                             <span class="text-xs text-red-600 dark:text-red-400">{{$errors->first('reason')}}</span>
                         </div>
+                    
 
                         <!-- Request Confirmation Checkbox -->
                         <div class="mb-3 col-span-2">

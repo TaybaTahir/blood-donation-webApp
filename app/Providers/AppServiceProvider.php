@@ -5,6 +5,7 @@ namespace App\Providers;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View;
+use Illuminate\Pagination\Paginator;
 use App\Models\Donation;
 use Carbon\Carbon;
 
@@ -23,6 +24,9 @@ class AppServiceProvider extends ServiceProvider
      */
 public function boot(): void
 {
+        Paginator::defaultView('vendor.pagination.paginate');
+
+
     View::composer('*', function ($view) {
         if (Auth::check()) {
             $view->with('notifications', Auth::user()->unreadNotifications);
@@ -41,6 +45,11 @@ public function boot(): void
             if (!$user->last_donation_date) {
                 $status = 'You have not donated yet. You are eligible to donate.';
                 $eligible = true;
+
+                if ($user->status !== 'Pending') {
+                    $user->status = 'Pending';
+                    $user->save();
+                }
             } else {
                 $lastDonation = Carbon::parse($user->last_donation_date);
                 $nextEligibleDate = $lastDonation->copy()->addDays(90);
@@ -49,6 +58,12 @@ public function boot(): void
                 if ($today->greaterThanOrEqualTo($nextEligibleDate)) {
                     $status = 'Eligible';
                     $eligible = true;
+
+                    // ✅ Update status if needed
+                    if ($user->status !== 'Pending') {
+                        $user->status = 'Pending';
+                        $user->save();
+                    }
                 } else {
                     $status = 'Not eligible';
                     $eligible = false;
@@ -56,7 +71,6 @@ public function boot(): void
             }
         }
 
-        // Pass variables to view here
         $view->with(compact('eligible', 'status'));
     });
 }

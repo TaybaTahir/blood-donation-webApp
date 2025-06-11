@@ -82,7 +82,7 @@
                             <label class="block text-sm">
                                 <span class="text-gray-700">Profile Picture</span>
                                 <input type="file" name="profile_pic" accept="image/*"
-                                       class="form-input block w-full mt-1 text-sm border-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple"/>
+                                       class="block w-full text-sm text-black file:mr-4 file:py-2 file:px-4 file:border-0 file:text-sm file:font-semibold file:bg-black file:text-white hover:file:bg-gray-800 mt-1 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-purple-400">
                             </label>
                         </div>
 

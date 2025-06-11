@@ -16,11 +16,11 @@ class FaqSeeder extends Seeder
         Faq::insert([
             [
                 'question' => 'Who can donate blood?',
-                'answer' => 'Generally, healthy individuals between the ages of 16 and 65 (varies by country) can donate blood. Donors must meet a minimum weight requirement of 50 kg (110 lbs) and pass a basic health screening, ensuring they have no infections, anemia, or recent surgeries.'
+                'answer' => 'Generally, healthy individuals between the ages of 18 and 65 (varies by country) can donate blood. Donors must meet a minimum weight requirement of 50 kg (110 lbs) and pass a basic health screening, ensuring they have no infections, anemia, or recent surgeries.'
             ],
             [
                 'question' => 'How often can I donate blood?',
-                'answer' => 'The frequency of blood donation depends on the type of donation. Whole blood can be donated every 8 weeks (56 days), while platelet donation can be done every 7 days, up to 24 times a year. Plasma donation is allowed every 28 days, up to 13 times a year.'
+                'answer' => 'The frequency of blood donation depends on the type of donation. Whole blood can be donated every 90 days (about 12 weeks), while platelet donation can be done every 7 days, up to 24 times a year. Plasma donation is allowed every 28 days, up to 13 times a year.'
             ],
             [
                 'question' => 'Is blood donation safe?',

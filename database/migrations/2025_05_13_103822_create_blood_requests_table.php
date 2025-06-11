@@ -20,7 +20,8 @@ return new class extends Migration
             $table->string('urgency');
             $table->string('contact_no');
             $table->text('reason');
-            $table->string('location')->nullable();
+            $table->string('location');
+            $table->text('hospital');
             $table->boolean('confirmation')->default(false);
             $table->timestamps();
         });

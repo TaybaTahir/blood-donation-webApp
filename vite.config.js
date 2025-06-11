@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite';
 import laravel from 'laravel-vite-plugin';
 import tailwindcss from '@tailwindcss/vite';
+import   './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+
 
 export default defineConfig({
     plugins: [

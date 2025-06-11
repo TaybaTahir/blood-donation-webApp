@@ -36,6 +36,7 @@ class RequestController extends Controller
             'location'        => 'required|string',
             'reason'          => 'required|string',
             'confirmation'    => 'accepted',
+            'hospital' => 'required|string',
             'selected_donors' => 'nullable|array',
             'selected_donors.*' => 'exists:users,id',
         ]);
@@ -50,7 +51,8 @@ class RequestController extends Controller
             'blood_group'  => $validated['blood_group'],
             'needed_by'    => $validated['needed_by'],
             'urgency'      => $validated['urgency'],
-            'location'     => $validated['location'],
+            'location'     => $validated['location'],            
+            'hospital'     => $validated['hospital'],
             'reason'       => $validated['reason'],
         ]);
 
@@ -71,7 +73,7 @@ class RequestController extends Controller
         }
 
         return redirect()
-            ->route('recipients.findDonors')
+            ->route('home')
             ->with('success', 'Request submitted successfully.');
     }
 

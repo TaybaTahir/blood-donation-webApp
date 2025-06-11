@@ -13,7 +13,7 @@ class DonationResponseMail extends Notification
 {
     use Queueable;
 
-    public $id; // <-- Needed by Laravel Notification system
+    public $id;
 
     protected BloodRequest $bloodRequest;
     protected User $donor;

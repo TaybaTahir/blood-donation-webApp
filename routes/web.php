@@ -80,6 +80,4 @@ Route::post('/donation', [DonationController::class, 'store'])->name('donation.s
 Route::post('/markReceived', [DonationController::class, 'markAsReceived'])->name('donation.markReceived');
 
 
-//Re-donate
-Route::get('/donate', [DonateController::class, 'index'])->name('donate');
-Route::post('/donate', [DonateController::class, 'store'])->name('donate.store');
+

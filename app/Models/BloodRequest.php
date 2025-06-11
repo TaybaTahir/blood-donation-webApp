@@ -17,6 +17,7 @@ class BloodRequest extends Model
         'contact_no',
         'name',
         'location',
+        'hospital',
         'confirmation',
     ];
 

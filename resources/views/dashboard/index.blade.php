@@ -1,8 +1,10 @@
 @extends('layouts.app')
 @section('content')
+@include('components.errorMsg')
+
     @if(Auth::user() && Auth::user()->role == '0')
         <div class="mx-8">
-            <div class="grid gap-6 mb-8 mt-16 md:grid-cols-2 xl:grid-cols-4">
+            <div class="grid gap-2 mb-8 mt-16 md:grid-cols-3 xl:grid-cols-6">
                 <!-- Card -->
                 <div class="flex w-full items-center p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
                     <div
@@ -93,92 +95,117 @@
                     </div>
                 </div>
             </div>
-            <div class="min-w-0 p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
+            <div class="grid grid-cols-2 md:grid-cols-2 gap-4 p-4">
+
+                <div class="w-full h-80 mb-10 bg-white rounded-lg shadow-xs p-8">
                     <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
-                    Total requests
+                        Total Requests
                     </h4>
-                    <canvas id="line"></canvas>
+                    <canvas id="totalChart" class="w-full h-full"></canvas>
+                </div>
+                <div class="w-full h-80 mb-10 bg-white rounded-lg shadow-xs p-8">
+                    <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
+                        Pending Requests
+                    </h4>
+                    <canvas id="pendingChart" class="w-full h-full"></canvas>
+                </div>
+                <div class="w-full h-80 mb-10 bg-white rounded-lg shadow-xs p-8">
+                    <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
+                        Accepted Requests
+                    </h4>
+                    <canvas id="acceptedChart" class="w-full h-full"></canvas>
+                </div>
+                <div class="w-full h-80 mb-10 bg-white rounded-lg shadow-xs p-8">
+                    <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
+                        Rejected Requests
+                    </h4>
+                    <canvas id="rejectedChart" class="w-full h-full"></canvas>
+                </div>
             </div>
-    </div>
-</div>
 
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 
-<script>
-   /**
- * For usage, visit Chart.js docs https://www.chartjs.org/docs/latest/
- */
-const lineConfig = {
-  type: 'line',
-  data: {
-    labels: ['January', 'February', 'March', 'April', 'May', 'June', 'July'],
-    datasets: [
-      {
-        label: 'Organic',
-        /**
-         * These colors come from Tailwind CSS palette
-         * https://tailwindcss.com/docs/customizing-colors/#default-color-palette
-         */
-        backgroundColor: '#0694a2',
-        borderColor: '#0694a2',
-        data: [43, 48, 40, 54, 67, 73, 70],
-        fill: false,
-      },
-      {
-        label: 'Paid',
-        fill: false,
-        /**
-         * These colors come from Tailwind CSS palette
-         * https://tailwindcss.com/docs/customizing-colors/#default-color-palette
-         */
-        backgroundColor: '#7e3af2',
-        borderColor: '#7e3af2',
-        data: [24, 50, 64, 74, 52, 51, 65],
-      },
-    ],
-  },
-  options: {
-    responsive: true,
-    /**
-     * Default legends are ugly and impossible to style.
-     * See examples in charts.html to add your own legends
-     *  */
-    legend: {
-      display: false,
-    },
-    tooltips: {
-      mode: 'index',
-      intersect: false,
-    },
-    hover: {
-      mode: 'nearest',
-      intersect: true,
-    },
-    scales: {
-      x: {
-        display: true,
-        scaleLabel: {
-          display: true,
-          labelString: 'Month',
-        },
-      },
-      y: {
-        display: true,
-        scaleLabel: {
-          display: true,
-          labelString: 'Value',
-        },
-      },
-    },
-  },
-}
+            <script>
+                window.chartTotal = {!! json_encode($total) !!};
+                window.chartPending = {!! json_encode($pending) !!};
+                window.chartAccepted = {!! json_encode($accepted) !!};
+                window.chartRejected = {!! json_encode($rejected) !!};
+            </script>
 
-// change this to the id of your chart element in HMTL
-const lineCtx = document.getElementById('line')
-window.myLine = new Chart(lineCtx, lineConfig)
 
-</script>
+        </div>
 
+    @elseif(Auth::user() && Auth::user()->role == '1')
+        <div class="mt-16 flex items-center justify-center bg-gray-50">
+            <div class="mx-8 w-[60%] bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center">
+                <div class="flex-grow">
+                    <p class="text-md text-gray-700 italic mt-1 text-center">
+                <span class="text-xl font-semibold text-purple-800">
+                    Welcome, {{ Auth::user()->name }}
+                </span><br>
+                        One donation can save up to 3 lives! Donate now to save lives.
+                    </p>
+                </div>
+            </div>
+        </div>
+    <div class="mt-16 mx-8 p-6 w-[95%] shadow-xs mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+                 <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">
+                     Accepted Blood Requests
+                 </h2>
+                 <div class="overflow-x-auto">
+                     <table class="min-w-full text-sm">
+                         <thead class="bg-purple-600 text-white sticky top-0 z-10">
+                         <tr class="text-xs font-semibold tracking-wide text-left  text-white bg-purple-600  uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
+                             <th class="px-4 py-3">Recipient</th>
+                             <th class="px-4 py-3">Blood Group</th>
+                             <th class="px-4 py-3">Contact no.</th>
+                             <th class="px-4 py-3">Needed By</th>
+                             <th class="px-4 py-3">Hospital Name</th>
+                             <th class="px-4 py-3">Status</th>
+                             <th class="px-4 py-3">Action</th>
+                         </tr>
+                         </thead>
+                         @if (Auth::user()->status === 'Pending')
+                         <tbody class="bg-white divide-y">
+                         @forelse(auth()->user()->requestsReceived->where('pivot.status','accepted') as $request)
+                             @php $pivotStatus = $request->pivot->status; @endphp
+                             <tr>
+                                 <td class="px-4 py-3">{{ $request->name }}</td>
+                                 <td class="px-4 py-3">{{ $request->blood_group }}</td>
+                                 <td class="px-4 py-3">{{ $request->contact_no }}</td>
+                                 <td class="px-4 py-3">{{ $request->needed_by }}</td>
+                                 <td class="px-4 py-3">{{ $request->hospital}}</td>
+                                 <td class="px-4 py-3">
+                                    <span class="px-2 py-1 rounded-xl
+                                      {{ $pivotStatus==='donated' ? 'text-green-600 bg-green-200' : 'text-yellow-600 bg-yellow-200' }}">
+                                      {{ ucfirst($pivotStatus) }}
+                                    </span>
+                                 </td>
+                                 <td class="px-4 py-3">
+                                     @if($pivotStatus!=='donated')
+                                         <form action="{{ route('donation.store') }}" method="POST">
+                                             @csrf
+                                             <input name="request_id" value="{{ $request->id }}" hidden>
+                                             <button class="px-3 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">
+                                                 Donated
+                                             </button>
+                                         </form>
+                                     @else
+                                         <span class="text-green-600">Already Donated</span>
+                                     @endif
+                                 </td>
+                             </tr>
+                         @empty
+                             <tr>
+                                 <td colspan="5" class="px-4 py-4 text-center text-gray-500">
+                                     No accepted requests found.
+                                 </td>
+                             </tr>
+                         @endforelse
+                         </tbody>
+                     </table>
+                 </div>
+             </div>
+         @endif
     @elseif(Auth::user() && Auth::user()->role == '2')
 
         <div class="mt-16 flex items-center justify-center bg-gray-50">

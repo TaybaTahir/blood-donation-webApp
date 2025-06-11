@@ -1,12 +1,10 @@
 @extends('layouts.app')
 @section('content')
-@include('components.errorMsg')
-
     @if(Auth::user() && Auth::user()->role == '0')
         <div class="mx-8">
             <div class="grid gap-2 mb-8 mt-16 md:grid-cols-3 xl:grid-cols-6">
                 <!-- Card -->
-                <div class="flex w-full items-center p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
+                <div class="flex w-full items-center p-4 bg-white rounded-lg shadow-xs hover:-translate-y-1 transition-all duration-300 dark:bg-gray-800">
                     <div
                         class="p-3 mr-4 text-purple-500 bg-purple-100 rounded-full dark:text-purple-100 dark:bg-purple-500">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -20,7 +18,7 @@
                     </div>
                 </div>
                 <!-- Card -->
-                <div class="w-full flex items-center p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
+                <div class="w-full flex items-center p-4 bg-white rounded-lg shadow-xs hover:-translate-y-1 transition-all duration-300 dark:bg-gray-800">
                     <div
                         class="p-3 mr-4 text-purple-500 bg-purple-100 rounded-full dark:text-purple-100 dark:bg-purple-500">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -35,7 +33,7 @@
                     </div>
                 </div>
                 <!-- Card -->
-                <div class="w-full flex items-center p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
+                <div class="w-full flex items-center p-4 bg-white rounded-lg shadow-xs hover:-translate-y-1 transition-all duration-300 dark:bg-gray-800">
                     <div
                         class="p-3 mr-4 text-purple-500 bg-purple-100 rounded-full dark:text-purple-100 dark:bg-purple-500">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -50,7 +48,7 @@
                     </div>
                 </div>
                 <!-- Card -->
-                <div class="w-full flex items-center p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
+                <div class="w-full flex items-center p-4 bg-white rounded-lg shadow-xs hover:-translate-y-1 transition-all duration-300 dark:bg-gray-800">
                     <div
                         class="p-3 mr-4 text-purple-500 bg-purple-100 rounded-full dark:text-purple-100 dark:bg-purple-500">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -65,7 +63,7 @@
                     </div>
                 </div>
                 <!-- Card -->
-                <div class="w-full flex items-center p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
+                <div class="w-full flex items-center p-4 bg-white rounded-lg shadow-xs hover:-translate-y-1 transition-all duration-300 dark:bg-gray-800">
                     <div
                         class="p-3 mr-4 text-purple-500 bg-purple-100 rounded-full dark:text-purple-100 dark:bg-purple-500">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -80,7 +78,7 @@
                     </div>
                 </div>
                 <!-- Card -->
-                <div class="w-full flex items-center p-4 bg-white rounded-lg shadow-xs dark:bg-gray-800">
+                <div class="w-full flex items-center p-4 bg-white rounded-lg shadow-xs hover:-translate-y-1 transition-all duration-300 dark:bg-gray-800">
                     <div
                         class="p-3 mr-4 text-purple-500 bg-purple-100 rounded-full dark:text-purple-100 dark:bg-purple-500">
                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -97,25 +95,25 @@
             </div>
             <div class="grid grid-cols-2 md:grid-cols-2 gap-4 p-4">
 
-                <div class="w-full h-80 mb-10 bg-white rounded-lg shadow-xs p-8">
+                <div class="w-full h-64 mb-10">
                     <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
                         Total Requests
                     </h4>
                     <canvas id="totalChart" class="w-full h-full"></canvas>
                 </div>
-                <div class="w-full h-80 mb-10 bg-white rounded-lg shadow-xs p-8">
+                <div class="w-full h-64 mb-10">
                     <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
                         Pending Requests
                     </h4>
                     <canvas id="pendingChart" class="w-full h-full"></canvas>
                 </div>
-                <div class="w-full h-80 mb-10 bg-white rounded-lg shadow-xs p-8">
+                <div class="w-full h-64 mb-10">
                     <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
                         Accepted Requests
                     </h4>
                     <canvas id="acceptedChart" class="w-full h-full"></canvas>
                 </div>
-                <div class="w-full h-80 mb-10 bg-white rounded-lg shadow-xs p-8">
+                <div class="w-full h-64">
                     <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
                         Rejected Requests
                     </h4>
@@ -157,9 +155,7 @@
                          <tr class="text-xs font-semibold tracking-wide text-left  text-white bg-purple-600  uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
                              <th class="px-4 py-3">Recipient</th>
                              <th class="px-4 py-3">Blood Group</th>
-                             <th class="px-4 py-3">Contact no.</th>
                              <th class="px-4 py-3">Needed By</th>
-                             <th class="px-4 py-3">Hospital Name</th>
                              <th class="px-4 py-3">Status</th>
                              <th class="px-4 py-3">Action</th>
                          </tr>
@@ -171,9 +167,7 @@
                              <tr>
                                  <td class="px-4 py-3">{{ $request->name }}</td>
                                  <td class="px-4 py-3">{{ $request->blood_group }}</td>
-                                 <td class="px-4 py-3">{{ $request->contact_no }}</td>
                                  <td class="px-4 py-3">{{ $request->needed_by }}</td>
-                                 <td class="px-4 py-3">{{ $request->hospital}}</td>
                                  <td class="px-4 py-3">
                                     <span class="px-2 py-1 rounded-xl
                                       {{ $pivotStatus==='donated' ? 'text-green-600 bg-green-200' : 'text-yellow-600 bg-yellow-200' }}">

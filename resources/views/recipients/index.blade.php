@@ -125,6 +125,9 @@
                 @endforeach
                 </tbody>
             </table>
+            <div class="flex col-span-4 mt-2 sm:mt-auto sm:justify-end mt-4">
+                {{ $recipients->links('vendor.pagination.paginate') }}
+            </div>
         </div>
     </div>
 @endsection

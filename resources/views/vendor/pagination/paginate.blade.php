@@ -1,5 +1,5 @@
 @if ($paginator->hasPages())
-    <span class="flex col-span-4 mt-2 sm:mt-auto sm:justify-end">
+    <span class="flex col-span-4 mt-2 sm:mt-auto sm:justify-end mr-10">
         <nav aria-label="Table navigation">
             <ul class="inline-flex items-center">
 

@@ -95,25 +95,25 @@
             </div>
             <div class="grid grid-cols-2 md:grid-cols-2 gap-4 p-4">
 
-                <div class="w-full h-64 mb-10">
+                <div class="w-full h-80 mb-10 p-8 bg-white rounded-lg shadow-xs">
                     <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
                         Total Requests
                     </h4>
                     <canvas id="totalChart" class="w-full h-full"></canvas>
                 </div>
-                <div class="w-full h-64 mb-10">
+                <div class="w-full h-80 mb-10 p-8 bg-white rounded-lg shadow-xs">
                     <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
                         Pending Requests
                     </h4>
                     <canvas id="pendingChart" class="w-full h-full"></canvas>
                 </div>
-                <div class="w-full h-64 mb-10">
+                <div class="w-full h-80 mb-10 p-8 bg-white rounded-lg shadow-xs">
                     <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
                         Accepted Requests
                     </h4>
                     <canvas id="acceptedChart" class="w-full h-full"></canvas>
                 </div>
-                <div class="w-full h-64">
+                <div class="w-full h-80 mb-10 p-8 bg-white rounded-lg shadow-xs">
                     <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
                         Rejected Requests
                     </h4>

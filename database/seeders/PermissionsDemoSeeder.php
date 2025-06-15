@@ -25,7 +25,6 @@ class PermissionsDemoSeeder extends Seeder
             'find donors',
             'view faq',
             'view blood types',
-            'donate blood',
             'view roles and permissions',
             'edit profile',
             'edit donors',
@@ -48,7 +47,6 @@ class PermissionsDemoSeeder extends Seeder
         $admin->givePermissionTo([
             'view donors',
             'view recipients',
-            'find donors',
             'view faq',
             'view blood types',
             'view roles and permissions',
@@ -57,7 +55,6 @@ class PermissionsDemoSeeder extends Seeder
             'edit recipients',
             'delete donors',
             'delete recipients',
-            'donate blood'
         ]);
 
 

@@ -119,6 +119,12 @@
                     </h4>
                     <canvas id="rejectedChart" class="w-full h-full"></canvas>
                 </div>
+                <div class="w-full h-80 mb-10 p-8 bg-white rounded-lg shadow-xs">
+                    <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
+                        Total Donations
+                    </h4>
+                    <canvas id="donationCounts" class="w-full h-full"></canvas>
+                </div>
             </div>
 
 
@@ -127,10 +133,12 @@
                 window.chartPending = {!! json_encode($pending) !!};
                 window.chartAccepted = {!! json_encode($accepted) !!};
                 window.chartRejected = {!! json_encode($rejected) !!};
+                window.chartDonations = {!! json_encode($totalDonations) !!};
             </script>
 
 
         </div>
+
 
     @elseif(Auth::user() && Auth::user()->role == '1')
         <div class="mt-16 flex items-center justify-center bg-gray-50">

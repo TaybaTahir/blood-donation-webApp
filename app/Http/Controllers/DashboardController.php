@@ -50,6 +50,7 @@ class DashboardController extends Controller
         $pending = [];
         $accepted = [];
         $rejected = [];
+        $totalDonations = [];
 
         foreach (range(1, 12) as $month) {
             $total[] = DB::table('blood_requests')
@@ -70,6 +71,10 @@ class DashboardController extends Controller
                 ->whereMonth('created_at', $month)
                 ->where('status', 'rejected')
                 ->count();
+            $totalDonations[] = DB::table('donations')
+                ->whereMonth('created_at', $month)
+                ->where('status', 'confirmed')
+                ->count();
         }
         return view('dashboard.index', compact(
             'totalDonors',
@@ -80,7 +85,8 @@ class DashboardController extends Controller
             'femaleRecipients',
             'status',
             'eligible',
-            'total', 'pending', 'accepted', 'rejected'
+            'total', 'pending', 'accepted', 'rejected',
+            'totalDonations'
 
         ));
 

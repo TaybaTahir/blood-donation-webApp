@@ -4,6 +4,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const pending = window.chartPending || [0, 0, 0, 0, 0, 0, 0];
     const accepted = window.chartAccepted || [0, 0, 0, 0, 0, 0, 0];
     const rejected = window.chartRejected || [0, 0, 0, 0, 0, 0, 0];
+    const donationCounts = window.chartDonations || [0, 0, 0, 0, 0, 0, 0]; // ✅ Fixed
 
     const createChart = (ctxId, label, data, color) => {
         const ctx = document.getElementById(ctxId);
@@ -61,4 +62,5 @@ document.addEventListener("DOMContentLoaded", function () {
     createChart("pendingChart", "Pending Requests", pending, "#f6ad55");
     createChart("acceptedChart", "Accepted Requests", accepted, "#0694a2");
     createChart("rejectedChart", "Rejected Requests", rejected, "#f56565");
+    createChart("donationCounts", "Total Donations", donationCounts, "#1c64f2"); // ✅ Corrected
 });

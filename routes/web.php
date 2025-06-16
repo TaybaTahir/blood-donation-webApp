@@ -80,4 +80,6 @@ Route::post('/donation', [DonationController::class, 'store'])->name('donation.s
 Route::post('/markReceived', [DonationController::class, 'markAsReceived'])->name('donation.markReceived');
 
 
+Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
+Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllAsRead'])->name('notifications.markAllAsRead');
 

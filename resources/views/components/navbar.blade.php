@@ -27,16 +27,13 @@
                 <h1>Hello! Admin</h1>
             @endif
         </div>
-        <ul class="flex items-center flex-shrink-0 space-x-6">
-
+        <ul class="flex justify-start flex-shrink-0 space-x-6">
+            <!-- Notification badge -->
             <li class="relative">
-                <button
-                    class="relative align-middle rounded-md focus:outline-none focus:shadow-outline-purple"
-                    @click="toggleNotificationsMenu"
-                    @keydown.escape="closeNotificationsMenu"
-                    aria-label="Notifications"
-                    aria-haspopup="true"
-                >
+                <a href="{{ route('notifications.index') }}"
+                class="relative align-middle rounded-md focus:outline-none focus:shadow-outline-purple"
+                aria-label="Notifications"
+                aria-haspopup="true">
                     <svg
                         class="w-5 h-5"
                         aria-hidden="true"
@@ -47,7 +44,7 @@
                             d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"
                         ></path>
                     </svg>
-                    <!-- Notification badge -->
+
                     @php
                         $unreadCount = auth()->user()->unreadNotifications->count();
                     @endphp
@@ -56,136 +53,12 @@
                         <span
                             class="absolute top-0 right-0 flex items-center justify-center w-4 h-4 text-xs font-bold text-white bg-red-600 rounded-full transform translate-x-1 -translate-y-1"
                         >
-                        {{ $unreadCount }}
+                            {{ $unreadCount }}
+                        </span>
                     @endif
-                </button>
-                <template x-if="isNotificationsMenuOpen">
-                    <ul
-                        x-transition:leave="transition ease-in duration-150"
-                        x-transition:leave-start="opacity-100"
-                        x-transition:leave-end="opacity-0"
-                        @click.away="closeNotificationsMenu"
-                        @keydown.escape="closeNotificationsMenu"
-                        class="absolute right-0 w-56 p-2 mt-2 space-y-2 text-gray-600 bg-white border border-gray-100 rounded-md shadow-md dark:text-gray-300 dark:border-gray-700 dark:bg-gray-700"
-                    >
-                        @php
-                            $unreadNotifications = auth()->user()->unreadNotifications;
-                        @endphp
-
-                        @forelse ($unreadNotifications as $notification)
-                            @php $type = $notification->data['type'] ?? null; @endphp
-
-                            @if ($type === 'donor_request')
-                                <li class="flex">
-                                    <div class="w-full px-2 py-2 border-b border-gray-200 dark:border-gray-700">
-                                        <div class="flex flex-col space-y-1">
-                                            <span class="font-bold text-purple-600">
-                                                Urgent need for {{ $notification->data['blood_group'] ?? 'Unknown' }} blood
-                                            </span>
-                                            <span class="text-xs text-gray-500">
-                                                {{ $notification->data['urgency'] ?? 'Normal' }} urgency – Location: {{ $notification->data['location'] ?? 'Unknown' }}
-                                            </span>
-                                            <span class="text-xs text-gray-400">
-                                             Requested by {{ $notification->data['recipient_name'] ?? 'Unknown' }} – Needed by {{ \Carbon\Carbon::parse($notification->data['needed_by'] ?? now())->format('M d, Y') }}
-                                            </span>
-                                            <div class="mt-2 flex space-x-2">
-                                                <form action="{{ route('notification.accept', $notification->id) }}"
-                                                      method="POST">
-                                                    @csrf
-                                                    <button type="submit"
-                                                            class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-green-700">
-                                                        Accept
-                                                    </button>
-                                                </form>
-
-                                                <form action="{{ route('notification.reject', $notification->id) }}"
-                                                      method="POST">
-                                                    @csrf
-                                                    <button type="submit"
-                                                            class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">
-                                                        Reject
-                                                    </button>
-                                                </form>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-
-                            @elseif ($type === 'recipient_update')
-                                <li class="inline">
-                                    <div
-                                        class="flex flex-col space-y-1 px-2 py-2 border-b border-gray-200 dark:border-gray-700">
-                                        <span class="font-bold text-purple-600 text-lg">Request Response</span>
-                                        <p class="text-sm">
-                                            <strong>Message:</strong> {{ $notification->data['message'] ?? 'No message available' }}
-                                        </p>
-                                        <p class="text-xs">
-                                            <strong>Date:</strong> {{ $notification->created_at->format('M d, Y h:i A') }}
-                                        </p>
-                                        <form method="POST" action="{{ route('notifications.markAsRead', $notification->id) }}">
-                                            @csrf
-                                            <button type="submit"
-                                                    class="mt-2 text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">
-                                                Mark as Read
-                                            </button>
-                                        </form>
-                                    </div>
-                                </li>
-                            @elseif ($type === 'donation_made')
-                                <li class="flex px-2 py-2 border-b border-gray-200 dark:border-gray-700">
-                                    <div class="flex flex-col space-y-1 w-full">
-                                        <span class="font-semibold text-purple-600">
-                                            Blood donated
-                                        </span>
-                                        <span class="text-sm text-gray-700 dark:text-gray-300">
-                                            A <strong>{{ $notification->data['name'] ?? 'Unknown' }}</strong>
-                                            has donated blood group
-                                            <strong>{{ $notification->data['blood_group'] ?? 'Unknown' }}</strong>
-                                        </span>
-                                        <span class="text-xs text-gray-500 dark:text-gray-400">
-                                            {{ $notification->created_at->diffForHumans() }}
-                                        </span>
-                                        <form action="{{ route('notifications.markAsRead', $notification->id) }}"
-                                              method="POST" class="mt-1">
-                                            @csrf
-                                            <button type="submit"
-                                                    class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">
-                                                Mark as Read
-                                            </button>
-                                        </form>
-                                    </div>
-                                </li>
-                            @elseif ($type === 'donation_received')
-                                <li class="flex px-2 py-2 border-b border-gray-200 dark:border-gray-700">
-                                    <div class="flex flex-col space-y-1 w-full">
-                                        <span class="font-semibold text-purple-600">
-                                            Blood Received
-                                        </span>
-                                        <span class="text-sm text-gray-700 dark:text-gray-300">
-                                            A <strong>{{ $notification->data['name'] ?? 'Unknown' }}</strong>
-                                            has received blood group
-                                            <strong>{{ $notification->data['blood_group'] ?? 'Unknown' }}</strong>
-                                        </span>
-                                        <span class="text-xs text-gray-500 dark:text-gray-400">
-                                            {{ $notification->created_at->diffForHumans() }}
-                                        </span>
-                                        <form action="{{ route('notifications.markAsRead', $notification->id) }}"
-                                              method="POST" class="mt-1">
-                                            @csrf
-                                            <button type="submit"
-                                                    class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">
-                                                Mark as Read
-                                            </button>
-                                        </form>
-                                    </div>
-                                </li>
-                            @endif
-                        @empty
-                            <li class="px-2 py-1 text-sm text-gray-500">No new notifications</li>
-                        @endforelse
-                    </ul>
-                </template>
+                </a>
             </li>
+
             <!-- Profile menu -->
             <li class="relative">
                 <button

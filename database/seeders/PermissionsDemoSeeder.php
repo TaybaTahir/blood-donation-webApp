@@ -42,7 +42,7 @@ class PermissionsDemoSeeder extends Seeder
         $admin = Role::firstOrCreate(['name' => 'Admin']);
 
         //give permissions
-        $donor->givePermissionTo(['view faq', 'view blood types','donate blood']);
+        $donor->givePermissionTo(['view faq', 'view blood types']);
         $recipient->givePermissionTo(['find donors', 'view faq', 'view blood types']);
         $admin->givePermissionTo([
             'view donors',

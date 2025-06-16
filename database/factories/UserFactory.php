@@ -28,7 +28,7 @@ class UserFactory extends Factory
         'email' => $this->faker->unique()->safeEmail(),
         'password' => bcrypt('password'),
         'remember_token' => Str::random(10),
-        'role' => 2,  // donor role
+        'role' => 1,  // donor role
         'location_id' => 42, // Ensure this exists
         'blood_group' => $this->faker->randomElement(['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-']),
         'gender' => $this->faker->randomElement(['Male', 'Female']),
@@ -37,7 +37,9 @@ class UserFactory extends Factory
         'latitude' => 31.5427000,
         'longitude' => 74.3325000,
         'dob' => $this->faker->dateTimeBetween('-65 years', '-18 years')->format('Y-m-d'),
-        'reason' => 'Ínjury',
+        'weight' => $this->faker->numberBetween(18, 65), 
+        'last_donation_date' => $this->faker->dateTimeBetween('2024-01-01', 'now')->format('Y-m-d'),
+
     ];
 }
 

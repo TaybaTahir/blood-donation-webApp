@@ -254,20 +254,4 @@
             </li>
         @endcan
     </ul>
-    <div class="mt-auto px-6 py-4 flex justify-center">
-      @can('donate blood')
-        @if($eligible === true)
-            <a href="donate"
-            class="px-8 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg shadow-md transition duration-300 ease-in-out">
-                Donate Now
-            </a>
-        @else
-            <button onclick="alert('You are not eligible to donate yet.')"
-                    class="px-8 py-2 bg-purple-600 hover:bg-purple-700 text-white font-semibold rounded-lg shadow-md transition duration-300 ease-in-out cursor-not-allowed">
-                Donate Now
-            </button>
-        @endif
-     @endcan
-    </div>
-
 </aside>

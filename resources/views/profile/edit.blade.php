@@ -63,11 +63,13 @@
                                 <option value="Female" {{ old('gender', Auth::user()->gender) == 'Female' ? 'selected' : '' }}>Female</option>
                             </select>
                         </div>
+                        @if(Auth::user()->role == 1 || Auth::user()->role == 0)
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Weight</label>
                             <input type="number" name="weight" value="{{ old('weight', Auth::User()->weight) }}"
                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="123 Street, City">
                         </div>
+                        @endif
                         <div class="w-full md:w-1/3">
                             <label class="block text-sm">
                                 <span class="text-gray-700 dark:text-gray-400">City</span>
@@ -94,11 +96,13 @@
                                 </div>
                             </label>
                         </div>
+                        @if(Auth::user()->role == 1 || Auth::user()->role == 0)
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Last Donation Date</label>
                             <input type="date" name="last_donation_date" value="{{ old('last_donation_date', Auth::user()->last_donation_date) }}"
                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="123 Street, City">
                         </div>
+                        @endif
                         <div class="col-span-2">
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Address</label>
                             <input type="text" name="address" value="{{ old('address', Auth::user()->address) }}"

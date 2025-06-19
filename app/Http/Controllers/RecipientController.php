@@ -18,7 +18,7 @@ class RecipientController extends Controller
             ->with(['location','receivedDonations'])->orderByRaw("FIELD(status, 'Pending', 'Donated', 'Received')")
             ->paginate(10);
 
-            
+
         return view('recipients.index', compact('recipients'));
     }
 

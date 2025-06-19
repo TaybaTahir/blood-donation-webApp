@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Controller; // ✅ required for middleware() method
 use App\Models\Donation;
 use Illuminate\Support\Facades\DB;
 use App\Models\User;
@@ -11,9 +12,17 @@ use Carbon\Carbon;
 
 class DashboardController extends Controller
 {
+    public function __construct()
+    {
+        $this->middleware('auth');
+    }
+
     public function index()
     {
         $user = Auth::user();
+        if (!$user) {
+            return redirect()->route('login')->with('error', 'Session expired. Please login again.');
+        }
 
         $totalDonors = User::where('role', '1')->count();
         $maleDonors = User::where('role', '1')->where('gender', 'Male')->count();

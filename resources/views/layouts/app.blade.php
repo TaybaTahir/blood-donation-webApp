@@ -1,6 +1,8 @@
 @include('components.header')
-
-<div class="flex h-screen bg-white">
+@if(session('error'))
+    @include('components.errorMsg')
+@endif
+    <div class="flex h-screen bg-white">
     <div class="md:w-[15%]">
         @include('components.sidebar')
     </div>

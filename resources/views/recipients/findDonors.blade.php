@@ -69,7 +69,7 @@
                                 </thead>
                                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
                                 @foreach($donors as $donor)
-                                        <tr class="text-gray-700 dark:text-gray-400" >
+                                        <tr id="donor-row-{{ $donor->id }}" class="text-gray-700 dark:text-gray-400" >
                                         <td class="px-4 py-3">
                                             <input type="checkbox" name="selected_donors[]" value="{{ $donor->id }}" class="form-checkbox text-purple-600 border border-purple-600">
                                         </td>
@@ -144,48 +144,63 @@
 
 
     {{--    **********************************Map Using Leaflet.js+OpenStreetMap***********************************--}}
-    <script>
-        document.addEventListener("DOMContentLoaded", function () {
-            var lat = parseFloat("{{ $latitude ?? 0 }}");
-            var lng = parseFloat("{{ $longitude ?? 0 }}");
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        var lat = parseFloat("{{ $latitude ?? 0 }}");
+        var lng = parseFloat("{{ $longitude ?? 0 }}");
 
-            if (!lat || !lng) {
-                if (navigator.geolocation) {
-                    navigator.geolocation.getCurrentPosition(function (position) {
-                        document.getElementById('latitude').value = position.coords.latitude;
-                        document.getElementById('longitude').value = position.coords.longitude;
-                        document.forms[0].submit();
-                    }, function () {
-                        alert("Location permission is required.");
-                    });
-                } else {
-                    alert("Geolocation not supported.");
-                }
-                return;
+        if (!lat || !lng) {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(function (position) {
+                    document.getElementById('latitude').value = position.coords.latitude;
+                    document.getElementById('longitude').value = position.coords.longitude;
+                    document.forms[0].submit();
+                }, function () {
+                    alert("Location permission is required.");
+                });
+            } else {
+                alert("Geolocation not supported.");
             }
+            return;
+        }
 
-            var map = L.map('map').setView([lat, lng], 13);
+        var map = L.map('map').setView([lat, lng], 13);
 
-            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                maxZoom: 19,
-                attribution: '&copy; OpenStreetMap contributors'
-            }).addTo(map);
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 19,
+            attribution: '&copy; OpenStreetMap contributors'
+        }).addTo(map);
 
-            var redIcon = L.icon({
-                iconUrl: 'https://maps.gstatic.com/mapfiles/ms2/micons/red-dot.png',
-                iconSize: [32, 32],
-                iconAnchor: [16, 32],
-                popupAnchor: [0, -32]
-            });
-
-            L.marker([lat, lng], { icon: redIcon, title: "You are here" }).addTo(map);
-
-            @foreach($donors as $donor)
-            L.marker([{{ $donor->latitude }}, {{ $donor->longitude }}])
-                .addTo(map)
-                .bindPopup("<strong>{{ $donor->name }}</strong><br>{{ $donor->blood_group }}");
-            @endforeach
+        var redIcon = L.icon({
+            iconUrl: 'https://maps.gstatic.com/mapfiles/ms2/micons/red-dot.png',
+            iconSize: [32, 32],
+            iconAnchor: [16, 32],
+            popupAnchor: [0, -32]
         });
-    </script>
+
+        L.marker([lat, lng], { icon: redIcon, title: "You are here" }).addTo(map);
+
+        @foreach($donors as $donor)
+        var marker = L.marker([{{ $donor->latitude }}, {{ $donor->longitude }}]).addTo(map);
+        marker.bindPopup(`<strong>{{ $donor->name }}</strong><br>{{ $donor->blood_group }}`);
+        marker.on('click', function () {
+            scrollToDonor({{ $donor->id }});
+        });
+        @endforeach
+
+        function scrollToDonor(id) {
+            const row = document.getElementById(`donor-row-${id}`);
+            if (row) {
+                row.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+                // Highlight the row temporarily
+                row.classList.add('bg-purple-100');
+                setTimeout(() => {
+                    row.classList.remove('bg-purple-100');
+                }, 2000);
+            }
+        }
+    });
+</script>
 
 @endsection

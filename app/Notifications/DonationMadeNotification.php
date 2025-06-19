@@ -18,7 +18,7 @@ class DonationMadeNotification extends Notification
     public function __construct(Donation $donation)
     {
         $this->donation = $donation;
-        $this->id = Str::uuid()->toString(); // ✅ Generate a unique ID for the notification
+        $this->id = Str::uuid()->toString();
     }
 
     public function via($notifiable)

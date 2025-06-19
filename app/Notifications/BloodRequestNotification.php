@@ -41,7 +41,7 @@ class BloodRequestNotification extends Notification
     {
         return [
             'type' => 'donor_request',
-            'request_id'    => $this->request->id,       // ← add this line
+            'request_id'    => $this->request->id,
             'blood_group' => $this->request->blood_group,
             'location' => $this->request->location,
             'urgency' => $this->request->urgency,

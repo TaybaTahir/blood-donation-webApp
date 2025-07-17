@@ -1,6 +1,6 @@
 @extends('layouts.app')
 @section('content')
-    <div class="mt-16 mx-8 p-6 w-[95%] shadow-xs mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+    <div class="mt-16 mx-auto p-6 w-full shadow-xs mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
         <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Donors</h2>
         <div class="overflow-x-auto">
             <table class="min-w-full text-sm">
@@ -131,12 +131,12 @@
                     </tr>
                 @endforeach
                 </tbody>
-                
+
             </table>
     <div class="flex col-span-4 mt-2 sm:mt-auto sm:justify-end mt-4">
         {{ $donors->links('vendor.pagination.paginate') }}
     </div>
- 
+
         </div>
     </div>
 @endsection

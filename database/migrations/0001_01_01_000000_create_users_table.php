@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string('name');
             $table->date('dob'); // Date of Birth
             $table->string('email')->unique();
-            $table-> string('password');
+            $table->string('password');
             $table->string('contact_no');
             $table->string('address');
             $table->enum('gender', ['Male', 'Female']); // Gender
@@ -25,6 +25,12 @@ return new class extends Migration
             $table->integer('role')->nullable();
             $table->date('last_donation_date')->nullable();
             $table->string('reason')->nullable();
+            $table->boolean('needs_regular')->default(false);
+            $table->string('medical_report')->nullable();
+            $table->integer('needs_frequency')->nullable();
+            $table->string('hospital')->nullable();
+            $table->date('needed_date')->nullable();
+            $table->enum('approval_status',['pending','approved','rejected'])->default('pending')->nullable();
             $table->enum('status', ['Pending','Donated','Received'])->default('Pending');
             $table->decimal('latitude', 10, 7)->nullable();
             $table->decimal('longitude', 10, 7)->nullable();

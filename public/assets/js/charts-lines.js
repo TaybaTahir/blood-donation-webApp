@@ -5,6 +5,7 @@ document.addEventListener("DOMContentLoaded", function () {
     const accepted = window.chartAccepted || [0, 0, 0, 0, 0, 0, 0];
     const rejected = window.chartRejected || [0, 0, 0, 0, 0, 0, 0];
     const donationCounts = window.chartDonations || [0, 0, 0, 0, 0, 0, 0]; // ✅ Fixed
+    console.log('Approval Chart Data:', window.regularApprovalChartData);
 
     const createChart = (ctxId, label, data, color) => {
         const ctx = document.getElementById(ctxId);

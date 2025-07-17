@@ -1,5 +1,5 @@
 <!-- Desktop sidebar -->
-<aside class="z-20 hidden md:block  overflow-y-auto overflow-x-hidden bg-white dark:bg-gray-800 flex-shrink-0">
+<aside class="z-20 w-64 hidden md:block  overflow-y-auto overflow-x-hidden bg-white dark:bg-gray-800 flex-shrink-0">
     <div class="mt-4 justify-center">
         <a class="inline-flex items-center w-full ml-6  text-2xl font-bold text-gray-800 dark:text-gray-200 "
            href="#">
@@ -12,7 +12,7 @@
         </a>
     </div>
     <ul class="mt-16">
-        <li class="relative px-6 py-6">
+        <li class="relative px-6 py-4">
             <a
                 class=" inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                 href="/home"
@@ -26,7 +26,7 @@
             </a>
         </li>
         @can('view blood types')
-            <li class="relative px-6 py-6">
+            <li class="relative px-6 py-4">
                 <a
                     class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                     href="/types"
@@ -41,7 +41,7 @@
             </li>
         @endcan
         @can('view faq')
-            <li class="relative px-6 py-6">
+            <li class="relative px-6 py-4">
                 <a
                     class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                     href="/faq"
@@ -56,7 +56,7 @@
             </li>
         @endcan
         @can('view donors')
-            <li class="relative px-6 py-6">
+            <li class="relative px-6 py-4">
                 <a
                     class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                     href="/donor"
@@ -71,7 +71,7 @@
             </li>
         @endcan
         @can('view recipients')
-            <li class="relative px-6 py-6">
+            <li class="relative px-6 py-4">
                 <a
                     class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                     href="/recipient"
@@ -86,7 +86,7 @@
             </li>
         @endcan
         @can('find donors')
-            <li class="relative px-6 py-6">
+            <li class="relative px-6 py-4">
                 <a
                     class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                     href="{{route('recipients.findDonors')}}"
@@ -101,7 +101,7 @@
             </li>
         @endcan
         @can('view roles and permissions')
-            <li class="relative px-6 py-6">
+            <li class="relative px-6 py-4">
                 <a
                     class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                     href="/roles"
@@ -151,7 +151,7 @@
         </a>
     </div>
     <ul class="mt-16">
-        <li class="relative px-6 py-6">
+        <li class="relative px-6 py-2">
             <a
                 class=" inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                 href="/home"
@@ -165,7 +165,7 @@
             </a>
         </li>
         @can('view blood types')
-            <li class="relative px-6 py-6">
+            <li class="relative px-6 py-2">
                 <a
                     class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                     href="/types"
@@ -180,7 +180,7 @@
             </li>
         @endcan
         @can('view faq')
-            <li class="relative px-6 py-6">
+            <li class="relative px-6 py-2">
                 <a
                     class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                     href="/faq"
@@ -195,7 +195,7 @@
             </li>
         @endcan
         @can('view donors')
-            <li class="relative px-6 py-6">
+            <li class="relative px-6 py-2">
                 <a
                     class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                     href="/donor"
@@ -210,7 +210,7 @@
             </li>
         @endcan
         @can('view recipients')
-            <li class="relative px-6 py-6">
+            <li class="relative px-6 py-2">
                 <a
                     class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                     href="/recipient"
@@ -225,7 +225,7 @@
             </li>
         @endcan
         @can('find donors')
-            <li class="relative px-6 py-6">
+            <li class="relative px-6 py-2">
                 <a
                     class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                     href="{{route('recipients.findDonors')}}"
@@ -240,7 +240,7 @@
             </li>
         @endcan
         @can('view rolesAndPermissions')
-            <li class="relative px-6 py-6">
+            <li class="relative px-6 py-2">
                 <a
                     class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
                     href="/roles"

@@ -1,8 +1,9 @@
 @extends('layouts.app')
 @section('content')
     @if(Auth::user() && Auth::user()->role == '0')
-        <div class="mx-8">
-            <div class="grid gap-2 mb-8 mt-16 md:grid-cols-3 xl:grid-cols-6">
+        @include('components.errorMsg')
+        <div class="mx-auto">
+            <div class="grid gap-2 mb-8 mt-16 md:grid-cols-6 sm:grid-cols-3">
                 <!-- Card -->
                 <div class="flex w-full items-center p-4 bg-white rounded-lg shadow-xs hover:-translate-y-1 transition-all duration-300 dark:bg-gray-800">
                     <div
@@ -94,7 +95,6 @@
                 </div>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-2 gap-4 p-4">
-
                 <div class="w-full h-80 mb-10 p-8 bg-white rounded-lg shadow-xs">
                     <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
                         Total Requests
@@ -125,6 +125,13 @@
                     </h4>
                     <canvas id="donationCounts" class="w-full h-full"></canvas>
                 </div>
+                <div class="w-full h-80 mb-10 p-8 bg-white rounded-lg shadow-xs">
+                    <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
+                        Recipient Approval Requests
+                    </h4>
+                    <canvas id="regularApprovalChart" class="w-full" height="230vh"></canvas>
+                </div>
+
             </div>
 
 
@@ -134,13 +141,13 @@
                 window.chartAccepted = {!! json_encode($accepted) !!};
                 window.chartRejected = {!! json_encode($rejected) !!};
                 window.chartDonations = {!! json_encode($totalDonations) !!};
+                window.regularApprovalChartData = {!! json_encode($dailyRegularApprovals) !!}; // ✅
             </script>
-
-
-        </div>
+            </div>
 
 
     @elseif(Auth::user() && Auth::user()->role == '1')
+        @include('components.errorMsg')
         <div class="mt-16 flex items-center justify-center bg-gray-50">
             <div class="mx-8 w-[60%] bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center">
                 <div class="flex-grow">
@@ -163,6 +170,8 @@
                          <tr class="text-xs font-semibold tracking-wide text-left  text-white bg-purple-600  uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
                              <th class="px-4 py-3">Recipient</th>
                              <th class="px-4 py-3">Blood Group</th>
+                             <th class="px-4 py-3">Contact no.</th>
+                             <th class="px-4 py-3">Hospital</th>
                              <th class="px-4 py-3">Needed By</th>
                              <th class="px-4 py-3">Status</th>
                              <th class="px-4 py-3">Action</th>
@@ -175,6 +184,8 @@
                              <tr>
                                  <td class="px-4 py-3">{{ $request->name }}</td>
                                  <td class="px-4 py-3">{{ $request->blood_group }}</td>
+                                 <td class="px-4 py-3">{{ $request->contact_no }}</td>
+                                 <td class="px-4 py-3">{{ $request->hospital }}</td>
                                  <td class="px-4 py-3">{{ $request->needed_by }}</td>
                                  <td class="px-4 py-3">
                                     <span class="px-2 py-1 rounded-xl
@@ -209,7 +220,7 @@
              </div>
          @endif
     @elseif(Auth::user() && Auth::user()->role == '2')
-
+        @include('components.errorMsg')
         <div class="mt-16 flex items-center justify-center bg-gray-50">
             <div class="mx-8 w-[60%] bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center">
 

@@ -15,6 +15,8 @@
                     <th class="px-4 py-3">Contact No.</th>
                     <th class="px-4 py-3">Reason</th>
                     <th class="px-4 py-3">Email</th>
+                    <th class="px-4 py-3">Medical Report</th>
+                    <th class="px-4 py-3">Approval Status</th>
                     <th class="px-4 py-3">Status</th>
                     <th class="px-4 py-3">Actions</th>
                 </tr>
@@ -66,6 +68,73 @@
                             <div class="flex items-center text-sm">
                                 <h2>{{$recipient->email}}</h2>
                             </div>
+                        </td>
+                        <td class="px-4 py-3">
+                            @if($recipient->medical_report)
+                                <div class="flex items-center space-x-2 text-sm">
+                                    <a href="{{ asset($recipient->medical_report) }}" target="_blank"
+                                       class="flex items-center justify-between px-2 py-2 text-sm font-medium leading-5 text-purple-600 rounded-lg dark:text-gray-400 focus:outline-none focus:shadow-outline-gray"
+                                    >
+                                        <svg class="w-5 h-5 text-purple-600 dark:text-gray-400" fill="currentColor" viewBox="0 0 20 20">
+                                            <path d="M10 3C5 3 1.73 7.11 1 10c.73 2.89 4 7 9 7s8.27-4.11 9-7c-.73-2.89-4-7-9-7zm0 12a5 5 0 110-10 5 5 0 010 10z"/>
+                                            <path d="M10 7a3 3 0 100 6 3 3 0 000-6z"/>
+                                        </svg>
+                                    </a>
+                                    <a href="{{ asset($recipient->medical_report) }}" download
+                                       class="flex items-center justify-between px-2 py-2 text-sm font-medium leading-5 text-purple-600 rounded-lg dark:text-gray-400 focus:outline-none focus:shadow-outline-gray"
+                                    >
+                                        <svg
+                                            class="w-5 h-5 text-purple-600 dark:text-gray-400"
+                                            aria-hidden="true"
+                                            fill="currentColor"
+                                            viewBox="0 -960 960 960"
+                                        >
+                                            <path d="M440-800v487L216-537l-56 57 320 320 320-320-56-57-224 224v-487h-80Z"/>
+                                        </svg>
+                                    </a>
+                                </div>
+                            @else
+                                <div class="flex items-center text-sm">
+                                    <h2 class="text-red-600">N/A</h2>
+                                </div>
+                            @endif
+                        </td>
+                        <td class="px-4 py-3">
+                            @if($recipient->needs_regular == '1')
+                                <div class="flex items-center space-x-2 text-sm">
+                                @if($recipient->approval_status === 'pending')
+                                    {{-- Approve --}}
+                                    <a href="{{ route('recipient.approve', $recipient->id) }}" title="Approve" class="text-green-600 hover:text-green-800">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 00-1.414 0L8 12.586 4.707 9.293a1 1 0 00-1.414 1.414l4 4a1 1 0 001.414 0l8-8a1 1 0 000-1.414z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </a>
+
+                                    {{-- Reject --}}
+                                    <a href="{{ route('recipient.reject', $recipient->id) }}" title="Reject" class="text-red-600 hover:text-red-800">
+                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 9.293l4.95-4.95a1 1 0 111.414 1.414L11.414 10l4.95 4.95a1 1 0 01-1.414 1.414L10 11.414l-4.95 4.95a1 1 0 01-1.414-1.414L8.586 10 3.636 5.05a1 1 0 011.414-1.414L10 8.586z" clip-rule="evenodd"/>
+                                        </svg>
+                                    </a>
+                                @else
+                                    {{-- Show Status Badge --}}
+                                    @php
+                                        $st = strtolower($recipient->approval_status ?? 'pending');
+                                        $badgeClass =[
+                                            'approved' => 'bg-green-200 text-green-600',
+                                            'rejected' => 'bg-red-200 text-red-600',
+                                        ];
+                                    @endphp
+                                    <span class="font-medium px-2 py-1 rounded-xl {{ $badgeClass[$st] ?? '' }}">
+                                        {{ ucfirst($recipient->approval_status) }}
+                                    </span>
+                                @endif
+                            </div>
+                            @else
+                                <div class="flex items-center text-sm">
+                                    <h2 class="text-red-600">N/A</h2>
+                                </div>
+                            @endif
                         </td>
                         <td class="px-4 py-3">
                             @php

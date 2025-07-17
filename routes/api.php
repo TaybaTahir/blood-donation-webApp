@@ -1,0 +1,156 @@
+<?php
+
+use App\Http\Controllers\DonationController;
+use App\Http\Controllers\NotificationController;
+use App\Http\Controllers\RegisterController;
+use App\Http\Controllers\RequestController;
+use App\Models\BloodRequest;
+use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\RecipientController;
+use App\Models\User;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+
+Route::get('/findDonors', [RecipientController::class, 'findDonors']);
+
+Route::post('/login', [RegisterController::class, 'apiLogin']);
+
+Route::post('/logout', function (Request $request) {
+    $authHeader = $request->header('Authorization'); // e.g., "Bearer token_here"
+
+    if (!$authHeader || !str_starts_with($authHeader, 'Bearer ')) {
+        return response()->json(['error' => 'Token not provided'], 401);
+    }
+
+    $token = substr($authHeader, 7); // remove "Bearer "
+
+    // Delete the token manually from DB
+    $deleted = DB::table('personal_access_tokens')->where('token', hash('sha256', $token))->delete();
+
+    if ($deleted) {
+        return response()->json(['message' => 'Logout successful']);
+    } else {
+        return response()->json(['error' => 'Invalid token']);
+    }
+});
+
+Route::get('/profile', function (Request $request) {
+    $authHeader = $request->header('Authorization'); // Bearer 28|abcxyz...
+
+    if (!$authHeader || !str_starts_with($authHeader, 'Bearer ')) {
+        return response()->json(['error' => 'Token not provided'], 401);
+    }
+
+    $token = substr($authHeader, 7); // full token
+    $parts = explode('|', $token);
+
+    if (count($parts) !== 2) {
+        return response()->json(['error' => 'Malformed token'], 401);
+    }
+
+    $tokenId = $parts[0];
+    $tokenPlain = $parts[1];
+
+    $tokenRecord = DB::table('personal_access_tokens')
+        ->where('id', $tokenId)
+        ->where('token', hash('sha256', $tokenPlain))
+        ->first();
+
+    if (!$tokenRecord) {
+        return response()->json(['error' => 'Invalid token'], 401);
+    }
+
+    $user = \App\Models\User::find($tokenRecord->tokenable_id);
+
+    if (!$user) {
+        return response()->json(['error' => 'User not found'], 404);
+    }
+
+    return response()->json([
+        'id' => $user->id,
+        'name' => $user->name,
+        'email' => $user->email,
+        'blood_group' => $user->blood_group,
+        'city' => $user->location->city,
+        'dob' => $user->dob,
+        'contact_no' => $user->contact_no,
+        'gender' => $user->gender,
+        'address' => $user->address,
+        'profile_pic' => $user->profile_pic ? asset($user->profile_pic) : null,
+    ]);
+});
+Route::post('/request-blood', [RequestController::class, 'submitRequest']);
+
+Route::get('/notifications', [NotificationController::class, 'index']);
+Route::post('/notifications/{id}/accept', [NotificationController::class, 'accept']);
+Route::post('/notifications/{id}/reject', [NotificationController::class, 'reject']);
+Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsRead']);
+Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllAsRead']);
+
+
+
+Route::get('/accepted-requests', function (Request $request) {
+    $authHeader = $request->header('Authorization');
+
+    if (!$authHeader || !str_starts_with($authHeader, 'Bearer ')) {
+        return response()->json(['error' => 'Token not provided'], 401);
+    }
+
+    $token = substr($authHeader, 7);
+    $parts = explode('|', $token);
+
+    if (count($parts) !== 2) {
+        return response()->json(['error' => 'Malformed token'], 401);
+    }
+
+    $tokenId = $parts[0];
+    $tokenPlain = $parts[1];
+
+    $tokenRecord = DB::table('personal_access_tokens')
+        ->where('id', $tokenId)
+        ->where('token', hash('sha256', $tokenPlain))
+        ->first();
+
+    if (!$tokenRecord) {
+        return response()->json(['error' => 'Invalid token'], 401);
+    }
+
+    $user = User::find($tokenRecord->tokenable_id);
+
+    if (!$user) {
+        return response()->json(['error' => 'User not found'], 404);
+    }
+
+    $query = BloodRequest::query();
+
+    if ($user->role == 1) { // Donor
+        $query->whereHas('donors', function ($q) use ($user) {
+            $q->where('donor_id', $user->id)
+                ->where('blood_request_donor.status', 'accepted');
+        });
+    } elseif ($user->role == 2) { // Recipient
+        $query->where('recipient_id', $user->id)
+            ->whereHas('donors', function ($q) {
+                $q->where('blood_request_donor.status', 'accepted');
+            });
+    }
+
+    $requests = $query->with([
+        'recipient',
+        'donations.donor',
+        'donors' => function ($q) {
+            $q->withPivot('status', 'donor_id', 'blood_request_id');
+        }
+    ])->get();
+
+    return response()->json([
+        'user_id' => $user->id,
+        'role' => $user->role,
+        'requests_found' => $requests->count(),
+        'requests' => $requests,
+    ]);
+});
+
+Route::post('/donation/store', [DonationController::class, 'store']);
+Route::post('/donation/markAsReceived', [DonationController::class, 'markAsReceived']);
+

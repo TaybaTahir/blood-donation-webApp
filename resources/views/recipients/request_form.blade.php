@@ -23,7 +23,7 @@
                         <div class="mb-3">
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Recipient's Name</label>
                             <input type="text" name="name" class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
-                                   placeholder="John Doe" required value="{{ old('name', Auth::user()->name) }}"/>
+                                   placeholder="John Doe" required value="{{ old('name', Auth::user()->name) }}" readonly/>
                             <span class="text-xs text-red-600 dark:text-red-400">{{$errors->first('name')}}</span>
                         </div>
 
@@ -39,15 +39,13 @@
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Blood Group</label>
                             <select name="blood_group"
-                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" >
-                                <option value="A+" {{ old('blood_group', Auth::user()->blood_group) == 'A+' ? 'selected' : '' }}>A+</option>
-                                <option value="A-" {{ old('blood_group', Auth::user()->blood_group) == 'A-' ? 'selected' : '' }}>A-</option>
-                                <option value="B+" {{ old('blood_group', Auth::user()->blood_group) == 'B+' ? 'selected' : '' }}>B+</option>
-                                <option value="B-" {{ old('blood_group', Auth::user()->blood_group) == 'B-' ? 'selected' : '' }}>B-</option>
-                                <option value="O+" {{ old('blood_group', Auth::user()->blood_group) == 'O+' ? 'selected' : '' }}>O+</option>
-                                <option value="O-" {{ old('blood_group', Auth::user()->blood_group) == 'O-' ? 'selected' : '' }}>O-</option>
-                                <option value="AB+" {{ old('blood_group', Auth::user()->blood_group) == 'AB+' ? 'selected' : '' }}>AB+</option>
-                                <option value="AB-" {{ old('blood_group', Auth::user()->blood_group) == 'AB-' ? 'selected' : '' }}>AB-</option>
+                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input">
+                                <option value="">Select Blood Group</option>
+                                @foreach ($compatibleBloodGroups as $group)
+                                    <option value="{{ $group }}" {{ old('blood_group', Auth::user()->blood_group) == $group ? 'selected' : '' }}>
+                                        {{ $group }}
+                                    </option>
+                                @endforeach
                             </select>
                         </div>
 
@@ -93,8 +91,9 @@
                                     required>
                                 <option value="">Select City</option>
                                 @foreach($cities as $city)
-                                    <option
-                                        value="{{ $city }}" {{ request('location') == $city ? 'selected' : '' }}>{{ $city }}</option>
+                                    <option value="{{ $city }}" {{ old('location', Auth::user()->location->city) == $city ? 'selected' : '' }}>
+                                        {{ $city }}
+                                    </option>
                                 @endforeach
                             </select>
                             <div class="mt-6 pointer-events-none absolute inset-y-0 right-2 flex items-center text-gray-500">
@@ -116,7 +115,7 @@
                             <textarea name="reason" rows="4" class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="Explain the reason for your blood request..." required>{{old('reason')}}</textarea>
                             <span class="text-xs text-red-600 dark:text-red-400">{{$errors->first('reason')}}</span>
                         </div>
-                    
+
 
                         <!-- Request Confirmation Checkbox -->
                         <div class="mb-3 col-span-2">

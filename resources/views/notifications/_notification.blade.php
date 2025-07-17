@@ -6,9 +6,9 @@
     @if ($type === 'donor_request')
         <div>
             <strong class="text-purple-700">Urgent need for {{ $notification->data['blood_group'] ?? 'Unknown' }} blood</strong><br>
-            <small>{{ $notification->data['urgency'] ?? 'Normal' }} urgency – Location: {{ $notification->data['location'] ?? 'Unknown' }}</small><br>
+            <small>{{ $notification->data['urgency'] ?? 'Normal' }} <span class="text-red-600">urgency</span></small><br>
+            <small> Hospital Name: {{ $notification->data['hospital'] ?? 'Null' }}</small><br>
             <small>Requested by {{ $notification->data['recipient_name'] ?? 'Unknown' }} – Needed by {{ \Carbon\Carbon::parse($notification->data['needed_by'] ?? now())->format('M d, Y') }}</small>
-
             @if ($unread)
                 <div class="mt-2 flex space-x-2">
                     <form action="{{ route('notification.accept', $notification->id) }}" method="POST">

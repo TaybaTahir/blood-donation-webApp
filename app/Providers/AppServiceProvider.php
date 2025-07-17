@@ -35,15 +35,15 @@ public function boot(): void
         }
     });
 
-    View::composer('*', function ($view) { 
-        
+    View::composer('*', function ($view) {
+
         $user = Auth::user();
         $status = '';
         $eligible = false;
 
         if ($user && $user->role == 1) { // only for donors
             if (!$user->last_donation_date) {
-                $status = 'You have not donated yet. You are eligible to donate.';
+                $status = 'ELigible';
                 $eligible = true;
 
                 if ($user->status !== 'Pending') {

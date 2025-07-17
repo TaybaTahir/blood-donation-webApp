@@ -2,7 +2,7 @@
 
 @section('content')
     <div x-data="{ isModalOpen: false, bloodType: '', info: [] }">
-    <div class="mt-16 mx-8 p-6 w-[95%] shadow-sm bg-white overflow-hidden rounded-xl">
+    <div class="mt-16 mx-auto p-6 w-[95%] shadow-sm bg-white overflow-hidden rounded-xl">
             <h2 class="text-2xl font-semibold text-purple-600 dark:text-white mb-8">Blood Types</h2>
              <div class="mt-6 text-center text-lg font-medium text-red-600 mb-6">
                 <span class="italic">"One pint of blood can save up to three lives.</span> <br>
@@ -10,7 +10,7 @@
                 A small act for you, a life-saving miracle for someone else.
             </span>
             </div>
-            <div class="grid gap-6 mb-8 md:grid-cols-2 xl:grid-cols-4">
+            <div class="grid gap-6 mb-8 md:grid-cols-4">
                 @foreach ($bloodTypes as $bloodType)
                     <div
                         @click="isModalOpen = true; bloodType = '{{ $bloodType->type }}'; info = {{ json_encode($bloodType->info) }}"

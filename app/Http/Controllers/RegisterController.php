@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\User;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -16,49 +17,64 @@ class RegisterController extends Controller
     {
         return view('auth.register');
     }
-//Registr
     public function register(Request $request)
     {
-        $request->validate([
+        $validate = $request->validate([
             'name' => 'required',
             'email' => 'required|email|unique:users',
             'password' => ['required','min:8','regex:/^(?=.*[A-Z])(?=.*[!@#$%^&*()\-_=+{};:,<.>]).+$/'],
             'role' => 'required',
             'address' => 'required',
-            'contact_no' => ['required', 'regex:/^\+92[0-9]{10}$/'],
+            'contact_no' => ['required', 'regex:/^(?:\+92|0)[0-9]{10}$/'],
             'dob' => 'required|date',
             'gender' => 'required|in:Male,Female',
             'blood_group' => 'required',
             'location_id' => 'required|exists:locations,id',
+            'latitude' => 'nullable|numeric',
+            'longitude' => 'nullable|numeric',
             'profile_pic' => 'nullable|image|mimes:jpeg,png,jpg',
-            'weight' => 'nullable|numeric',
             'last_donation_date' => 'nullable|date',
-            'reason' => 'nullable|string'
-
+            'weight' => 'nullable|numeric',
+            'reason' => 'nullable|string',
+            'hospital' => 'nullable|string',
+            'needs_regular' => 'nullable|in:yes,no',
+            'needs_frequency' => 'nullable|integer|min:1',
+            'needed_date' => 'nullable|date',
+            'medical_report' => 'nullable|file|mimes:pdf',
         ]);
 
         $user = new User;
-        $user->name = $request->input('name');
-        $user->email = $request->input('email');
-        $user->password = Hash::make($request->input('password'));
-        $user->address = $request->input('address');
-        $user->contact_no = $request->input('contact_no');
-        $user->dob = $request->input('dob');
-        $user->gender = $request->input('gender');
-        $user->blood_group = $request->input('blood_group');
-        $user->role = $request->input('role');
-        $user->location_id = $request->input('location_id');
-        $user->latitude = $request->input('latitude');
-        $user->longitude = $request->input('longitude');
+        $user->name = $validate['name'];
+        $user->email = $validate['email'];
+        $user->password = Hash::make($validate['password']);
+        $user->address = $validate['address'];
+        $user->contact_no = $validate['contact_no'];
+        $user->dob = $validate['dob'];
+        $user->gender = $validate['gender'];
+        $user->blood_group = $validate['blood_group'];
+        $user->role = $validate['role'];
+        $user->location_id = $validate['location_id'];
+        $user->latitude = $validate['latitude'] ?? null;
+        $user->longitude = $validate['longitude'] ?? null;
 
+        if ($user->role == '1') { // Donor
+            $user->weight = $validate['weight'] ?? null;
+            $user->last_donation_date = $validate['last_donation_date'] ?? null;
+        } elseif ($user->role == '2') { // Recipient
+            $user->reason = $validate['reason'] ?? null;
+            $user->hospital = $validate['hospital'] ?? null;
+            $user->needs_regular = ($validate['needs_regular'] ?? 'no') === 'yes' ? true : false;
+            $user->needs_frequency = $validate['needs_frequency'] ?? null;
+            $user->needed_date = $validate['needed_date'] ?? null;
 
-
-        if ($request->role == '1') {
-            $user->weight = $request->input('weight');
-            $user->last_donation_date = $request->input('last_donation_date');
-        } elseif ($request->role == '2') {
-            $user->reason = $request->input('reason');
+            if ($request->hasFile('medical_report')) {
+                $file = $request->file('medical_report');
+                $filename = time() . '_' . $file->getClientOriginalName();
+                $file->move(public_path('uploads/medical_reports'), $filename);
+                $user->medical_report = 'uploads/medical_reports/' . $filename;
+            }
         }
+
         if ($request->hasFile('profile_pic')) {
             $file = $request->file('profile_pic');
             $filename = time() . '_' . $file->getClientOriginalName();
@@ -68,7 +84,7 @@ class RegisterController extends Controller
 
         $user->save();
 
-        switch ($request->input('role')) {
+        switch ($validate['role']) {
             case '0':
                 $user->assignRole('Admin');
                 break;
@@ -96,9 +112,9 @@ class RegisterController extends Controller
         ]);
 
         if (Auth::attempt($credentials)) {
-            $request->session()->regenerate(); 
+            $request->session()->regenerate();
 
-            return redirect()->intended('/home'); 
+            return redirect()->intended('/home');
         }
 
         return back()->withErrors([
@@ -108,9 +124,9 @@ class RegisterController extends Controller
 //Logout
     public function logout(Request $request)
     {
-        Auth::logout(); // Log the user out
-        $request->session()->invalidate(); // Invalidate the session
-        $request->session()->regenerateToken(); // Regenerate the CSRF token
+        Auth::logout();
+        $request->session()->invalidate();
+        $request->session()->regenerateToken();
 
         return redirect()->route('login')->with('success', 'You have been logged out successfully.');
     }
@@ -159,4 +175,32 @@ class RegisterController extends Controller
             ? redirect()->route('login')->with('success', __($status))
             : back()->withErrors(['email' => [__($status)]]);
     }
+    public function apiLogin(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+            'email' => 'required|email',
+            'password' => 'required'
+        ]);
+
+
+        if ($validator->fails()) {
+            return response()->json(['errors' => $validator->errors()]);
+        }
+
+        $user = User::where('email', $request->email)->first();
+
+        if (!$user || !Hash::check($request->password, $user->password)) {
+            return response()->json(['error' => 'Invalid credentials']);
+        }
+
+        $token = $user->createToken('my-app-token')->plainTextToken;
+
+        return response()->json([
+            'message' => 'Login successful',
+            'access_token' => $token,
+            'token_type' => 'Bearer',
+            'user' => $user
+        ], 200);
+    }
+
 }

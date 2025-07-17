@@ -42,7 +42,11 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/recipient/{id}/edit', [RecipientController::class, 'edit'])->name('recipient.edit');
     Route::put('/recipient/{id}', [RecipientController::class, 'update'])->name('recipient.update');
     Route::delete('/recipient/{id}', [RecipientController::class, 'destroy'])->name('recipient.destroy');
-    Route::get('/findDonors', [RecipientController::class, 'findDonors'])->name('recipients.findDonors');
+    Route::match(['get', 'post'], '/findDonors', [RecipientController::class, 'findDonors'])->name('recipients.findDonors');
+
+    //Approval
+    Route::get('/recipient/approve/{id}', [RecipientController::class, 'approve'])->name('recipient.approve');
+    Route::get('/recipient/reject/{id}', [RecipientController::class, 'reject'])->name('recipient.reject');
 
     // Request
     Route::post('/request-form', [RequestController::class, 'showRequestForm'])->name('recipients.showRequestForm');
@@ -50,8 +54,14 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/donation/respond/{request}/{donor}', [RequestController::class, 'handleResponse'])->name('donation.handleResponse');
 
     // Notifications
-    Route::match(['get', 'post'], '/notification/{id}/accept', [NotificationController::class, 'accept'])->name('notification.accept');
-    Route::match(['get', 'post'], '/notification/{id}/reject', [NotificationController::class, 'reject'])->name('notification.reject');
+    Route::match(['get', 'post'], '/notification/{id}/accept', [NotificationController::class, 'accept'])
+        ->where('id', '[0-9a-fA-F\-]+')
+        ->name('notification.accept');
+
+    Route::match(['get', 'post'], '/notification/{id}/reject', [NotificationController::class, 'reject'])
+        ->where('id', '[0-9a-fA-F\-]+')
+        ->name('notification.reject');
+
     Route::post('/notifications/{id}/mark-as-read', [NotificationController::class, 'markAsRead'])->name('notifications.markAsRead');
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllAsRead'])->name('notifications.markAllAsRead');

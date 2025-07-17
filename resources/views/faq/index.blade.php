@@ -1,7 +1,7 @@
 @extends('layouts.app')
 
 @section('content')
-    <div class="mt-16 mx-8 p-6 w-[95%] shadow-sm bg-white overflow-hidden rounded-xl">
+    <div class="mt-16 mx-auto p-6 w-[95%] shadow-sm bg-white overflow-hidden rounded-xl">
         <div class="flex items-center justify-between mb-8">
             <h2 class="text-2xl font-semibold text-purple-600 dark:text-white">Frequently Asked Questions</h2>
         </div>

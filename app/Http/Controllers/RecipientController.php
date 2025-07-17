@@ -15,7 +15,9 @@ class RecipientController extends Controller
     public function index()
     {
         $recipients = User::where('role', '2')
-            ->with(['location','receivedDonations'])->orderByRaw("FIELD(status, 'Pending', 'Donated', 'Received')")
+            ->with(['location','receivedDonations'])
+            ->whereIn('status', ['pending', 'received'])
+            ->orderByRaw("FIELD(approval_status, 'Pending', 'Rejected', 'Approved', 'N/A')")
             ->paginate(10);
 
 
@@ -59,44 +61,71 @@ class RecipientController extends Controller
     public function findDonors(Request $request)
     {
 
+
         $bloodGroup = $request->input('blood_group');
-        $latitude = $request->input('latitude');
         $longitude = $request->input('longitude');
-        $radius = 20; // in KM
+        $latitude = $request->input('latitude');
+        $radius = $request->input('radius',20);
+        $donors = User::findDonors($bloodGroup, $latitude, $longitude, $radius);
 
-        $dateThreshold = Carbon::now()->subDays(90)->toDateString();
 
-        $query = User::where('role', 1)
-            ->whereDate('last_donation_date', '<=', $dateThreshold)
-            ->where('status', 'pending');
-        if ($bloodGroup) {
-            $query->where('blood_group', $bloodGroup);
+        if ($request->wantsJson()) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'List of Donors',
+                'count' => count($donors),
+                'data' => $donors->map(function ($user) {
+                    return [
+                        'id' => $user->id,
+                        'name' => $user->name,
+                        'blood_group' => $user->blood_group,
+                        'contact_no' => $user->contact_no,
+                        'address' => $user->address,
+                        'latitude' => $user->latitude,
+                        'longitude' => $user->longitude,
+                        'distance' => number_format($user->distance, 2),
+                        'location' => [
+                            'city' => $user->location?->city ?? '',
+                        ],
+                    ];
+                }),
+            ]);
         }
 
-        if ($latitude && $longitude) {
-            $haversine = "(6371 * acos(
-                cos(radians(?)) *
-                cos(radians(latitude)) *
-                cos(radians(longitude) - radians(?)) +
-                sin(radians(?)) *
-                sin(radians(latitude))
-            ))";
-
-            $query->select('*')
-                ->selectRaw("$haversine AS distance", [$latitude, $longitude, $latitude])
-                ->having('distance', '<=', $radius)
-                ->orderBy('distance');
-        }
-
-        $donors = $query->get();
-
-        return view('recipients.findDonors', compact('donors', 'latitude', 'longitude', 'bloodGroup'));
+        return view('recipients.findDonors', compact('donors', 'latitude', 'longitude', 'bloodGroup', 'radius'));
     }
+
     public function destroy($id)
     {
         $recipient = User::findOrFail($id);
         $recipient->delete();
         return redirect()->route('recipient')->with('success', 'Recipient deleted successfully!');
+    }
+
+    public function approve($id)
+    {
+        $recipient = User::findOrFail($id);
+
+        if ($recipient->needs_regular && $recipient->approval_status === 'pending') {
+            $recipient->approval_status = 'approved';
+            $recipient->save();
+
+//            Mail::to($recipient->email)->send(new RecipientApproved($recipient));
+        }
+        return redirect()->back()->with('success', 'Recipient request approved successfully.');
+    }
+
+    public function reject($id)
+    {
+        $recipient = User::findOrFail($id);
+
+        if ($recipient->approval_status === 'pending') {
+            $recipient->approval_status = 'rejected';
+            $recipient->save();
+
+//            Mail::to($recipient->email)->send(new RecipientRejected($recipient));
+        }
+        return redirect()->back()->with('success', 'Recipient request rejected');
     }
 }
 

@@ -25,7 +25,7 @@
 
     <ul style="padding-left: 0; list-style: none; font-size: 15px; color: #4a5568; line-height: 1.6;">
         <li><strong>Blood Group:</strong> {{ $request->blood_group }}</li>
-        <li><strong>Location:</strong> {{ $request->location }}</li>
+        <li><strong>Hospital Address:</strong> {{ $request->hospital }}</li>
         <li><strong>Urgency:</strong> {{ $request->urgency }}</li>
         <li><strong>Contact No:</strong> {{ $request->contact_no }}</li>
         <li><strong>Needed By:</strong> {{ \Carbon\Carbon::parse($request->needed_by)->format('F j, Y') }}</li>

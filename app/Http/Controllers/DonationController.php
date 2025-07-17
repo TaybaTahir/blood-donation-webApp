@@ -14,9 +14,39 @@ use Illuminate\Support\Facades\Auth;
 
 class DonationController extends Controller
 {
+    protected function getUserFromToken(Request $request)
+    {
+        $authHeader = $request->header('Authorization');
+
+        if (!$authHeader || !str_starts_with($authHeader, 'Bearer ')) {
+            return null;
+        }
+
+        $token = substr($authHeader, 7);
+        $parts = explode('|', $token);
+        if (count($parts) !== 2) return null;
+
+        $tokenId = $parts[0];
+        $plainToken = $parts[1];
+
+        $record = DB::table('personal_access_tokens')
+            ->where('id', $tokenId)
+            ->where('token', hash('sha256', $plainToken))
+            ->first();
+
+        return $record ? User::find($record->tokenable_id) : null;
+    }
+
     public function store(Request $request)
     {
-        $user = Auth::user();
+        $user = auth()->user() ?? $this->getUserFromToken($request);
+        if (!$user) {
+            return $request->expectsJson()
+                ? response()->json(['error' => 'Unauthorized'], 401)
+                : redirect()->route('login');
+        }
+        \Log::info('User trying to donate:', ['user_id' => $user->id]);
+
         $bloodRequest = BloodRequest::findOrFail($request->input('request_id'));
         $requests = $user->requestsReceived()->wherePivot('status', 'accepted')->get();
 
@@ -49,16 +79,29 @@ class DonationController extends Controller
         $user->status = 'Donated';
         $user->last_donation_date = now();
         $user->save();
-        // Send notification to all admins
         Notification::send($admins, new DonationMadeNotification($donation));
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Donation marked as Donated',
+            ]);
+        }
+
         return redirect()->back()->with('success', 'Donation marked as Donated.');
     }
 
 
-
     public function markAsReceived(Request $request)
     {
-        $user = Auth::user(); 
+        $user = auth()->user() ?? $this->getUserFromToken($request);
+        if (!$user) {
+            return $request->expectsJson()
+                ? response()->json(['error' => 'Unauthorized'], 401)
+                : redirect()->route('login');
+        }
+        \Log::info('User trying to donate:', ['user_id' => $user->id]);
+
 
         $donorId = $request->input('donor_id');
         $requestId = $request->input('request_id');
@@ -70,7 +113,6 @@ class DonationController extends Controller
         if (!$donation) {
             return redirect()->back()->with('error', 'Donation not found.');
         }
-// In markAsReceived()
         $donation->recipient_confirmed_at = now();
 
         if ($donation->donor_confirmed_at && $donation->recipient_confirmed_at) {
@@ -78,7 +120,6 @@ class DonationController extends Controller
         } else {
             $donation->status = 'partial';
         }
-        $donation->save();
 
 
         $donation->save();
@@ -86,6 +127,16 @@ class DonationController extends Controller
         $user->status = 'Received';
         $user->save();
         Notification::send($admins, new DonationReceivedNotification($donation));
+
+
+        if ($request->expectsJson()) {
+            return response()->json([
+                'status' => 200,
+                'message' => 'Donation marked as Donated',
+            ]);
+        }
+
+
         return redirect()->back()->with('success', 'Donation marked as received.');
     }
 

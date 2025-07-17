@@ -7,7 +7,8 @@
             <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Find Donors</h2>
             <div id="map" style="width: 100%; height: 400px;" class="mb-6"></div>
 
-            <form method="GET" action="{{ route('recipients.findDonors') }}" class="flex flex-col md:flex-row md:items-end gap-6 justify-center">
+            <form method="POST" action="{{ route('recipients.findDonors') }}" class="flex flex-col md:flex-row md:items-end gap-6 justify-center">
+                @csrf
                 <div class="w-full md:w-4/12">
                     <label class="block mt-4 text-sm">
                         <span class="text-lg text-gray-700 dark:text-gray-400">Blood Group</span>
@@ -31,6 +32,19 @@
                                 </svg>
                             </div>
                         </div>
+                    </label>
+                </div>
+                <div class="w-full md:w-4/12">
+                    <label class="block mt-4 text-sm">
+                        <span class="text-lg text-gray-700 dark:text-gray-400">Radius (km)</span>
+                        <input type="number"
+                               name="radius"
+                               min="1"
+                               max="500"
+                               value="{{ request('radius') ?? 20 }}"
+                               placeholder="Enter search radius"
+                               class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"
+                               required>
                     </label>
                 </div>
 
@@ -146,59 +160,70 @@
     {{--    **********************************Map Using Leaflet.js+OpenStreetMap***********************************--}}
 <script>
     document.addEventListener("DOMContentLoaded", function () {
-        var lat = parseFloat("{{ $latitude ?? 0 }}");
-        var lng = parseFloat("{{ $longitude ?? 0 }}");
+        const latInput = document.getElementById("latitude");
+        const lngInput = document.getElementById("longitude");
 
-        if (!lat || !lng) {
-            if (navigator.geolocation) {
-                navigator.geolocation.getCurrentPosition(function (position) {
-                    document.getElementById('latitude').value = position.coords.latitude;
-                    document.getElementById('longitude').value = position.coords.longitude;
-                    document.forms[0].submit();
-                }, function () {
-                    alert("Location permission is required.");
+        let initialLat = parseFloat(latInput.value || 0);
+        let initialLng = parseFloat(lngInput.value || 0);
+
+        function initializeMap(lat, lng) {
+            const map = L.map('map').setView([lat, lng], 13);
+
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                maxZoom: 19,
+                attribution: '&copy; OpenStreetMap contributors'
+            }).addTo(map);
+
+            const marker = L.marker([lat, lng], { draggable: true}).addTo(map).bindPopup("You are here").openPopup();
+
+            marker.on('dragend', function (e) {
+                const pos = e.target.getLatLng();
+                latInput.value = pos.lat;
+                lngInput.value = pos.lng;
+            });
+
+            map.on('click', function (e) {
+                const pos = e.latlng;
+                marker.setLatLng(pos);
+                latInput.value = pos.lat;
+                lngInput.value = pos.lng;
+            });
+
+            @foreach($donors ?? [] as $donor)
+            L.marker([{{ $donor->latitude }}, {{ $donor->longitude }}])
+                .addTo(map)
+                .bindPopup(`<strong>{{ $donor->name }}</strong><br>{{ $donor->blood_group }}`)
+                .on('click', () => {
+                    const donor = document.getElementById('donor-row-{{ $donor->id }}');
+                    if (donor) {
+                        donor.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        donor.classList.add('bg-purple-100');
+                        setTimeout(() => donor.classList.remove('bg-purple-100'), 2000);
+                    }
                 });
+            @endforeach
+
+        }
+
+        if (!initialLat || !initialLng) {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    function (position) {
+                        const lat = position.coords.latitude;
+                        const lng = position.coords.longitude;
+                        latInput.value = lat;
+                        lngInput.value = lng;
+                        initializeMap(lat, lng);
+                    },
+                    function () {
+                        alert("Location permission denied. Choose manually.");
+                    }
+                );
             } else {
                 alert("Geolocation not supported.");
             }
-            return;
-        }
-
-        var map = L.map('map').setView([lat, lng], 13);
-
-        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-            maxZoom: 19,
-            attribution: '&copy; OpenStreetMap contributors'
-        }).addTo(map);
-
-        var redIcon = L.icon({
-            iconUrl: 'https://maps.gstatic.com/mapfiles/ms2/micons/red-dot.png',
-            iconSize: [32, 32],
-            iconAnchor: [16, 32],
-            popupAnchor: [0, -32]
-        });
-
-        L.marker([lat, lng], { icon: redIcon, title: "You are here" }).addTo(map);
-
-        @foreach($donors as $donor)
-        var marker = L.marker([{{ $donor->latitude }}, {{ $donor->longitude }}]).addTo(map);
-        marker.bindPopup(`<strong>{{ $donor->name }}</strong><br>{{ $donor->blood_group }}`);
-        marker.on('click', function () {
-            scrollToDonor({{ $donor->id }});
-        });
-        @endforeach
-
-        function scrollToDonor(id) {
-            const row = document.getElementById(`donor-row-${id}`);
-            if (row) {
-                row.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-                // Highlight the row temporarily
-                row.classList.add('bg-purple-100');
-                setTimeout(() => {
-                    row.classList.remove('bg-purple-100');
-                }, 2000);
-            }
+        } else {
+            initializeMap(initialLat, initialLng);
         }
     });
 </script>

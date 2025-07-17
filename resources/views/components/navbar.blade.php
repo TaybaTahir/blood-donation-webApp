@@ -1,3 +1,4 @@
+<div class="flex flex-col flex-1 w-full">
 <nav class="z-10 py-4 bg-white shadow-md dark:bg-gray-800 fix-top">
     <div
         class="container flex items-center justify-between h-full py-2 px-6 mx-auto text-purple-600 dark:text-purple-300"
@@ -147,5 +148,6 @@
         </ul>
     </div>
 </nav>
+</div>
 
 

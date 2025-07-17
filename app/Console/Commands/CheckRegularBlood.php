@@ -56,7 +56,7 @@ class CheckRegularBlood extends Command
             ->whereRaw("ST_Distance_Sphere(POINT(longitude, latitude), POINT(?, ?)) <= ?", [
                 $recipient->longitude,
                 $recipient->latitude,
-                20000
+                30000
             ])->get();
 
         if ($donors->isEmpty()) {
@@ -65,7 +65,7 @@ class CheckRegularBlood extends Command
                 ->whereRaw("ST_Distance_Sphere(POINT(longitude, latitude), POINT(?, ?)) <= ?", [
                     $recipient->longitude,
                     $recipient->latitude,
-                    30000
+                    50000
                 ])->get();
         }
         if ($donors->isEmpty()) {

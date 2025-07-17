@@ -1,8 +1,8 @@
 @extends('layouts.app')
 @section('content')
-    <div class="mt-16 mx-8 p-6 w-[95%] shadow-xs mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
+    <div class="mt-16 mx-auto p-6 w-[95%] shadow-xs mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
         <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Recipients</h2>
-        <div class="overflow-auto">
+        <div class="overflow-x-auto">
             <table class="w-full text-sm">
                 <thead class="bg-purple-600 text-white sticky top-0 z-10">
                 <tr class="text-xs font-semibold tracking-wide text-left  text-white bg-purple-600  uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
@@ -13,7 +13,6 @@
                     <th class="px-4 py-3">City</th>
                     <th class="px-4 py-3">Address</th>
                     <th class="px-4 py-3">Contact No.</th>
-                    <th class="px-4 py-3">Reason</th>
                     <th class="px-4 py-3">Email</th>
                     <th class="px-4 py-3">Medical Report</th>
                     <th class="px-4 py-3">Approval Status</th>
@@ -57,11 +56,6 @@
                         <td class="px-4 py-3">
                             <div class="flex items-center text-sm">
                                 <h2>{{$recipient->contact_no}}</h2>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3">
-                            <div class="flex items-center text-sm">
-                                <h2>{{$recipient->reason}}</h2>
                             </div>
                         </td>
                         <td class="px-4 py-3">

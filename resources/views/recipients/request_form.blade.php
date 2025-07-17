@@ -103,10 +103,18 @@
                             </div>
                         </div>
                         <!-- Hospital location -->
-                        <div class="mb-3 col-span-2">
+                        <div class="mb-3">
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Hospital Address</label>
                             <textarea name="hospital" rows="1" class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="Civil hospital..." required>{{ old('hospital') }}</textarea>
                             <span class="text-xs text-red-600 dark:text-red-400">{{$errors->first('hospital')}}</span>
+                        </div>
+                        <div>
+                            <label class="block text-sm mb-3">
+                                <span class="text-gray-700">Required Units</span>
+                                <input type="number" name="required_units"
+                                       placeholder="1" min="1"
+                                       class="form-input block w-full mt-1 text-sm border-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" value="{{ old('need_frequency') }}" />
+                            </label>
                         </div>
 
                         <!-- Reason for Blood Request -->

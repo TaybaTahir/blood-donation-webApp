@@ -28,6 +28,7 @@ return new class extends Migration
             $table->boolean('needs_regular')->default(false);
             $table->string('medical_report')->nullable();
             $table->integer('needs_frequency')->nullable();
+            $table->integer('required_units')->nullable();
             $table->string('hospital')->nullable();
             $table->date('needed_date')->nullable();
             $table->enum('approval_status',['pending','approved','rejected'])->default('pending')->nullable();

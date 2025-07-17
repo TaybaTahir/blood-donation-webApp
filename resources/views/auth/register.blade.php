@@ -88,7 +88,7 @@
                         </div>
 
                         <div class="col-span-2">
-                            <label class="text-sm">
+                            <label class="block text-sm">
                                 <span class="text-gray-700">Email</span>
                                 <input type="email" name="email" required value="{{ old('email') }}"
                                        placeholder="example@mail.com"
@@ -224,14 +224,19 @@
                                         <input type="text" name="hospital" placeholder="Civil Hospital Lahore"
                                                class="form-input block mt-1 w-full text-sm border-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple"/>
                                     </label>
+                                    <label class="block text-sm mt-4">
+                                        <span class="text-gray-700">Required Units</span>
+                                        <input type="number" name="required_units"
+                                               placeholder="1" min="1"
+                                               class="form-input block w-full mt-1 text-sm border-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple" value="{{ old('need_frequency') }}" />
+                                    </label>
+                                    <label class="block text-sm mt-4">
+                                        <span class="text-gray-700">Reason for Requesting Blood</span>
+                                        <textarea name="reason" rows="1" placeholder="Explain your medical need or situation"
+                                                  class="form-input block w-full mt-1 text-sm border-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple"></textarea>
+                                    </label>
                                 </div>
                             </div>
-
-                            <label class="block text-sm mt-4">
-                                <span class="text-gray-700">Reason for Requesting Blood</span>
-                                <textarea name="reason" rows="1" placeholder="Explain your medical need or situation"
-                                          class="form-input block w-full mt-1 text-sm border-gray-300 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple"></textarea>
-                            </label>
                         </div>
                     </div>
                     <div class="flex justify-between items-center mt-4">
@@ -256,10 +261,16 @@
         const donorFields = document.getElementById('donorFields');
         const recipientFields = document.getElementById('recipientFields');
         const weightInput = document.querySelector('input[name="weight"]');
-        const reasonTextarea = document.querySelector('textarea[name="reason"]');
 
         const needsRegularSelect = document.querySelector('select[name="needs_regular"]');
         const neededRegularlyFields = document.getElementById('neededRegularly');
+
+        const medicalReport = document.querySelector('input[name="medical_report"]');
+        const needsFrequency = document.querySelector('input[name="needs_frequency"]');
+        const neededDate = document.querySelector('input[name="needed_date"]');
+        const hospital = document.querySelector('input[name="hospital"]');
+        const requiredUnits = document.querySelector('input[name="required_units"]');
+        const reasonTextarea = document.querySelector('textarea[name="reason"]');
 
         function toggleFields() {
             const role = roleSelect.value;
@@ -268,17 +279,22 @@
                 donorFields.classList.remove('hidden');
                 recipientFields.classList.add('hidden');
                 weightInput.setAttribute('required', 'required');
-                reasonTextarea.removeAttribute('required');
+
+                // Remove recipient-specific requirements
+                medicalReport?.removeAttribute('required');
+                needsFrequency?.removeAttribute('required');
+                neededDate?.removeAttribute('required');
+                hospital?.removeAttribute('required');
+                requiredUnits?.removeAttribute('required');
+                reasonTextarea?.removeAttribute('required');
             } else if (role === "2") {
-                recipientFields.classList.remove('hidden');
                 donorFields.classList.add('hidden');
-                reasonTextarea.setAttribute('required', 'required');
+                recipientFields.classList.remove('hidden');
                 weightInput.removeAttribute('required');
             } else {
                 donorFields.classList.add('hidden');
                 recipientFields.classList.add('hidden');
                 weightInput.removeAttribute('required');
-                reasonTextarea.removeAttribute('required');
             }
         }
 
@@ -286,24 +302,28 @@
             const value = needsRegularSelect.value;
             if (value === 'yes') {
                 neededRegularlyFields.classList.remove('hidden');
-                // Set required attributes when visible
-                document.querySelector('input[name="medical_report"]').setAttribute('required', 'required');
-                document.querySelector('input[name="needs_frequency"]').setAttribute('required', 'required');
-                document.querySelector('input[name="needed_date"]').setAttribute('required', 'required');
-                document.querySelector('input[name="hospital"]').setAttribute('required', 'required');
+                medicalReport?.setAttribute('required', 'required');
+                needsFrequency?.setAttribute('required', 'required');
+                neededDate?.setAttribute('required', 'required');
+                hospital?.setAttribute('required', 'required');
+                requiredUnits?.setAttribute('required', 'required');
+                reasonTextarea?.setAttribute('required', 'required');
             } else {
                 neededRegularlyFields.classList.add('hidden');
-                // Remove required attributes when hidden
-                document.querySelector('input[name="medical_report"]').removeAttribute('required');
-                document.querySelector('input[name="needs_frequency"]').removeAttribute('required');
+                medicalReport?.removeAttribute('required');
+                needsFrequency?.removeAttribute('required');
+                neededDate?.removeAttribute('required');
+                hospital?.removeAttribute('required');
+                requiredUnits?.removeAttribute('required');
+                reasonTextarea?.removeAttribute('required');
             }
         }
 
-        // Run on initial load
+        // Initialize on load
         toggleFields();
         toggleRegularFields();
 
-        // Add event listeners
+        // Event listeners
         roleSelect.addEventListener('change', toggleFields);
         needsRegularSelect.addEventListener('change', toggleRegularFields);
     });

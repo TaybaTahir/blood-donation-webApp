@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('urgency');
             $table->string('contact_no');
             $table->text('reason');
+            $table->integer('required_units');
             $table->string('location');
             $table->text('hospital');
             $table->boolean('confirmation')->default(false);

@@ -35,6 +35,7 @@ class RegisterController extends Controller
             'profile_pic' => 'nullable|image|mimes:jpeg,png,jpg',
             'last_donation_date' => 'nullable|date',
             'weight' => 'nullable|numeric',
+            'required_units' => 'nullable|integer|min:1',
             'reason' => 'nullable|string',
             'hospital' => 'nullable|string',
             'needs_regular' => 'nullable|in:yes,no',
@@ -62,6 +63,7 @@ class RegisterController extends Controller
             $user->last_donation_date = $validate['last_donation_date'] ?? null;
         } elseif ($user->role == '2') { // Recipient
             $user->reason = $validate['reason'] ?? null;
+            $user->required_units = $validate['required_units'] ?? null;
             $user->hospital = $validate['hospital'] ?? null;
             $user->needs_regular = ($validate['needs_regular'] ?? 'no') === 'yes' ? true : false;
             $user->needs_frequency = $validate['needs_frequency'] ?? null;

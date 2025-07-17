@@ -62,6 +62,7 @@ class RequestController extends Controller
             'location'        => 'required|string',
             'hospital'        => 'required|string',
             'reason'          => 'required|string',
+            'required_units' => 'required|integer|min:1',
             'confirmation'    => 'accepted',
             'selected_donors' => 'nullable|array',
             'selected_donors.*' => 'exists:users,id',
@@ -88,6 +89,7 @@ class RequestController extends Controller
             'location'     => $validated['location'],
             'hospital'     => $validated['hospital'],
             'reason'       => $validated['reason'],
+            'required_units' => $validated['required_units'],
         ]);
         $bloodRequest->load('recipient');
         $recipient->status = 'Pending';

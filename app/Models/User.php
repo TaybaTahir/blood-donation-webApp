@@ -36,6 +36,7 @@ class User extends Authenticatable
         'status',
         'last_donation_date',
         'reason',
+        'required_units',
         'needs_regular',
         'medical_report',
         'hospital',

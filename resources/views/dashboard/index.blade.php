@@ -4,7 +4,7 @@
     @if(Auth::user() && Auth::user()->role == '0')
         @include('components.errorMsg')
         <div class="mx-auto">
-            <div class="grid gap-2 mb-8 mt-16 xs:grid-cols-6 md:grid-cols-3">
+            <div class="grid gap-4 mb-8 mt-16 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
                 <!-- Card -->
                 <div class="flex w-full items-center p-4 bg-white rounded-lg shadow-xs hover:-translate-y-1 transition-all duration-300 dark:bg-gray-800">
                     <div
@@ -95,7 +95,7 @@
                     </div>
                 </div>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-2 gap-4 p-4">
+            <div class="grid gap-4 mb-8 mt-16 grid-cols-1 lg:grid-cols-2">
                 <div class="w-full h-80 mb-10 p-8 bg-white rounded-lg shadow-xs">
                     <h4 class="mb-4 font-semibold text-gray-800 dark:text-gray-300">
                         Total Requests

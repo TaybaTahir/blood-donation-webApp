@@ -1,153 +1,67 @@
-<div class="flex flex-col flex-1 w-full">
-<nav class="z-10 py-4 bg-white shadow-md dark:bg-gray-800 fix-top">
-    <div
-        class="container flex items-center justify-between h-full py-2 px-6 mx-auto text-purple-600 dark:text-purple-300"
-    >
-        <!-- Mobile hamburger -->
-        <button
-            class="p-1 mr-5 -ml-1 rounded-md md:hidden focus:outline-none focus:shadow-outline-purple"
-            @click="toggleSideMenu"
-            aria-label="Menu"
-        >
-            <svg
-                class="w-6 h-6"
-                aria-hidden="true"
-                fill="currentColor"
-                viewBox="0 0 20 20"
+<div class="md:pl-64 flex flex-col flex-1 w-full">
+    <nav class="z-10 py-4 bg-white shadow-md dark:bg-gray-800">
+        <div class="container flex items-center justify-between h-full px-6 mx-auto text-purple-600 dark:text-purple-300">
+            <button
+                class="p-1 mr-5 -ml-1 rounded-md md:hidden focus:outline-none focus:shadow-outline-purple"
+                @click="toggleSideMenu"
+                aria-label="Menu"
             >
-                <path
-                    fill-rule="evenodd"
-                    d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
-                    clip-rule="evenodd"
-                ></path>
-            </svg>
-        </button>
-        <!-- Search input -->
-        <div class="flex justify-center flex-1 lg:mr-32">
-            @if(Auth::user()->role=='0')
-                <h1>Hello! Admin</h1>
-            @endif
-        </div>
-        <ul class="flex justify-start flex-shrink-0 space-x-6">
-            <!-- Notification badge -->
-            <li class="relative">
-                <a href="{{ route('notifications.index') }}"
-                class="relative align-middle rounded-md focus:outline-none focus:shadow-outline-purple"
-                aria-label="Notifications"
-                aria-haspopup="true">
-                    <svg
-                        class="w-5 h-5"
-                        aria-hidden="true"
-                        fill="currentColor"
-                        viewBox="0 0 20 20"
-                    >
-                        <path
-                            d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"
-                        ></path>
-                    </svg>
-
-                    @php
-                        $unreadCount = auth()->user()->unreadNotifications->count();
-                    @endphp
-
-                    @if ($unreadCount > 0)
-                        <span
-                            class="absolute top-0 right-0 flex items-center justify-center w-4 h-4 text-xs font-bold text-white bg-red-600 rounded-full transform translate-x-1 -translate-y-1"
-                        >
-                            {{ $unreadCount }}
-                        </span>
-                    @endif
-                </a>
-            </li>
-
-            <!-- Profile menu -->
-            <li class="relative">
-                <button
-                    class="align-middle rounded-full focus:shadow-outline-purple focus:outline-none"
-                    @click="toggleProfileMenu"
-                    @keydown.escape="closeProfileMenu"
-                    aria-label="Account"
-                    aria-haspopup="true"
+                <svg
+                    class="w-6 h-6"
+                    aria-hidden="true"
+                    fill="currentColor"
+                    viewBox="0 0 20 20"
                 >
-                    <img
-                        class="object-cover w-8 h-8 rounded-full"
-                        src="{{ asset(Auth::user()->profile_pic) }}"
-                        alt=""
-                        aria-hidden="true"
-                    />
-                </button>
-                <template x-if="isProfileMenuOpen">
-                    <ul
-                        x-transition:leave="transition ease-in duration-150"
-                        x-transition:leave-start="opacity-100"
-                        x-transition:leave-end="opacity-0"
-                        @click.away="closeProfileMenu"
-                        @keydown.escape="closeProfileMenu"
-                        class="absolute right-0 w-56 p-2 mt-2 space-y-2 text-gray-600 bg-white border border-gray-100 rounded-md shadow-md dark:border-gray-700 dark:text-gray-300 dark:bg-gray-700"
-                        aria-label="submenu"
-                    >
-                        <li class="flex">
-                            <a
-                                class="inline-flex items-center w-full px-2 py-1 text-sm font-semibold transition-colors duration-150 rounded-md hover:bg-gray-100 hover:text-gray-800 dark:hover:bg-gray-800 dark:hover:text-gray-200"
-                                href="/profile"
-                            >
-                                <svg
-                                    class="w-4 h-4 mr-3 text-purple-500"
-                                    aria-hidden="true"
-                                    fill="none"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                    stroke-width="2"
-                                    viewBox="0 0 24 24"
-                                    stroke="currentColor"
-                                >
-                                    <path
-                                        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                                    ></path>
-                                </svg>
-                                <span class="text-purple-600 hover:underline text-purple-700">Profile</span>
-                            </a>
-                        </li>
-                        <li class="flex">
-                            <form action="/logout" method="POST">
-                                @csrf
-                                <button
-                                    type="submit"
-                                    class="inline-flex items-center w-full px-2 py-1 text-sm font-semibold transition-colors duration-150 rounded-md hover:bg-gray-100 hover:text-gray-800 dark:hover:bg-gray-800 dark:hover:text-gray-200"
-                                >
-                                    <svg
-                                        class="w-4 h-4 mr-3 text-purple-500"
-                                        aria-hidden="true"
-                                        fill="none"
-                                        stroke-linecap="round"
-                                        stroke-linejoin="round"
-                                        stroke-width="2"
-                                        viewBox="0 0 24 24"
-                                        stroke="currentColor"
-                                    >
-                                        <path
-                                            d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1"
-                                        ></path>
-                                    </svg>
-                                    <span class="text-purple-600 hover:underline text-purple-700">Log out</span>
-                                </button>
-                            </form>
-                        </li>
-                    </ul>
-                </template>
-            </li>
-              @if(Auth::user()->role=='1')
-                        <li class="flex">
-                             <div class="flex items-center">
-                                <h2 class="text-xs font-semibold px-2 py-1 rounded-xl {{ $eligible ? 'bg-green-200 text-green-600' : 'bg-red-200 text-red-600' }}">
-                                     {{ $status }}
-                                </h2>
-                             </div>
-                        </li>
-                @endif
-        </ul>
-    </div>
-</nav>
-</div>
+                    <path
+                        fill-rule="evenodd"
+                        d="M3 5a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 10a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1zM3 15a1 1 0 011-1h12a1 1 0 110 2H4a1 1 0 01-1-1z"
+                        clip-rule="evenodd"
+                    ></path>
+                </svg>
+            </button>
 
+            <div class="flex-1 text-center lg:text-left lg:ml-0">
+                @if(Auth::user()->role == '0')
+                    <h1 class="text-lg font-semibold">Hello! Admin</h1>
+                @endif
+            </div>
+            <ul class="flex items-center space-x-6">
+                <li>
+                    <a href="{{ route('notifications.index') }}" class="relative">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"/>
+                        </svg>
+                        @php $uc = auth()->user()->unreadNotifications->count(); @endphp
+                        @if($uc)
+                            <span class="absolute top-0 right-0 flex items-center justify-center w-4 h-4 text-xs font-bold text-white bg-red-600 rounded-full">{{ $uc }}</span>
+                        @endif
+                    </a>
+                </li>
+                <li class="relative">
+                    <button @click="isProfileMenuOpen = !isProfileMenuOpen" class="focus:outline-none">
+                        <img class="object-cover w-8 h-8 rounded-full" src="{{ asset(Auth::user()->profile_pic) }}" alt="Profile"/>
+                    </button>
+                    <div
+                        x-show="isProfileMenuOpen"
+                        x-transition.origin.top.right
+                        @click.away="isProfileMenuOpen = false"
+                        class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 border rounded-md shadow-lg z-30"
+                    >
+                        <a href="/profile" class="block px-4 py-2 text-purple-600 hover:bg-gray-100">Profile</a>
+                        <form method="POST" action="/logout">
+                            @csrf
+                            <button type="submit" class="w-full text-left px-4 py-2 text-purple-600 hover:bg-gray-100">Log out</button>
+                        </form>
+                    </div>
+                </li>
+                @if(Auth::user()->role == '1')
+                    <li>
+              <span class="px-2 py-1 text-xs font-semibold rounded-full {{ $eligible ? 'bg-green-200 text-green-600' : 'bg-red-200 text-red-600' }}">
+                {{ $status }}
+              </span>
+                    </li>
+                @endif
+            </ul>
+        </div>
+    </nav>
 

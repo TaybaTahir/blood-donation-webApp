@@ -33,7 +33,7 @@
                         </svg>
                         @php $uc = auth()->user()->unreadNotifications->count(); @endphp
                         @if($uc)
-                            <span class="absolute top-0 right-0 flex items-center justify-center w-4 h-4 text-xs font-bold text-white bg-red-600 rounded-full">{{ $uc }}</span>
+                            <span class="absolute top-0 right-0 flex items-center justify-center w-3 h-3 text-xs font-bold text-white bg-red-600 rounded-full">{{ $uc }}</span>
                         @endif
                     </a>
                 </li>

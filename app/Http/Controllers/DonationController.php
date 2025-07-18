@@ -14,9 +14,15 @@ use Illuminate\Support\Facades\Notification;
 class DonationController extends Controller
 {
     public function index(){
-        $requests = BloodRequest::paginate(10);
+        $requests = BloodRequest::with('donors')->paginate(10);
         return view('requests.index',compact('requests'));
 
+    }
+    public function destroy($id)
+    {
+        $requests = User::findOrFail($id);
+        $requests->delete();
+        return redirect()->route('requests.index')->with('success', 'Requests deleted successfully!');
     }
     protected function getUserFromToken(Request $request)
     {
@@ -67,10 +73,10 @@ class DonationController extends Controller
             'status' => 'Donated',
             'last_donation_date' => now(),
         ]);
-
         Notification::send(User::where('role', 0)->get(), new DonationMadeNotification($donation));
 
         $this->checkAndUpdateRequestStatus($bloodRequest->id);
+        $this->donationCompleted();
 
         return $request->expectsJson()
             ? response()->json(['status' => 200, 'message' => 'Donation marked as Donated'])
@@ -141,4 +147,20 @@ class DonationController extends Controller
 
         $bloodRequest->save();
     }
+
+    public function donationCompleted(){
+        $donations = DB::table('donations')
+            ->whereNotNull('donor_confirmed_at')
+            ->get();
+            DB::table('blood_request_donor')
+                ->where('donor_id', $donations->donor_id)
+                ->where('blood_request_id', $donations->blood_request_id)
+                ->where('status', 'accepted')
+                ->update([
+                    'status' => 'donated',
+                    'updated_at' => now(),
+                ]);
+        }
+
+
 }

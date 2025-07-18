@@ -1,5 +1,6 @@
 @extends('layouts.app')
 @section('content')
+    <div x-data="{ isModalOpen: false,selectedRequest: {}, selectedDonors: [] }">
     <div class="mt-16 mx-auto p-6 w-[95%] shadow-xs mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
         <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Requests</h2>
         <div class="overflow-x-auto">
@@ -7,30 +8,24 @@
                 <thead class="bg-purple-600 text-white sticky top-0 z-10 whitespace-nowrap">
                 <tr class="text-[12px] font-semibold tracking-wide text-left uppercase border-b bg-purple-600 text-white dark:border-gray-700 dark:text-gray-400 dark:bg-gray-800">
                     <th class="px-4 py-3">Name</th>
-                    <th class="px-4 py-3">DOB</th>
                     <th class="px-4 py-3">Blood Group</th>
                     <th class="px-4 py-3">Needed Date</th>
                     <th class="px-4 py-3">Urgency</th>
-                    <th class="px-4 py-3">Contact No.</th>
-                    <th class="px-4 py-3">Reason</th>
                     <th class="px-4 py-3">Required Units</th>
-                    <th class="px-4 py-3">City</th>
-                    <th class="px-4 py-3">Hospital</th>
                     <th class="px-4 py-3">Status</th>
                     <th class="px-4 py-3">Actions</th>
                 </tr>
                 </thead>
                 <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
                 @foreach($requests as $request)
-                    <tr class="text-gray-700 dark:text-gray-400">
-                        <td class="px-4 py-3">
+                    <tr
+                        class="hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer text-gray-700 dark:text-gray-400"
+                        @click="selectedRequest = {{ json_encode($request) }};
+            selectedDonors = {{ json_encode($request->donors) }};
+            isModalOpen = true;"
+                    >                        <td class="px-4 py-3">
                             <div class="flex items-center text-sm">
                                 <h2>{{$request->name}}</h2>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3">
-                            <div class="flex items-center text-sm">
-                                <h2>{{$request->dob}}</h2>
                             </div>
                         </td>
                         <td class="px-4 py-3">
@@ -50,27 +45,7 @@
                         </td>
                         <td class="px-4 py-3">
                             <div class="flex items-center text-sm">
-                                <h2>{{$request->contact_no}}</h2>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3">
-                            <div class="flex items-center text-sm">
-                                <h2>{{$request->reason}}</h2>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3">
-                            <div class="flex items-center text-sm">
                                 <h2>{{$request->required_units}}</h2>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3">
-                            <div class="flex items-center text-sm">
-                                <h2>{{$request->location}}</h2>
-                            </div>
-                        </td>
-                        <td class="px-4 py-3">
-                            <div class="flex items-center text-sm">
-                                <h2>{{$request->hospital}}</h2>
                             </div>
                         </td>
                         <td class="px-4 py-3">
@@ -121,4 +96,68 @@
             </div>
         </div>
     </div>
+        <div
+            x-show="isModalOpen"
+            x-transition
+            class="fixed inset-0 z-40 flex items-center justify-center bg-black bg-opacity-50"
+        >
+            <div
+                x-show="isModalOpen"
+                x-transition
+                @click.away="isModalOpen = false"
+                @keydown.escape.window="isModalOpen = false"
+                class="bg-white dark:bg-gray-900 w-full max-w-lg mx-4 sm:mx-auto p-6 rounded-lg shadow-lg"
+            >
+                <div class="flex justify-between items-center border-b pb-2 mb-4">
+                    <h3 class="text-xl font-semibold text-purple-700 dark:text-purple-300" x-text="selectedRequest.name"></h3>
+                    <button @click="isModalOpen = false" class="text-gray-400 hover:text-purple-600 text-xl">✖</button>
+                </div>
+                @php
+                    $st = strtolower($request->status ?? 'pending');
+                    $classes = [
+                      'pending'  => 'text-red-600 bg-red-200',
+                      'donated' => 'text-green-600 bg-green-200',
+                      'partial' => 'text-blue-600 bg-blue-200',
+                    ];
+                @endphp
+                <div class="grid grid-cols-2 gap-4 text-sm text-gray-700 dark:text-gray-200">
+                    <div><span class="font-semibold">Blood Group:</span> <p class="inline" x-text="selectedRequest.blood_group"></p></div>
+                    <div><span class="font-semibold">Needed Date:</span> <p class="inline" x-text="selectedRequest.needed_by"></p></div>
+                    <div><span class="font-semibold">Urgency:</span> <p class="inline" x-text="selectedRequest.urgency"></p></div>
+                    <div><span class="font-semibold">Contact No.:</span> <p class="inline"x-text="selectedRequest.contact_no"></p></div>
+                    <div><span class="font-semibold">Reason:</span> <p class="inline" x-text="selectedRequest.reason"></p></div>
+                    <div><span class="font-semibold">Required Units:</span> <p class="inline" x-text="selectedRequest.required_units"></p></div>
+                    <div><span class="font-semibold">Location:</span> <p class="inline" x-text="selectedRequest.location"></p></div>
+                    <div><span class="font-semibold">Status:</span> <p class="inline {{ $classes[$st] ?? '' }} text-white px-2 py-1  rounded-xl" x-text="selectedRequest.status"></p></div>
+                </div>
+                <div class="mt-6 border-t pt-4">
+                    <h4 class="text-md font-semibold text-purple-600 dark:text-purple-300 mb-2">Donors</h4>
+
+                    <template x-if="selectedDonors.length === 0">
+                        <p class="text-sm text-gray-500 dark:text-gray-400">No donors yet.</p>
+                    </template>
+
+                    <ul class="space-y-3">
+                        <template x-for="donor in selectedDonors" :key="donor.id">
+                            <li class="border p-3 rounded bg-gray-50 dark:bg-gray-800">
+                                <div><span class="font-semibold">Name:</span> <p class="inline" x-text="donor.name"></p></div>
+                                <div><span class="font-semibold">Email:</span> <p class="inline" x-text="donor.email"></p></div>
+                                <div><span class="font-semibold">Contact no:</span> <p class="inline" x-text="donor.contact_no"></p></div>
+                                <div><span class="font-semibold">Status:</span>
+                                    <p class="inline px-2 py-1 rounded-xl"
+                                       :class="
+                                       {'text-yellow-600 bg-yellow-200': donor.pivot.status === 'pending',
+                                       'text-blue-600 bg-blue-200': donor.pivot.status === 'accepted',
+                                       'text-green-600 bg-green-200': donor.pivot.status === 'donated',
+                                        'text-red-600 bg-red-200': donor.pivot.status === 'rejected'}"
+                                       x-text="donor.pivot.status">
+                                    </p>
+                                </div>
+                            </li>
+                        </template>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
 @endsection

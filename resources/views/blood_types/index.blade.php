@@ -14,10 +14,10 @@
                 @foreach ($bloodTypes as $bloodType)
                     <div
                         @click="isModalOpen = true; bloodType = '{{ $bloodType->type }}'; info = {{ json_encode($bloodType->info) }}"
-                        class="cursor-pointer rounded-xl shadow-md bg-gray-100 dark:bg-gray-800 hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 hover:ring-2 hover:ring-purple-400 p-5 flex flex-col items-center justify-center text-center"
+                        class="cursor-pointer rounded-xl shadow-md bg-gray-100 dark:bg-gray-800 hover:shadow-xl transform hover:-translate-y-1 transition-all duration-300 hover:ring-2 hover:ring-purple-400 p-2 flex flex-col items-center justify-center text-center"
                     >
                         <img src="{{ asset('assets/img/' . $bloodType->image) }}" alt="{{ $bloodType->type }}"
-                             class="h-34 w-28 object-contain mb-4">
+                             class="md:h-34 md:w-28 xs:h:28 xs:w:22 object-contain mb-4">
                     </div>
                 @endforeach
             </div>

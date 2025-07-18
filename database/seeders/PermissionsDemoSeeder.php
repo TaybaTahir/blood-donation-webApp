@@ -103,7 +103,6 @@ class PermissionsDemoSeeder extends Seeder
                 'location_id' => $lahore->id,              // 💡 Set foreign key
                 'latitude' => $lahore->latitude,
                 'longitude' => $lahore->longitude,
-                'reason' => 'Injury',
                 'profile_pic' => 'https://randomuser.me/api/portraits/women/65.jpg'
             ]
         );

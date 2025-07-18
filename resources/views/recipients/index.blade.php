@@ -97,14 +97,12 @@
                             @if($recipient->needs_regular == '1')
                                 <div class="flex items-center space-x-2 text-sm">
                                 @if($recipient->approval_status === 'pending')
-                                    {{-- Approve --}}
                                     <a href="{{ route('recipient.approve', $recipient->id) }}" title="Approve" class="text-green-600 hover:text-green-800">
                                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                                             <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 00-1.414 0L8 12.586 4.707 9.293a1 1 0 00-1.414 1.414l4 4a1 1 0 001.414 0l8-8a1 1 0 000-1.414z" clip-rule="evenodd"/>
                                         </svg>
                                     </a>
 
-                                    {{-- Reject --}}
                                     <a href="{{ route('recipient.reject', $recipient->id) }}" title="Reject" class="text-red-600 hover:text-red-800">
                                         <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                                             <path fill-rule="evenodd" d="M10 9.293l4.95-4.95a1 1 0 111.414 1.414L11.414 10l4.95 4.95a1 1 0 01-1.414 1.414L10 11.414l-4.95 4.95a1 1 0 01-1.414-1.414L8.586 10 3.636 5.05a1 1 0 011.414-1.414L10 8.586z" clip-rule="evenodd"/>
@@ -136,6 +134,7 @@
                                 $classes = [
                                   'pending'  => 'text-red-600 bg-red-200',
                                   'received' => 'text-green-600 bg-green-200',
+                                  'partial' => 'text-blue-600 bg-blue-200',
                                 ];
                             @endphp
                             <span class="font-medium px-2 py-1 rounded-xl {{ $classes[$st] ?? '' }}">

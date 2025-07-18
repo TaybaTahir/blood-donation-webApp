@@ -1,9 +1,10 @@
+@php use App\Models\Donation; @endphp
 @extends('layouts.app')
 @section('content')
     @if(Auth::user() && Auth::user()->role == '0')
         @include('components.errorMsg')
         <div class="mx-auto">
-            <div class="grid gap-2 mb-8 mt-16 md:grid-cols-6 sm:grid-cols-3">
+            <div class="grid gap-2 mb-8 mt-16 xs:grid-cols-6 md:grid-cols-3">
                 <!-- Card -->
                 <div class="flex w-full items-center p-4 bg-white rounded-lg shadow-xs hover:-translate-y-1 transition-all duration-300 dark:bg-gray-800">
                     <div
@@ -14,7 +15,7 @@
                         </svg>
                     </div>
                     <div>
-                        <p class="mb-2 text-sm font-medium text-gray-600 dark:text-gray-400">Total Donors</p>
+                        <p class="mb-2 text-xm font-medium text-gray-600 dark:text-gray-400">Total Donors</p>
                         <p class="text-lg font-semibold text-gray-700 dark:text-gray-200">{{ $totalDonors }}</p>
                     </div>
                 </div>
@@ -177,7 +178,6 @@
                              <th class="px-4 py-3">Action</th>
                          </tr>
                          </thead>
-                         @if (Auth::user()->status === 'Pending')
                          <tbody class="bg-white divide-y">
                          @forelse(auth()->user()->requestsReceived->where('pivot.status','accepted') as $request)
                              @php $pivotStatus = $request->pivot->status; @endphp
@@ -194,7 +194,7 @@
                                     </span>
                                  </td>
                                  <td class="px-4 py-3">
-                                     @if($pivotStatus!=='donated')
+                                     @if (Auth::user()->status === 'Pending' && $pivotStatus!=='donated')
                                          <form action="{{ route('donation.store') }}" method="POST">
                                              @csrf
                                              <input name="request_id" value="{{ $request->id }}" hidden>
@@ -218,7 +218,6 @@
                      </table>
                  </div>
              </div>
-         @endif
     @elseif(Auth::user() && Auth::user()->role == '2')
         @include('components.errorMsg')
         <div class="mt-16 flex items-center justify-center bg-gray-50">
@@ -248,7 +247,6 @@
                                 <th class="px-4 py-3">Action</th>
                             </tr>
                         </thead>
-                            @if (Auth::user()->status === 'Pending')
                             <tbody class="bg-white dark:bg-gray-800 divide-y dark:divide-gray-700">
                             @foreach(Auth::user()->bloodRequests as $request)
                                 @foreach($request->donors->where('pivot.status', 'accepted') as $donor)
@@ -262,25 +260,31 @@
                                             </div>
                                         </td>
                                         <td class="px-4 py-3">
-                                            @if($donor->pivot->status !== 'received')
-                                        <form action="{{ route('donation.markReceived') }}" method="POST">
-                                            @csrf
-                                            <input type="hidden" name="donor_id" value="{{ $donor->pivot->donor_id }}">
-                                            <input type="hidden" name="request_id" value="{{ $donor->pivot->blood_request_id }}">
-                                            <button type="submit"
-                                                                class="flex items-center justify-between px-3 py-2 text-sm font-medium leading-5 text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:shadow-outline-gray">
+                                            @php
+                                                $donation = \App\Models\Donation::where('donor_id', $donor->id)
+                                                            ->where('blood_request_id', $request->id)
+                                                            ->first();
+                                            @endphp
+
+                                            @if ($donation && !in_array($donation->status, ['confirmed', 'received']))
+                                                <form action="{{ route('donation.markReceived') }}" method="POST">
+                                                    @csrf
+                                                    <input type="hidden" name="donor_id" value="{{ $donor->id }}">
+                                                    <input type="hidden" name="request_id" value="{{ $request->id }}">
+                                                    <button type="submit"
+                                                            class="flex items-center justify-between px-3 py-2 text-sm font-medium leading-5 text-white bg-purple-600 rounded-lg hover:bg-purple-700 focus:outline-none focus:shadow-outline-gray">
                                                         Received
-                                                        </button>
-                                        </form>
+                                                    </button>
+                                                </form>
                                             @else
                                                 <span class="text-sm text-green-600">Blood Received</span>
                                             @endif
                                         </td>
+
                                     </tr>
                                 @endforeach
                             @endforeach
                         </tbody>
-                            @endif
                     </table>
         </div>
     @endif

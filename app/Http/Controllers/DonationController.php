@@ -4,34 +4,28 @@ namespace App\Http\Controllers;
 
 use App\Models\Donation;
 use App\Models\BloodRequest;
-use App\Notifications\DonationReceivedNotification;
-use Illuminate\Support\Facades\DB;
 use App\Models\User;
-use Illuminate\Support\Facades\Notification;
 use App\Notifications\DonationMadeNotification;
+use App\Notifications\DonationReceivedNotification;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 
 class DonationController extends Controller
 {
     protected function getUserFromToken(Request $request)
     {
         $authHeader = $request->header('Authorization');
-
-        if (!$authHeader || !str_starts_with($authHeader, 'Bearer ')) {
-            return null;
-        }
+        if (!$authHeader || !str_starts_with($authHeader, 'Bearer ')) return null;
 
         $token = substr($authHeader, 7);
         $parts = explode('|', $token);
+
         if (count($parts) !== 2) return null;
 
-        $tokenId = $parts[0];
-        $plainToken = $parts[1];
-
         $record = DB::table('personal_access_tokens')
-            ->where('id', $tokenId)
-            ->where('token', hash('sha256', $plainToken))
+            ->where('id', $parts[0])
+            ->where('token', hash('sha256', $parts[1]))
             ->first();
 
         return $record ? User::find($record->tokenable_id) : null;
@@ -45,52 +39,38 @@ class DonationController extends Controller
                 ? response()->json(['error' => 'Unauthorized'], 401)
                 : redirect()->route('login');
         }
-        \Log::info('User trying to donate:', ['user_id' => $user->id]);
 
         $bloodRequest = BloodRequest::findOrFail($request->input('request_id'));
-        $requests = $user->requestsReceived()->wherePivot('status', 'accepted')->get();
 
         $donation = Donation::firstOrCreate(
             [
                 'donor_id' => $user->id,
                 'recipient_id' => $bloodRequest->recipient_id,
                 'blood_request_id' => $bloodRequest->id,
-            ],
-            [
-                'donor_id' => $user->id,
-                'recipient_id' => $bloodRequest->recipient_id,
-                'blood_request_id' => $bloodRequest->id,
-                'donor_confirmed_at' => now(),
-                'status' => 'partial',
             ]
         );
 
         $donation->donor_confirmed_at = now();
 
-        if ($donation->donor_confirmed_at && $donation->recipient_confirmed_at) {
-            $donation->status = 'confirmed';
-        } else {
-            $donation->status = 'partial';
-        }
+        $donation->status = ($donation->donor_confirmed_at && $donation->recipient_confirmed_at)
+            ? 'confirmed'
+            : 'partial';
+
         $donation->save();
 
-        $admins = User::where('role', 0)->get();
+        $user->update([
+            'status' => 'Donated',
+            'last_donation_date' => now(),
+        ]);
 
-        $user->status = 'Donated';
-        $user->last_donation_date = now();
-        $user->save();
-        Notification::send($admins, new DonationMadeNotification($donation));
+        Notification::send(User::where('role', 0)->get(), new DonationMadeNotification($donation));
 
-        if ($request->expectsJson()) {
-            return response()->json([
-                'status' => 200,
-                'message' => 'Donation marked as Donated',
-            ]);
-        }
+        $this->checkAndUpdateRequestStatus($bloodRequest->id);
 
-        return redirect()->back()->with('success', 'Donation marked as Donated.');
+        return $request->expectsJson()
+            ? response()->json(['status' => 200, 'message' => 'Donation marked as Donated'])
+            : redirect()->back()->with('success', 'Donation marked as Donated.');
     }
-
 
     public function markAsReceived(Request $request)
     {
@@ -100,45 +80,60 @@ class DonationController extends Controller
                 ? response()->json(['error' => 'Unauthorized'], 401)
                 : redirect()->route('login');
         }
-        \Log::info('User trying to donate:', ['user_id' => $user->id]);
-
 
         $donorId = $request->input('donor_id');
         $requestId = $request->input('request_id');
 
-        $donation = Donation::where('donor_id', $donorId)
-            ->where('blood_request_id', $requestId)
-            ->first();
+        $donation = Donation::where([
+            ['donor_id', $donorId],
+            ['blood_request_id', $requestId],
+        ])->first();
 
         if (!$donation) {
             return redirect()->back()->with('error', 'Donation not found.');
         }
+
         $donation->recipient_confirmed_at = now();
-
-        if ($donation->donor_confirmed_at && $donation->recipient_confirmed_at) {
-            $donation->status = 'confirmed';
-        } else {
-            $donation->status = 'partial';
-        }
-
-
+        $donation->status = ($donation->donor_confirmed_at && $donation->recipient_confirmed_at)
+            ? 'confirmed'
+            : 'partial';
         $donation->save();
-        $admins = User::where('role', 0)->get();
-        $user->status = 'Received';
-        $user->save();
-        Notification::send($admins, new DonationReceivedNotification($donation));
 
+        $requestModel = BloodRequest::find($requestId);
+        $confirmedCount = Donation::where('blood_request_id', $requestId)
+            ->whereNotNull('donor_confirmed_at')
+            ->whereNotNull('recipient_confirmed_at')
+            ->count();
 
-        if ($request->expectsJson()) {
-            return response()->json([
-                'status' => 200,
-                'message' => 'Donation marked as Donated',
-            ]);
+        if ($confirmedCount >= $requestModel->required_units) {
+            $requestModel->recipient->update(['status' => 'Received']);
+        } elseif ($confirmedCount >= 1) {
+            $requestModel->recipient->update(['status' => 'Partial']);
         }
 
+        Notification::send(User::where('role', 0)->get(), new DonationReceivedNotification($donation));
 
-        return redirect()->back()->with('success', 'Donation marked as received.');
+        $this->checkAndUpdateRequestStatus($requestId);
+
+        return $request->expectsJson()
+            ? response()->json(['status' => 200, 'message' => 'Donation marked as received'])
+            : redirect()->back()->with('success', 'Donation marked as received.');
     }
 
+    private function checkAndUpdateRequestStatus($requestId)
+    {
+        $bloodRequest = BloodRequest::find($requestId);
 
+        $confirmedCount = Donation::where('blood_request_id', $requestId)
+            ->where('status', 'confirmed')
+            ->count();
+
+        if ($confirmedCount >= $bloodRequest->required_units) {
+            $bloodRequest->status = 'donated';
+        } elseif ($confirmedCount >= 1) {
+            $bloodRequest->status = 'partial';
+        }
+
+        $bloodRequest->save();
+    }
 }

@@ -16,8 +16,8 @@ class RecipientController extends Controller
     {
         $recipients = User::where('role', '2')
             ->with(['location','receivedDonations'])
-            ->whereIn('status', ['pending', 'received'])
-            ->orderByRaw("FIELD(approval_status, 'Pending', 'Rejected', 'Approved', 'N/A')")
+            ->whereIn('status', ['pending','partial', 'received'])
+            ->orderByRaw("FIELD(approval_status, 'Pending','Partial', 'Rejected', 'Approved', 'N/A')")
             ->paginate(10);
 
 

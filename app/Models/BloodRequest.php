@@ -20,6 +20,7 @@ class BloodRequest extends Model
         'location',
         'hospital',
         'confirmation',
+        'status',
     ];
 
     // Donors attached to the request (many-to-many)
@@ -33,6 +34,10 @@ class BloodRequest extends Model
     public function recipient()
     {
         return $this->belongsTo(User::class, 'recipient_id');
+    }
+    public function donations()
+    {
+        return $this->hasMany(Donation::class);
     }
 
 }

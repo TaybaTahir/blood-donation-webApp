@@ -24,6 +24,7 @@ return new class extends Migration
             $table->string('location');
             $table->text('hospital');
             $table->boolean('confirmation')->default(false);
+            $table->enum('status', ['pending', 'partial', 'donated'])->default('pending');
             $table->timestamps();
         });
     }

@@ -25,6 +25,7 @@ class PermissionsDemoSeeder extends Seeder
             'view recipients',
             'find donors',
             'view faq',
+            'view requests',
             'view blood types',
             'view roles and permissions',
             'edit profile',

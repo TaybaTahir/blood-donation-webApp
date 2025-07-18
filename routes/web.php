@@ -13,7 +13,6 @@ use App\Http\Controllers\DonationController;
 use App\Http\Controllers\RoleController;
 use Illuminate\Support\Facades\Route;
 
-// Public routes (no login needed)
 Route::get('/', [RegisterController::class, 'index']);
 Route::post('/register', [RegisterController::class, 'register']);
 Route::get('/login', [RegisterController::class, 'login'])->name('login');
@@ -25,7 +24,6 @@ Route::post('/forgot-password', [RegisterController::class, 'sendResetLink'])->n
 Route::get('/reset-password/{token}', [RegisterController::class, 'reset'])->name('password.reset');
 Route::post('/reset-password', [RegisterController::class, 'resetPassword'])->name('password.update');
 
-// Protected routes (require login)
 Route::middleware(['auth'])->group(function () {
 
     // Dashboard
@@ -82,6 +80,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/types', [BloodTypeController::class, 'index'])->name('types.index');
 
     // Donations
+    Route::get('/requests', [DonationController::class, 'index'])->name('requests.index');
     Route::post('/donation', [DonationController::class, 'store'])->name('donation.store');
     Route::post('/markReceived', [DonationController::class, 'markAsReceived'])->name('donation.markReceived');
 });

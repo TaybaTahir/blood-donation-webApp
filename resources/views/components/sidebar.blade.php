@@ -102,10 +102,25 @@
                 </a>
             </li>
         @endcan
-        @can('view roles and permissions')
+        @can('view requests')
             <li class="relative px-6 py-2">
                 <a
                     class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+                    href="{{route('requests.index')}}"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                         class=" fill-purple-500">
+                        <path d="M440-240h80v-40h40q17 0 28.5-11.5T600-320v-120q0-17-11.5-28.5T560-480H440v-40h160v-80h-80v-40h-80v40h-40q-17 0-28.5 11.5T360-560v120q0 17 11.5 28.5T400-400h120v40H360v80h80v40ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h320l240 240v480q0 33-23.5 56.5T720-80H240Zm0-80h480v-446L526-800H240v640Zm0 0v-640 640Z"/>
+                    </svg>
+
+                        <span class="ml-4 text-purple-600 hover:underline">Requests</span>
+                </a>
+            </li>
+        @endcan
+        @can('view roles and permissions')
+            <li class="relative px-6 py-2">
+                <a
+                    class="inline-flex items-center text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 whitespace-nowrap"
                     href="/roles"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
@@ -211,10 +226,24 @@
                 </a>
             </li>
         @endcan
-        @can('view roles and permissions')
+        @can('view requests')
             <li class="relative px-6 py-4">
                 <a
                     class="inline-flex items-center w-full text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200"
+                    href="{{route('requests.index')}}"
+                >
+                    <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                         class=" fill-purple-500">
+                        <path d="M440-240h80v-40h40q17 0 28.5-11.5T600-320v-120q0-17-11.5-28.5T560-480H440v-40h160v-80h-80v-40h-80v40h-40q-17 0-28.5 11.5T360-560v120q0 17 11.5 28.5T400-400h120v40H360v80h80v40ZM240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h320l240 240v480q0 33-23.5 56.5T720-80H240Zm0-80h480v-446L526-800H240v640Zm0 0v-640 640Z"/>
+                    </svg>
+                    <span class="ml-4 text-purple-600 hover:underline">Requests</span>
+                </a>
+            </li>
+        @endcan
+        @can('view roles and permissions')
+            <li class="relative px-6 py-4">
+                <a
+                    class="inline-flex items-center text-lg font-semibold transition-colors duration-150 hover:text-gray-800 dark:hover:text-gray-200 whitespace-nowrap"
                     href="/roles"
                 >
                     <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"

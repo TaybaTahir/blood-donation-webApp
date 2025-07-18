@@ -3,9 +3,9 @@
     <div class="mt-16 mx-auto p-6 w-full shadow-xs mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md p-6">
         <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Donors</h2>
         <div class="overflow-x-auto">
-            <table class="w-full text-sm">
-                <thead class="bg-purple-600 text-white sticky top-0 z-10">
-                <tr class="text-xs font-semibold tracking-wide text-left  text-white bg-purple-600  uppercase border-b dark:border-gray-700 bg-gray-50 dark:text-gray-400 dark:bg-gray-800">
+            <table class="w-full overflow-x-auto">
+                <thead class="bg-purple-600 text-white sticky top-0 z-10 whitespace-nowrap">
+                <tr class="text-[12px] font-semibold tracking-wide text-left uppercase border-b bg-purple-600 text-white dark:border-gray-700 dark:text-gray-400 dark:bg-gray-800">
                     <th class="px-4 py-3">Name</th>
                     <th class="px-4 py-3">DOB</th>
                     <th class="px-4 py-3">Gender</th>

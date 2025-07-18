@@ -13,6 +13,11 @@ use Illuminate\Support\Facades\Notification;
 
 class DonationController extends Controller
 {
+    public function index(){
+        $requests = BloodRequest::paginate(10);
+        return view('requests.index',compact('requests'));
+
+    }
     protected function getUserFromToken(Request $request)
     {
         $authHeader = $request->header('Authorization');

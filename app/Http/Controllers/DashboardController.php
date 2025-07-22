@@ -40,7 +40,7 @@ class DashboardController extends Controller
 
             $accepted[] = DB::table('blood_request_donor')
                 ->whereMonth('created_at', $month)
-                ->where('status', 'accepted')
+                ->where('status', ['accepted'])
                 ->count(); // ← this counts all rows with accepted
 
             $rejected[] = DB::table('blood_request_donor')

@@ -179,8 +179,22 @@
                          </tr>
                          </thead>
                          <tbody class="bg-white divide-y">
-                         @forelse(auth()->user()->requestsReceived->where('pivot.status','accepted') as $request)
-                             @php $pivotStatus = $request->pivot->status; @endphp
+                         @php
+                             $requests = auth()->user()->requestsReceived->filter(function ($req) {
+                                 return in_array($req->pivot->status, ['accepted', 'donated']);
+                             });
+                         @endphp
+
+                         @forelse($requests as $request)
+                             @php
+                                 $pivotStatus = $request->pivot->status;
+
+                                 $donation = \App\Models\Donation::where('donor_id', auth()->id())
+                                     ->where('blood_request_id', $request->id)
+                                     ->first();
+                             @endphp
+                             @if(in_array($pivotStatus, ['accepted', 'donated']))
+
                              <tr>
                                  <td class="px-4 py-3">{{ $request->name }}</td>
                                  <td class="px-4 py-3">{{ $request->blood_group }}</td>
@@ -188,29 +202,30 @@
                                  <td class="px-4 py-3">{{ $request->hospital }}</td>
                                  <td class="px-4 py-3">{{ $request->needed_by }}</td>
                                  <td class="px-4 py-3">
-                                    <span class="px-2 py-1 rounded-xl
-                                      {{ $pivotStatus==='donated' ? 'text-green-600 bg-green-200' : 'text-yellow-600 bg-yellow-200' }}">
-                                      {{ ucfirst($pivotStatus) }}
-                                    </span>
+            <span class="px-2 py-1 rounded-xl
+                {{ $pivotStatus === 'donated' ? 'text-green-600 bg-green-200' : 'text-yellow-600 bg-yellow-200' }}">
+                {{ ucfirst($pivotStatus) }}
+            </span>
                                  </td>
                                  <td class="px-4 py-3">
-                                     @if (Auth::user()->status === 'Pending' && $pivotStatus!=='donated')
+                                     @if($donation && $donation->donor_confirmed_at)
+                                         <span class="text-green-600">Already Donated</span>
+                                     @else
                                          <form action="{{ route('donation.store') }}" method="POST">
                                              @csrf
-                                             <input name="request_id" value="{{ $request->id }}" hidden>
+                                             <input type="hidden" name="request_id" value="{{ $request->id }}">
                                              <button class="px-3 py-2 bg-purple-600 text-white rounded hover:bg-purple-700">
                                                  Donated
                                              </button>
                                          </form>
-                                     @else
-                                         <span class="text-green-600">Already Donated</span>
                                      @endif
                                  </td>
                              </tr>
+                             @endif
                          @empty
                              <tr>
-                                 <td colspan="5" class="px-4 py-4 text-center text-gray-500">
-                                     No accepted requests found.
+                                 <td colspan="7" class="px-4 py-4 text-center text-gray-500">
+                                     No accepted or donated requests found.
                                  </td>
                              </tr>
                          @endforelse
@@ -249,7 +264,9 @@
                         </thead>
                             <tbody class="bg-white dark:bg-gray-800 divide-y dark:divide-gray-700">
                             @foreach(Auth::user()->bloodRequests as $request)
-                                @foreach($request->donors->where('pivot.status', 'accepted') as $donor)
+                                @foreach($request->donors->filter(function($donor) {
+                                    return in_array($donor->pivot->status, ['accepted', 'donated']);
+                                }) as $donor)
                                     <tr>
                                         <td class="px-4 py-3">{{ $donor->name }}</td>
                                         <td class="px-4 py-3">{{ $donor->email }}</td>
@@ -261,12 +278,15 @@
                                         </td>
                                         <td class="px-4 py-3">
                                             @php
-                                                $donation = \App\Models\Donation::where('donor_id', $donor->id)
-                                                            ->where('blood_request_id', $request->id)
-                                                            ->first();
-                                            @endphp
+                                                $donation = \App\Models\Donation::where('recipient_id',  auth()->id())
+                                                ->where('blood_request_id', $request->id)
+                                                ->first();
 
-                                            @if ($donation && !in_array($donation->status, ['confirmed', 'received']))
+                                            @endphp
+                                            @if($donation && $donation->recipient_confirmed_at)
+                                                <span class="text-sm text-green-600">Blood Received</span>
+
+                                            @else
                                                 <form action="{{ route('donation.markReceived') }}" method="POST">
                                                     @csrf
                                                     <input type="hidden" name="donor_id" value="{{ $donor->id }}">
@@ -276,9 +296,9 @@
                                                         Received
                                                     </button>
                                                 </form>
-                                            @else
-                                                <span class="text-sm text-green-600">Blood Received</span>
                                             @endif
+
+
                                         </td>
 
                                     </tr>

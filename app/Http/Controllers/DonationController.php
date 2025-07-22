@@ -20,10 +20,11 @@ class DonationController extends Controller
     }
     public function destroy($id)
     {
-        $requests = User::findOrFail($id);
-        $requests->delete();
-        return redirect()->route('requests.index')->with('success', 'Requests deleted successfully!');
+        $request = BloodRequest::findOrFail($id);
+        $request->delete();
+        return redirect()->route('requests.index')->with('success', 'Request deleted successfully!');
     }
+
     protected function getUserFromToken(Request $request)
     {
         $authHeader = $request->header('Authorization');
@@ -118,7 +119,7 @@ class DonationController extends Controller
 
         if ($confirmedCount >= $requestModel->required_units) {
             $requestModel->recipient->update(['status' => 'Received']);
-        } elseif ($confirmedCount >= 1) {
+        } elseif ($confirmedCount < $requestModel->required_units && $confirmedCount > 0 ) {
             $requestModel->recipient->update(['status' => 'Partial']);
         }
 
@@ -152,15 +153,19 @@ class DonationController extends Controller
         $donations = DB::table('donations')
             ->whereNotNull('donor_confirmed_at')
             ->get();
+
+        foreach ($donations as $donation) {
             DB::table('blood_request_donor')
-                ->where('donor_id', $donations->donor_id)
-                ->where('blood_request_id', $donations->blood_request_id)
+                ->where('donor_id', $donation->donor_id)
+                ->where('blood_request_id', $donation->blood_request_id)
                 ->where('status', 'accepted')
                 ->update([
                     'status' => 'donated',
                     'updated_at' => now(),
                 ]);
         }
+    }
+
 
 
 }

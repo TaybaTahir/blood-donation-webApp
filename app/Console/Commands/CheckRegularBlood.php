@@ -53,15 +53,24 @@ class CheckRegularBlood extends Command
 
         $donors = User::where('role', 1)
             ->where('blood_group', $recipient->blood_group)
+            ->where(function ($query) {
+                $query->whereNull('last_donated_at') // never donated
+                ->orWhere('last_donated_at', '<=', now()->subDays(90)); // eligible again
+            })
             ->whereRaw("ST_Distance_Sphere(POINT(longitude, latitude), POINT(?, ?)) <= ?", [
                 $recipient->longitude,
                 $recipient->latitude,
                 30000
             ])->get();
 
+
         if ($donors->isEmpty()) {
             $donors = User::where('role', 1)
                 ->where('blood_group', $recipient->blood_group)
+                ->where(function ($query) {
+                    $query->whereNull('last_donated_at')
+                        ->orWhere('last_donated_at', '<=', now()->subDays(90));
+                })
                 ->whereRaw("ST_Distance_Sphere(POINT(longitude, latitude), POINT(?, ?)) <= ?", [
                     $recipient->longitude,
                     $recipient->latitude,

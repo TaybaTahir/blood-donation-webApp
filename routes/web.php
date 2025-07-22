@@ -81,7 +81,7 @@ Route::middleware(['auth'])->group(function () {
 
     // Donations
     Route::get('/requests', [DonationController::class, 'index'])->name('requests.index');
-    Route::delete('/requests/{id}',[DonationController::class,'destroy'])->name('requests.destroy');
-    Route::post('/donation', [DonationController::class, 'store'])->name('donation.store');
+    Route::delete('/requests/{id}', [DonationController::class, 'destroy'])->name('requests.destroy');
+    Route::match(['get', 'post'],'/donation', [DonationController::class, 'store'])->name('donation.store');
     Route::post('/markReceived', [DonationController::class, 'markAsReceived'])->name('donation.markReceived');
 });

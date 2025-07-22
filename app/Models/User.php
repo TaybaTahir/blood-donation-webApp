@@ -42,6 +42,7 @@ class User extends Authenticatable
         'hospital',
         'approval_status',
         'need_frequency',
+        'needed_date'
     ];
 
 
@@ -60,12 +61,13 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
-    protected function casts(): array
-    {
-        return [
-            'password' => 'hashed',
-        ];
-    }
+    protected $casts = [
+        'password' => 'hashed',
+        'needed_date' => 'datetime',
+        'last_donation_date' => 'datetime',
+        'dob' => 'date',
+    ];
+
 //location
     public function location()
     {

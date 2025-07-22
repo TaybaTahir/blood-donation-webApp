@@ -59,7 +59,18 @@
                 </form>
             @endif
         </div>
-    @else
+    @elseif($type === 'no_donors_found')
+        <div>
+            <strong class="text-red-700">No Donors Found</strong>
+            <p>{{ $notification->data['message'] ?? 'No details available' }}</p>
+            <small>{{ $notification->created_at->format('M d, Y h:i A') }}</small>
+            @if ($unread)
+                <form action="{{ route('notifications.markAsRead', $notification->id) }}" method="POST" class="mt-1">@csrf
+                    <button type="submit" class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">Mark as Read</button>
+                </form>
+            @endif
+        </div>
+        @else
         <div>
             <p>{{ $notification->data['message'] ?? 'No details available' }}</p>
             <small>{{ $notification->created_at->format('M d, Y h:i A') }}</small>

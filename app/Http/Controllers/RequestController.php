@@ -12,21 +12,21 @@ use Illuminate\Support\Facades\Mail;
 
 class RequestController extends Controller
 {
-    private function getCompatibleBloodGroups($recipientBloodGroup)
-    {
-        $compatibility = [
-            'A+' => ['A+', 'A-', 'O+', 'O-'],
-            'A-' => ['A-', 'O-'],
-            'B+' => ['B+', 'B-', 'O+', 'O-'],
-            'B-' => ['B-', 'O-'],
-            'AB+' => ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'],
-            'AB-' => ['A-', 'B-', 'AB-', 'O-'],
-            'O+' => ['O+', 'O-'],
-            'O-' => ['O-'],
-        ];
-
-        return $compatibility[$recipientBloodGroup] ?? [];
-    }
+//    private function getCompatibleBloodGroups($recipientBloodGroup)
+//    {
+//        $compatibility = [
+//            'A+' => ['A+', 'A-', 'O+', 'O-'],
+//            'A-' => ['A-', 'O-'],
+//            'B+' => ['B+', 'B-', 'O+', 'O-'],
+//            'B-' => ['B-', 'O-'],
+//            'AB+' => ['A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-'],
+//            'AB-' => ['A-', 'B-', 'AB-', 'O-'],
+//            'O+' => ['O+', 'O-'],
+//            'O-' => ['O-'],
+//        ];
+//
+//        return $compatibility[$recipientBloodGroup] ?? [];
+//    }
 
     public function showRequestForm(Request $request)
     {
@@ -37,11 +37,11 @@ class RequestController extends Controller
             return redirect()->back()->with('error', 'Please select at least one donor.');
         }
         $user = auth()->user();
-        $compatibility = $this->getCompatibleBloodGroups($user->blood_group);
+//        $compatibility = $this->getCompatibleBloodGroups($user->blood_group);
 
         return view('recipients.request_form', [
             'selectedDonorIds' => $donorIds,
-            'compatibleBloodGroups' => $compatibility,
+//            'compatibleBloodGroups' => $compatibility,
         ]);    }
 
 

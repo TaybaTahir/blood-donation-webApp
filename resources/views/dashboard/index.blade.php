@@ -279,11 +279,12 @@
                                         <td class="px-4 py-3">
                                             @php
                                                 $donation = \App\Models\Donation::where('recipient_id',  auth()->id())
-                                                ->where('blood_request_id', $request->id)
-                                                ->first();
-
+                                                    ->where('blood_request_id', $request->id)
+                                                    ->where('donor_id', $donor->id)
+                                                    ->first();
                                             @endphp
-                                            @if($donation && $donation->recipient_confirmed_at)
+
+                                        @if($donation && $donation->recipient_confirmed_at)
                                                 <span class="text-sm text-green-600">Blood Received</span>
 
                                             @else

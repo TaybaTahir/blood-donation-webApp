@@ -149,7 +149,7 @@
 
     @elseif(Auth::user() && Auth::user()->role == '1')
         @include('components.errorMsg')
-        <div class="mt-16 flex items-center justify-center bg-gray-50">
+        <div class="mt-16 flex items-center justify-center">
             <div class="mx-8 w-[60%] bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center">
                 <div class="flex-grow">
                     <p class="text-md text-gray-700 italic mt-1 text-center">
@@ -235,7 +235,7 @@
              </div>
     @elseif(Auth::user() && Auth::user()->role == '2')
         @include('components.errorMsg')
-        <div class="mt-16 flex items-center justify-center bg-gray-50">
+        <div class="mt-16 flex items-center justify-center">
             <div class="mx-8 w-[60%] bg-gradient-to-r from-purple-100 via-pink-100 to-purple-50 rounded-xl shadow-lg p-6 flex items-center">
 
                 <div class="flex-grow">

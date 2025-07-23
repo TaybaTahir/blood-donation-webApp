@@ -42,12 +42,13 @@ class BloodRequestNotification extends Notification
         return [
             'type' => 'donor_request',
             'request_id'    => $this->request->id,
-            'blood_group' => $this->request->blood_group,
-            'location' => $this->request->location,
-            'hospital' => $this->request->hospital,
-            'urgency' => $this->request->urgency,
-            'needed_by' => $this->request->needed_by,
-            'recipient_name' => auth()->user()->name,
+            'blood_group'   => $this->request->blood_group,
+            'location'      => $this->request->location,
+            'hospital'      => $this->request->hospital,
+            'urgency'       => $this->request->urgency,
+            'needed_by'     => $this->request->needed_by,
+            'recipient_name'=> optional($this->request->recipient)->name ?? 'Unknown Recipient',
         ];
     }
+
 }

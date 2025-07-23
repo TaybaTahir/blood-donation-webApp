@@ -48,10 +48,18 @@
                         class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 border rounded-md shadow-lg z-30"
                     >
                         <a href="/profile" class="block px-4 py-2 text-purple-600 hover:bg-gray-100">Profile</a>
-                        <form method="POST" action="/logout">
+                        <form method="POST" action="/logout" id="logout-form">
                             @csrf
-                            <button type="submit" class="w-full text-left px-4 py-2 text-purple-600 hover:bg-gray-100">Log out</button>
+                            <button type="submit" class="w-full text-left px-4 py-2 text-purple-600 hover:bg-gray-100" onclick="return confirmLogout()">Log out</button>
                         </form>
+
+                        <script>
+                            function confirmLogout() {
+                                alert("You clicked the button!");
+                                return true; // return false to prevent logout
+                            }
+                        </script>
+
                     </div>
                 </li>
                 @if(Auth::user()->role == '1')

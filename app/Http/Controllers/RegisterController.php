@@ -97,7 +97,12 @@ class RegisterController extends Controller
                 $user->assignRole('Recipient');
                 break;
         }
-
+        if ($request->expectsJson()) {
+            return response()->json([
+                'message' => 'User registered successfully.',
+                'user' => $user
+            ], 200);
+        }
         return redirect()->route('login')->with('success', 'Registered Successfully.');
     }
 //Login

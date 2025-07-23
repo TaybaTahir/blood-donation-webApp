@@ -12,6 +12,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 Route::get('/findDonors', [RecipientController::class, 'findDonors']);
+Route::post('/register', [RegisterController::class, 'register']);
 
 Route::post('/login', [RegisterController::class, 'apiLogin']);
 

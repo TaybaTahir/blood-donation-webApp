@@ -18,7 +18,7 @@
     <link rel="stylesheet" href="{{asset('https://unpkg.com/leaflet/dist/leaflet.css')}}" />
     <script src="{{asset('https://unpkg.com/leaflet/dist/leaflet.js')}}"></script>
 
-    @vite('resources/css/app.css')
+    @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
 <body>
 

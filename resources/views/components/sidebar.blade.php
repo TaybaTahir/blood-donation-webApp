@@ -10,8 +10,16 @@
     @click.away="isSideMenuOpen = false"
     @keydown.escape="isSideMenuOpen = false"
 >
-    <div class="text-2xl font-bold text-purple-600 mb-8">
-        Blood Donation
+    <div class="mt-4 justify-center">
+        <a class="inline-flex items-center w-full text-2xl font-bold text-gray-800 dark:text-gray-200 "
+           href="#">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                 class="fill-purple-600">
+                <path
+                    d="M491-200q12-1 20.5-9.5T520-230q0-14-9-22.5t-23-7.5q-41 3-87-22.5T343-375q-2-11-10.5-18t-19.5-7q-14 0-23 10.5t-6 24.5q17 91 80 130t127 35ZM480-80q-137 0-228.5-94T160-408q0-100 79.5-217.5T480-880q161 137 240.5 254.5T800-408q0 140-91.5 234T480-80Zm0-80q104 0 172-70.5T720-408q0-73-60.5-165T480-774Q361-665 300.5-573T240-408q0 107 68 177.5T480-160Zm0-320Z"/>
+            </svg>
+            <span class="text-purple-600">Blood Donation</span>
+        </a>
     </div>
     <ul class="mt-16">
         <li class="relative px-6 py-2">
@@ -134,8 +142,16 @@
     </ul>
 </aside>
 <aside class="hidden md:block fixed inset-y-0 left-0 w-64 bg-white dark:bg-gray-800 p-6 mt-0 z-20">
-    <div class="text-2xl font-bold text-purple-600 mb-10">
-        Blood Donation
+    <div class="mt-4 justify-center">
+        <a class="inline-flex items-center w-full text-2xl font-bold text-gray-800 dark:text-gray-200 "
+           href="#">
+            <svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px"
+                 class="fill-purple-600">
+                <path
+                    d="M491-200q12-1 20.5-9.5T520-230q0-14-9-22.5t-23-7.5q-41 3-87-22.5T343-375q-2-11-10.5-18t-19.5-7q-14 0-23 10.5t-6 24.5q17 91 80 130t127 35ZM480-80q-137 0-228.5-94T160-408q0-100 79.5-217.5T480-880q161 137 240.5 254.5T800-408q0 140-91.5 234T480-80Zm0-80q104 0 172-70.5T720-408q0-73-60.5-165T480-774Q361-665 300.5-573T240-408q0 107 68 177.5T480-160Zm0-320Z"/>
+            </svg>
+            <span class="text-purple-600">Blood Donation</span>
+        </a>
     </div>
     <ul class="mt-16">
         <li class="relative px-6 py-4">

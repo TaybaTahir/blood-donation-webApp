@@ -35,7 +35,7 @@ return new class extends Migration
             $table->enum('status', ['Pending','Donated','Received','Partial'])->default('Pending');
             $table->decimal('latitude', 10, 7)->nullable();
             $table->decimal('longitude', 10, 7)->nullable();
-            $table->string('profile_pic')->default('https://images.unsplash.com/photo-1502378735452-bc7d86632805?ixlib=rb-0.3.5&q=80&fm=jpg&crop=entropy&cs=tinysrgb&w=200&fit=max&s=aa3a807e1bbdfd4364d1f449eaa96d82')->nullable();
+            $table->string('profile_pic')->default('https://media.istockphoto.com/id/1495088043/vector/user-profile-icon-avatar-or-person-icon-profile-picture-portrait-symbol-default-portrait.jpg?s=612x612&w=0&k=20&c=dhV2p1JwmloBTOaGAtaA3AW1KSnjsdMt7-U_3EZElZ0=')->nullable();
             $table->timestamps();
             $table->rememberToken()->nullable();
         });

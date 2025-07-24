@@ -23,7 +23,7 @@
 
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">DOB</label>
-                            <input type="date" name="dob" value="{{ old('dob', $donor->dob) }}"
+                            <input type="date" name="dob" value="{{ old('dob', optional($donor->dob)->format('Y-m-d')) }}"
                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input"/>
                         </div>
 
@@ -72,7 +72,7 @@
                         </div>
                         <div>
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Last Donation Date</label>
-                            <input type="date" name="last_donation_date" value="{{ old('last_donation_date', $donor->last_donation_date) }}"
+                            <input type="date" name="last_donation_date" value="{{ old('last_donation_date', optional($donor->last_donation_date)->format('Y-m-d')) }}"
                                    class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" placeholder="123 Street, City">
                         </div>
                         <div class="w-full md:w-1/3">

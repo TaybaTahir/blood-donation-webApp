@@ -12,7 +12,6 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 
 Route::get('/findDonors', [RecipientController::class, 'findDonors']);
-Route::post('/register', [RegisterController::class, 'register']);
 
 Route::post('/login', [RegisterController::class, 'apiLogin']);
 
@@ -89,7 +88,6 @@ Route::post('/notifications/{id}/read', [NotificationController::class, 'markAsR
 Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllAsRead']);
 
 
-
 Route::get('/accepted-requests', function (Request $request) {
     $authHeader = $request->header('Authorization');
 
@@ -127,12 +125,12 @@ Route::get('/accepted-requests', function (Request $request) {
     if ($user->role == 1) { // Donor
         $query->whereHas('donors', function ($q) use ($user) {
             $q->where('donor_id', $user->id)
-                ->where('blood_request_donor.status', 'accepted');
+                ->whereIn('blood_request_donor.status', ['accepted', 'donated']);
         });
     } elseif ($user->role == 2) { // Recipient
         $query->where('recipient_id', $user->id)
             ->whereHas('donors', function ($q) {
-                $q->where('blood_request_donor.status', 'accepted');
+                $q->whereIn('blood_request_donor.status', ['accepted', 'donated']);
             });
     }
 
@@ -144,6 +142,13 @@ Route::get('/accepted-requests', function (Request $request) {
         }
     ])->get();
 
+    if ($user->role == 1) {
+        foreach ($requests as $req) {
+            $pivot = $req->donors->firstWhere('id', $user->id)?->pivot;
+            $req->pivot_status = $pivot?->status ?? 'pending';
+        }
+    }
+
     return response()->json([
         'user_id' => $user->id,
         'role' => $user->role,
@@ -151,6 +156,7 @@ Route::get('/accepted-requests', function (Request $request) {
         'requests' => $requests,
     ]);
 });
+
 
 Route::post('/donation/store', [DonationController::class, 'store']);
 Route::post('/donation/markAsReceived', [DonationController::class, 'markAsReceived']);

@@ -103,6 +103,8 @@ class RegisterController extends Controller
                 'user' => $user
             ], 200);
         }
+
+
         return redirect()->route('login')->with('success', 'Registered Successfully.');
     }
 //Login

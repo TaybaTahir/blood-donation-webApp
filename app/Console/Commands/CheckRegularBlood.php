@@ -32,8 +32,8 @@ class CheckRegularBlood extends Command
 
             [$donorsCount, $bloodRequest] = $this->notifyNearbyDonors($recipient);
 
-//            if ($now->hour >= 23 && $donorsCount < $recipient->required_units) {
-            if ($now->EqualTo($now->copy()->setTime(14, 35)) && $donorsCount < $recipient->required_units) {
+            if ($now->hour >= 23 && $donorsCount < $recipient->required_units) {
+//            if ($now->EqualTo($now->copy()->setTime(14, 35)) && $donorsCount < $recipient->required_units) {
                 $cacheKey = 'no_donor_notification_sent_' . $recipient->id . '_' . $now->toDateString();
 
                 if (!Cache::has($cacheKey)) {
@@ -51,13 +51,9 @@ class CheckRegularBlood extends Command
         }
     }
 
-    /**
-     * Notify nearby eligible donors for a recipient.
-     * Returns an array: [number_of_donors_notified, BloodRequest|null]
-     */
+
     private function notifyNearbyDonors(User $recipient): array
     {
-        // Try donors within 30 km radius
         $donors = User::where('role', 1)
             ->where('blood_group', $recipient->blood_group)
             ->where(function ($query) {
@@ -72,7 +68,6 @@ class CheckRegularBlood extends Command
             ->limit($recipient->required_units * 3) // extra donors to cover skips
             ->get();
 
-        // If none found, try 100 km radius
         if ($donors->isEmpty()) {
             $donors = User::where('role', 1)
                 ->where('blood_group', $recipient->blood_group)
@@ -102,7 +97,7 @@ class CheckRegularBlood extends Command
                 ->where('blood_request_donor.status', 'pending')
                 ->whereDate('blood_requests.needed_by', $neededDate)
                 ->exists();
-        })->take($recipient->required_units);
+        })->take($recipient->required_units+2);
 
         if ($availableDonors->isEmpty()) {
             \Log::warning("No available donors for recipient {$recipient->name}");
@@ -123,7 +118,6 @@ class CheckRegularBlood extends Command
             'hospital'       => $recipient->hospital ?? 'Not Provided',
         ]);
 
-        // Attach donors and send notifications
         foreach ($availableDonors as $donor) {
             $bloodRequest->donors()->attach($donor->id, ['status' => 'pending']);
             $donor->notify(new RegularBloodRequestMail($bloodRequest));

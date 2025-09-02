@@ -128,7 +128,17 @@
                     <div><span class="font-semibold">Reason:</span> <p class="inline" x-text="selectedRequest.reason"></p></div>
                     <div><span class="font-semibold">Required Units:</span> <p class="inline" x-text="selectedRequest.required_units"></p></div>
                     <div><span class="font-semibold">Location:</span> <p class="inline" x-text="selectedRequest.location"></p></div>
-                    <div><span class="font-semibold">Status:</span> <p class="inline {{ $classes[$st] ?? '' }} text-white px-2 py-1  rounded-xl" x-text="selectedRequest.status"></p></div>
+                    <div><span class="font-semibold">Status:</span>
+                        <p
+                            class="inline text-white px-2 py-1 rounded-xl"
+                            x-text="selectedRequest.status"
+                            :class="{
+                                'text-red-600 bg-red-200': selectedRequest.status === 'pending',
+                                'text-green-600 bg-green-200': selectedRequest.status === 'donated',
+                                'text-blue-600 bg-blue-200': selectedRequest.status === 'partial'
+                            }">
+                        </p>
+                    </div>
                 </div>
                 <div class="mt-6 border-t pt-4">
                     <h4 class="text-md font-semibold text-purple-600 dark:text-purple-300 mb-2">Donors</h4>

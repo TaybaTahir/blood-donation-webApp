@@ -330,7 +330,6 @@
 </script>
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        // Check if the browser supports geolocation
         if (navigator.geolocation) {
             navigator.geolocation.getCurrentPosition(function(position) {
                 const latitude = position.coords.latitude;

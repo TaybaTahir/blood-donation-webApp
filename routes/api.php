@@ -14,23 +14,34 @@ use Illuminate\Support\Facades\DB;
 Route::get('/findDonors', [RecipientController::class, 'findDonors']);
 
 Route::post('/login', [RegisterController::class, 'apiLogin']);
+Route::post('/register', [RegisterController::class, 'register']);
 
 Route::post('/logout', function (Request $request) {
-    $authHeader = $request->header('Authorization'); // e.g., "Bearer token_here"
+    $authHeader = $request->header('Authorization');
 
     if (!$authHeader || !str_starts_with($authHeader, 'Bearer ')) {
         return response()->json(['error' => 'Token not provided'], 401);
     }
 
-    $token = substr($authHeader, 7); // remove "Bearer "
+    $token = substr($authHeader, 7);
+    $parts = explode('|', $token);
 
-    // Delete the token manually from DB
-    $deleted = DB::table('personal_access_tokens')->where('token', hash('sha256', $token))->delete();
+    if (count($parts) !== 2) {
+        return response()->json(['error' => 'Malformed token'], 401);
+    }
+
+    $tokenId = $parts[0];
+    $tokenPlain = $parts[1];
+
+    $deleted = DB::table('personal_access_tokens')
+        ->where('id', $tokenId)
+        ->where('token', hash('sha256', $tokenPlain))
+        ->delete();
 
     if ($deleted) {
-        return response()->json(['message' => 'Logout successful']);
+        return response()->json(['message' => 'Logout successful'], 200);
     } else {
-        return response()->json(['error' => 'Invalid token']);
+        return response()->json(['error' => 'Invalid token'], 401);
     }
 });
 
@@ -146,6 +157,11 @@ Route::get('/accepted-requests', function (Request $request) {
         foreach ($requests as $req) {
             $pivot = $req->donors->firstWhere('id', $user->id)?->pivot;
             $req->pivot_status = $pivot?->status ?? 'pending';
+        }
+    }
+    if ($user->role == 2) { // Recipient
+        foreach ($requests as $req) {
+            $req->pivot_status = $req->status ?? 'pending'; // e.g., 'pending', 'matched', 'received'
         }
     }
 

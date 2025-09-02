@@ -10,7 +10,6 @@ class DashboardController extends Controller
 {
     public function index()
     {
-        $user = Auth::user();
 
         $totalDonors = User::where('role', '1')->count();
         $maleDonors = User::where('role', '1')->where('gender', 'Male')->count();
@@ -57,10 +56,10 @@ class DashboardController extends Controller
         // Daily chart for regular patient approvals
         $dailyRegularApprovals = DB::table('users')
             ->where('needs_regular', true)
-            ->selectRaw('DATE(created_at) as date')
-            ->selectRaw("SUM(CASE WHEN approval_status = 'pending' THEN 1 ELSE 0 END) as pending")
-            ->selectRaw("SUM(CASE WHEN approval_status = 'approved' THEN 1 ELSE 0 END) as approved")
-            ->selectRaw("SUM(CASE WHEN approval_status = 'rejected' THEN 1 ELSE 0 END) as rejected")
+            ->selectRaw("DATE(CONVERT_TZ(created_at, '+00:00', '+05:00')) as date")
+            ->selectRaw("COUNT(CASE WHEN approval_status = 'pending' THEN 1 END) as pending")
+            ->selectRaw("COUNT(CASE WHEN approval_status = 'approved' THEN 1 END) as approved")
+            ->selectRaw("COUNT(CASE WHEN approval_status = 'rejected' THEN 1 END) as rejected")
             ->groupBy('date')
             ->orderBy('date', 'asc')
             ->get();

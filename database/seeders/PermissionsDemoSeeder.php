@@ -55,7 +55,7 @@ class PermissionsDemoSeeder extends Seeder
             ['email' => 'admin@example.com'],
             [
                 'name' => 'Admin',
-                'password' => Hash::make('4Binte10@'),
+                'password' => Hash::make('123@Password'),
                 'address' => 'Rehman Street,Gujranwala',
                 'contact_no' => '+923096465789',
                 'dob' => '1990-01-01',
@@ -75,7 +75,7 @@ class PermissionsDemoSeeder extends Seeder
             ['email' => 'donor@example.com'],
             [
                 'name' => 'Donor User',
-                'password' => Hash::make('4Binte10@'),
+                'password' => Hash::make('123@Password'),
                 'address' => 'Iqbal Town, Lahore',
                 'contact_no' => '+923096465789',
                 'dob' => '1995-08-15',
@@ -94,7 +94,7 @@ class PermissionsDemoSeeder extends Seeder
             ['email' => 'recipient@example.com'],
             [
                 'name' => 'Recipient User',
-                'password' => Hash::make('4Binte10@'),
+                'password' => Hash::make('123@Password'),
                 'address' => 'Faisal Avenue, Lahore',
                 'contact_no' => '+923096465789',
                 'dob' => '1998-03-10',

@@ -27,7 +27,7 @@
         alerts.forEach(function(alert) {
             setTimeout(function() {
                 alert.style.display = 'none'
-            }, 1000);
+            }, 3000);
         });
     });
 </script>

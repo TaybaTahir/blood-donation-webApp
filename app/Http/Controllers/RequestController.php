@@ -63,7 +63,7 @@ class RequestController extends Controller
             'hospital'        => 'required|string',
             'reason'          => 'required|string',
             'required_units' => 'required|integer|min:1',
-            'confirmation'    => 'accepted',
+            'confirmation' => 'nullable|boolean',
             'selected_donors' => 'nullable|array',
             'selected_donors.*' => 'exists:users,id',
         ]);
@@ -89,6 +89,7 @@ class RequestController extends Controller
             'location'     => $validated['location'],
             'hospital'     => $validated['hospital'],
             'reason'       => $validated['reason'],
+            'confirmation'   => $validated['confirmation'] ?? false,
             'required_units' => $validated['required_units'],
         ]);
         $bloodRequest->load('recipient');

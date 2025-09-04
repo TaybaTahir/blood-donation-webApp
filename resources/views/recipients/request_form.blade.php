@@ -56,7 +56,7 @@
 
                         <div class="mb-3">
                             <label class="block text-sm font-medium text-gray-700 dark:text-gray-400">Needed By Date</label>
-                            <input type="date" name="needed_by" class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" required value="{{old('needed_by')}}"/>
+                            <input type="datetime-local" name="needed_by" class="block w-full mt-1 text-sm dark:border-gray-600 dark:bg-gray-700 focus:border-purple-400 focus:outline-none focus:shadow-outline-purple dark:text-gray-300 dark:focus:shadow-outline-gray form-input" required value="{{old('needed_by')}}"/>
                             <span class="text-xs text-red-600 dark:text-red-400">{{$errors->first('needed_by')}}</span>
                         </div>
 
@@ -127,15 +127,14 @@
                             <span class="text-xs text-red-600 dark:text-red-400">{{$errors->first('reason')}}</span>
                         </div>
 
-
-                        <!-- Request Confirmation Checkbox -->
-                        <div class="mb-3 col-span-2">
-                            <input type="checkbox" name="confirmation" class="mr-2 text-purple-600" required />
+                        <div class="mb-3">
+                            <input type="checkbox" name="confirmation" value="1" class="mr-2 text-purple-600"/>
                             <label class="text-sm text-gray-700 dark:text-gray-400">
-                                I confirm that I understand the requirements and urgency of the blood request.
+                                Are you providing <span class="text-red-500">pick</span> & <span class="text-red-500">drop</span> service?
                             </label>
                             <span class="text-xs text-red-600 dark:text-red-400">{{$errors->first('confirmation')}}</span>
                         </div>
+
                         @foreach ($selectedDonorIds as $donorId)
                             <input type="hidden" name="selected_donors[]" value="{{ $donorId }}">
                         @endforeach

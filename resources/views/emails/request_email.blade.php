@@ -28,8 +28,9 @@
         <li><strong>Hospital Address:</strong> {{ $request->hospital }}</li>
         <li><strong>Urgency:</strong> {{ $request->urgency }}</li>
         <li><strong>Contact No:</strong> {{ $request->contact_no }}</li>
-        <li><strong>Needed By:</strong> {{ \Carbon\Carbon::parse($request->needed_by)->format('F j, Y') }}</li>
+        <li><strong>Needed By:</strong> {{ \Carbon\Carbon::parse($request->needed_by)->format('M d, Y h:i A') }}</li>
         <li><strong>Reason:</strong> {{ $request->reason }}</li>
+        <li><strong>Confirmation:</strong> {{ !empty($notification->data['confirmation']) && $notification->data['confirmation'] ? 'Yes' : 'No' }}</li>
     </ul>
 
     <div style="margin: 30px 0; text-align: center;">

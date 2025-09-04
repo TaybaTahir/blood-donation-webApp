@@ -47,7 +47,7 @@ Route::middleware(['auth'])->group(function () {
     Route::get('/recipient/reject/{id}', [RecipientController::class, 'reject'])->name('recipient.reject');
 
     // Request
-    Route::post('/request-form', [RequestController::class, 'showRequestForm'])->name('recipients.showRequestForm');
+    Route::match(['get', 'post'],'/request-form', [RequestController::class, 'showRequestForm'])->name('recipients.showRequestForm');
     Route::post('/request-blood', [RequestController::class, 'submitRequest'])->name('recipients.submitRequest');
     Route::get('/donation/respond/{request}/{donor}', [RequestController::class, 'handleResponse'])->name('donation.handleResponse');
 

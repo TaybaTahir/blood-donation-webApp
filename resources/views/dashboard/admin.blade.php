@@ -1,4 +1,11 @@
 <div class="mx-auto">
+    <div class="flex justify-end">
+        <a href=" {{ route('admin_notification') }}"
+           class="text-white bg-purple-600 p-3 rounded-lg hover:bg-purple-700">
+            Send Notification
+        </a>
+    </div>
+
     <div class="grid gap-4 mb-8 mt-16 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6">
         <!-- Card -->
         <div class="flex w-full items-center p-4 bg-white rounded-lg shadow-xs hover:-translate-y-1 transition-all duration-300 dark:bg-gray-800">

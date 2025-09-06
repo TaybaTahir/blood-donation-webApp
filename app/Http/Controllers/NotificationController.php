@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\BloodRequest;
 use App\Models\User;
+use App\Notifications\CustomAdminNotification;
 use App\Notifications\DonationResponseMail;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Notification;
 
 class NotificationController extends Controller
 {
@@ -138,5 +140,49 @@ class NotificationController extends Controller
         return $request->expectsJson()
             ? response()->json(['message' => 'All notifications marked as read.'])
             : back()->with('success', 'All notifications marked as read.');
+    }
+
+    public function showNotificationForm(){
+        $users = User::all();
+        return view('dashboard.admin_notification', compact('users'));
+    }
+
+    public function customNotification(Request $request)
+    {
+        $validated = $request->validate([
+            'message'   => 'required|string',
+            'target'    => 'required|string',
+            'user_ids'  => 'required_if:target,specific|array',
+            'user_ids.*'=> 'exists:users,id',
+        ]);
+
+        $message = $validated['message'];
+
+        switch ($validated['target']) {
+            case 'all':
+                $users = User::all();
+                break;
+
+            case 'donors':
+                $users = User::role('1')->get(); // adjust to your role names/logic
+                break;
+
+            case 'recipients':
+                $users = User::role('2')->get(); // adjust
+                break;
+
+            case 'specific':
+                $users = User::whereIn('id', $validated['user_ids'])->get();
+                break;
+
+            default:
+                $users = collect();
+        }
+
+        if ($users->isNotEmpty()) {
+            Notification::send($users, new CustomAdminNotification($message));
+        }
+
+        return back()->with('success', 'Notification sent.');
     }
 }

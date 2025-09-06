@@ -63,6 +63,8 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/notifications/{id}/mark-as-read', [NotificationController::class, 'markAsRead'])->name('notifications.markAsRead');
     Route::get('/notifications', [NotificationController::class, 'index'])->name('notifications.index');
     Route::post('/notifications/mark-all-read', [NotificationController::class, 'markAllAsRead'])->name('notifications.markAllAsRead');
+    Route::get('/admin_notification', [NotificationController::class, 'showNotificationForm'])->name('admin_notification');
+    Route::post('/admin/send-notification', [NotificationController::class, 'customNotification'])->name('admin.send.notification');
 
     // Roles
     Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');

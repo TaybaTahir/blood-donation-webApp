@@ -11,6 +11,7 @@ use App\Http\Controllers\RegisterController;
 use App\Http\Controllers\RequestController;
 use App\Http\Controllers\DonationController;
 use App\Http\Controllers\RoleController;
+use App\Http\Controllers\switchRoleController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [RegisterController::class, 'index']);
@@ -69,7 +70,7 @@ Route::middleware(['auth'])->group(function () {
     // Roles
     Route::get('/roles', [RoleController::class, 'index'])->name('roles.index');
     Route::put('/roles', [RoleController::class, 'updatePermissions'])->name('roles.updatePermissions');
-
+    Route::post('/switch-role', [switchRoleController::class, 'switch'])->name('role.switch');
     // Profile
     Route::get('/profile', [ProfileController::class, 'index'])->name('profile');
     Route::get('/profile/edit', [ProfileController::class, 'edit'])->name('profile.edit');

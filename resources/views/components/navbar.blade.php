@@ -19,7 +19,6 @@
                     ></path>
                 </svg>
             </button>
-
             <div class="flex-1 text-center lg:text-left lg:ml-0">
                 @if(Auth::user()->role == '0')
                     <h1 class="text-lg font-semibold">Hello! Admin</h1>
@@ -47,7 +46,24 @@
                         @click.away="isProfileMenuOpen = false"
                         class="absolute right-0 mt-2 w-48 bg-white dark:bg-gray-800 border rounded-md shadow-lg z-30"
                     >
+{{--                        switch role--}}
+                        @if(Auth::user()->role != 0)
+                            <form method="POST" action="{{ route('role.switch') }}">
+                                @csrf
+                                <button type="submit" class="w-full text-left px-4 py-2 text-red-600 hover:bg-gray-100">
+                                    @if(Auth::user()->role == 1)
+                                        Switch to Recipient
+                                    @elseif(Auth::user()->role == 2)
+                                        Switch to Donor
+                                    @endif
+                                </button>
+                            </form>
+                        @endif
+
                         <a href="/profile" class="block px-4 py-2 text-purple-600 hover:bg-gray-100">Profile</a>
+
+
+
                         <form method="POST" action="/logout" id="logout-form">
                             @csrf
                             <button type="submit" class="w-full text-left px-4 py-2 text-purple-600 hover:bg-gray-100" onclick="return confirmLogout(event)">

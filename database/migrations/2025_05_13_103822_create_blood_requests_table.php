@@ -24,7 +24,9 @@ return new class extends Migration
             $table->string('location');
             $table->text('hospital');
             $table->boolean('confirmation')->default(false);
-            $table->enum('status', ['pending', 'partial', 'donated'])->default('pending');
+            $table->enum('status', ['pending', 'partial', 'donated','closed','cancelled'])->default('pending');
+            $table->foreignId('cancelled_by')->nullable()->constrained('users')->onDelete('cascade');
+            $table->foreignId('cancel_reason')->nullable()->constrained('users')->onDelete('cascade');
             $table->timestamps();
         });
     }

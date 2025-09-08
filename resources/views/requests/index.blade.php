@@ -12,7 +12,6 @@
                     <th class="px-4 py-3">Needed Date</th>
                     <th class="px-4 py-3">Urgency</th>
                     <th class="px-4 py-3">Required Units</th>
-                    <th class="px-4 py-3">Status</th>
                     <th class="px-4 py-3">Actions</th>
                 </tr>
                 </thead>
@@ -47,19 +46,6 @@
                             <div class="flex items-center text-sm">
                                 <h2>{{$request->required_units}}</h2>
                             </div>
-                        </td>
-                        <td class="px-4 py-3">
-                            @php
-                                $st = strtolower($request->status ?? 'pending');
-                                $classes = [
-                                  'pending'  => 'text-red-600 bg-red-200',
-                                  'donated' => 'text-green-600 bg-green-200',
-                                  'partial' => 'text-blue-600 bg-blue-200',
-                                ];
-                            @endphp
-                            <span class="font-medium px-2 py-1 rounded-xl {{ $classes[$st] ?? '' }}">
-                                {{ ucfirst($request->status) }}
-                            </span>
                         </td>
                         <td class="px-4 py-3">
                             <div>
@@ -151,6 +137,7 @@
                         <template x-for="donor in selectedDonors" :key="donor.id">
                             <li class="border p-3 rounded bg-gray-50 dark:bg-gray-800">
                                 <div><span class="font-semibold">Name:</span> <p class="inline" x-text="donor.name"></p></div>
+                                <div><span class="font-semibold">Blood Group:</span> <p class="inline" x-text="donor.blood_group"></p></div>
                                 <div><span class="font-semibold">Email:</span> <p class="inline" x-text="donor.email"></p></div>
                                 <div><span class="font-semibold">Contact no:</span> <p class="inline" x-text="donor.contact_no"></p></div>
                                 <div><span class="font-semibold">Status:</span>

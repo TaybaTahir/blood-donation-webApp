@@ -13,11 +13,30 @@ use Illuminate\Support\Facades\Notification;
 
 class DonationController extends Controller
 {
-    public function index(){
-        $requests = BloodRequest::with('donors')->paginate(10);
-        return view('requests.index',compact('requests'));
+    public function index()
+    {
+        $user = auth()->user();
 
+        if ($user->hasRole('Admin')) {
+            // Admin sees all
+            $requests = BloodRequest::with('donors')->latest()->paginate(10);
+
+        } elseif ($user->hasRole('Recipient')) {
+            // Recipient sees only their own
+            $requests = BloodRequest::with('donors')
+                ->where('recipient_id', $user->id)
+                ->latest()
+                ->paginate(10);
+
+        } else {
+            // Fallback: empty paginator
+            $requests = BloodRequest::whereRaw('1=0')->paginate(10);
+        }
+
+        return view('requests.index', compact('requests'));
     }
+
+
     public function destroy($id)
     {
         $request = BloodRequest::findOrFail($id);

@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 
+//View Profile*****************************************
 class ProfileController extends Controller
 {
     public function index()

@@ -8,6 +8,7 @@ use App\Models\User;
 use Illuminate\Http\Request;
 use App\Notifications\Notification;
 
+//show donor table on admin dashboard*************************
 class DonorController extends Controller
 {
 public function index()

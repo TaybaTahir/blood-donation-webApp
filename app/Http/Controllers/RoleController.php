@@ -8,6 +8,7 @@ use Spatie\Permission\Models\Permission;
 
 class RoleController extends Controller
 {
+    //view roles and permissions
     public function index()
     {
         $roles = Role::all();

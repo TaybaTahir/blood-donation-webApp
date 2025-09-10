@@ -35,6 +35,7 @@ class NotificationController extends Controller
         return $record ? User::find($record->tokenable_id) : null;
     }
 
+    //Notification Page view
     public function index(Request $request)
     {
         $user = auth()->user() ?? $this->getUserFromToken($request);
@@ -57,6 +58,7 @@ class NotificationController extends Controller
         return view('notifications.index', compact('unread', 'read'));
     }
 
+    //Accept Request by Donor
     public function accept(string $notificationId, Request $request)
     {
         $user = auth()->user() ?? $this->getUserFromToken($request);
@@ -82,6 +84,8 @@ class NotificationController extends Controller
 
         return back()->with('success', 'You have accepted the request.');
     }
+
+    //Reject Request by Donor
 
     public function reject(string $notificationId, Request $request)
     {
@@ -109,6 +113,7 @@ class NotificationController extends Controller
         return back()->with('info', 'You rejected the request.');
     }
 
+    //Mark Notification as Read
     public function markAsRead(string $id, Request $request)
     {
         $user = auth()->user() ?? $this->getUserFromToken($request);
@@ -126,6 +131,8 @@ class NotificationController extends Controller
             : back()->with('success', 'Notification marked as read.');
     }
 
+    //Mark all Notifications as Read
+
     public function markAllAsRead(Request $request)
     {
         $user = auth()->user() ?? $this->getUserFromToken($request);
@@ -142,10 +149,13 @@ class NotificationController extends Controller
             : back()->with('success', 'All notifications marked as read.');
     }
 
+    //Show Custom Notification page to Admin
     public function showNotificationForm(){
         $users = User::all();
         return view('dashboard.admin_notification', compact('users'));
     }
+
+    //Send Custom Notification
 
     public function customNotification(Request $request)
     {

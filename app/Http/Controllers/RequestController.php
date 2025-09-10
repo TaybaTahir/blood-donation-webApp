@@ -28,6 +28,7 @@ class RequestController extends Controller
 //        return $compatibility[$recipientBloodGroup] ?? [];
 //    }
 
+//view request form
     public function showRequestForm(Request $request)
     {
 
@@ -44,7 +45,7 @@ class RequestController extends Controller
 //            'compatibleBloodGroups' => $compatibility,
         ]);    }
 
-
+//submit request
     public function submitRequest(Request $request)
     {
         \Log::info('Request Data:', $request->all());
@@ -118,6 +119,7 @@ class RequestController extends Controller
             ->with('success', 'Request submitted successfully.');
     }
 
+//Donors respond
     public function handleResponse($requestId, $donorId, Request $request)
     {
         $bloodRequest = BloodRequest::findOrFail($requestId);

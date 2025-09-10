@@ -8,11 +8,14 @@ use App\Models\User;
 use App\Notifications\DonationMadeNotification;
 use App\Notifications\DonationReceivedNotification;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
+use function Symfony\Component\String\b;
 
 class DonationController extends Controller
 {
+//    view requests
     public function index()
     {
         $user = auth()->user();
@@ -29,20 +32,74 @@ class DonationController extends Controller
                 ->paginate(10);
 
         } else {
-            // Fallback: empty paginator
             $requests = BloodRequest::whereRaw('1=0')->paginate(10);
         }
 
         return view('requests.index', compact('requests'));
     }
 
-
+//destroy request
     public function destroy($id)
     {
         $request = BloodRequest::findOrFail($id);
         $request->delete();
         return redirect()->route('requests.index')->with('success', 'Request deleted successfully!');
     }
+
+ //cencel request
+    public function cancelRequest(Request $request, BloodRequest $bloodRequest)
+    {
+        $user = auth()->user();
+
+        // Authorization
+        if (!($user->hasAnyRole(['admin','Admin']) || $user->id === $bloodRequest->recipient_id)) {
+            abort(403, 'Unauthorized');
+        }
+
+        $bloodRequest->update([
+            'status' => 'cancelled',
+            'cancel_reason' => $request->input('cancel_reason'),
+            'cancelled_by'=> $user->id,
+        ]);
+
+        $bloodRequest->donors()->updateExistingPivot(
+            $bloodRequest->donors->pluck('id'),
+            [
+                'status'        => 'cancelled',
+                'cancel_reason' => $request->input('cancel_reason'),
+                'cancelled_by' => $user->id
+            ]
+        );
+
+
+        return back()->with('success', 'Request cancelled successfully.');
+    }
+
+// Cancel for a donor
+    public function cancelForDonor(Request $request, BloodRequest $bloodRequest, User $donor)
+    {
+        $user = auth()->user();
+
+        // Authorization
+        if (!($user->hasAnyRole(['admin','Admin']) || $user->id === $bloodRequest->recipient_id || $user->id === $donor->id)) {
+            abort(403, 'Unauthorized');
+        }
+
+        $bloodRequest->donors()->updateExistingPivot($donor->id, [
+            'status'        => 'cancel',
+            'cancelled_by'  => $user->id,
+            'cancel_reason' => $request->input('cancel_reason'),
+        ]);
+
+
+        if ($bloodRequest->donors()->where('status', '!=', 'cancelled')->count() === 0) {
+            $bloodRequest->update(['status' => 'cancelled']);
+        }
+
+        return back()->with('success', 'Donor cancelled successfully.');
+    }
+
+
 
     protected function getUserFromToken(Request $request)
     {

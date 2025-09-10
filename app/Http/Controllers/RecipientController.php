@@ -12,6 +12,7 @@ use Carbon\Carbon;
 
 class RecipientController extends Controller
 {
+    //recipeint table view on admin dashboard
     public function index()
     {
         $recipients = User::where('role', '2')
@@ -23,13 +24,13 @@ class RecipientController extends Controller
 
         return view('recipients.index', compact('recipients'));
     }
-
+//edit recipient
     public function edit($id)
     {
         $recipient = User::findOrFail($id);
         return view('recipients.edit', compact('recipient'));
     }
-
+//update recipient
     public function update($id, Request $request)
     {
         $request->validate([
@@ -57,7 +58,7 @@ class RecipientController extends Controller
         return redirect()->route('recipient')->with('success', 'Recipient updated successfully!');
 
     }
-
+//find donors
     public function findDonors(Request $request)
     {
 
@@ -94,14 +95,14 @@ class RecipientController extends Controller
 
         return view('recipients.findDonors', compact('donors', 'latitude', 'longitude', 'bloodGroup', 'radius'));
     }
-
+//delete recipient
     public function destroy($id)
     {
         $recipient = User::findOrFail($id);
         $recipient->delete();
         return redirect()->route('recipient')->with('success', 'Recipient deleted successfully!');
     }
-
+// Admin approves a recipient for regular blood requests
     public function approve($id)
     {
         $recipient = User::findOrFail($id);
@@ -114,6 +115,7 @@ class RecipientController extends Controller
         }
         return redirect()->back()->with('success', 'Recipient request approved successfully.');
     }
+// Admin rejects a recipient for regular blood requests
 
     public function reject($id)
     {

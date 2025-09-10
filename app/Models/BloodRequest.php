@@ -21,6 +21,8 @@ class BloodRequest extends Model
         'hospital',
         'confirmation',
         'status',
+        'cancelled_by',
+        'cancel_reason',
     ];
 
     // Donors attached to the request (many-to-many)

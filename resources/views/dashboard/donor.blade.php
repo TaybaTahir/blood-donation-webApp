@@ -51,10 +51,10 @@
                         <td class="px-4 py-3">{{ $request->hospital }}</td>
                         <td class="px-4 py-3">{{ \Carbon\Carbon::parse($request->needed_by)->format('M d, Y h:i A') }}</td>
                         <td class="px-4 py-3">
-            <span class="px-2 py-1 rounded-xl
-                {{ $pivotStatus === 'donated' ? 'text-green-600 bg-green-200' : 'text-yellow-600 bg-yellow-200' }}">
-                {{ ucfirst($pivotStatus) }}
-            </span>
+                        <span class="px-2 py-1 rounded-xl
+                            {{ $pivotStatus === 'donated' ? 'text-green-600 bg-green-200' : 'text-yellow-600 bg-yellow-200' }}">
+                            {{ ucfirst($pivotStatus) }}
+                        </span>
                         </td>
                         <td class="px-4 py-3">
                             @if($donation && $donation->donor_confirmed_at)

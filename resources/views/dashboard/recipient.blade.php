@@ -36,7 +36,10 @@
                         <td class="px-4 py-3">{{ $donor->contact_no }}</td>
                         <td class="px-4 py-3">
                             <div class="flex items-center text-sm">
-                                <span class="text-yellow-600 bg-yellow-200 py-1 px-2 rounded-xl font-semibold capitalize">{{ $donor->pivot->status }}</span>
+                                <span class="py-1 px-2 rounded-xl font-semibold capitalize
+                                    {{ $donor->pivot->status === 'donated' ? 'text-green-600 bg-green-200' : 'text-yellow-600 bg-yellow-200' }}">
+                                    {{ ucfirst($donor->pivot->status) }}
+                                </span>
                             </div>
                         </td>
                         <td class="px-4 py-3">

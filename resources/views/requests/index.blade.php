@@ -119,11 +119,11 @@
                             class="inline px-2 py-1 rounded-xl"
                             x-text="selectedRequest.status"
                             :class="{
-                            'text-red-600 bg-red-200': selectedRequest.status === 'pending',
-                            'text-green-600 bg-green-200': selectedRequest.status === 'donated',
-                            'text-blue-600 bg-blue-200': selectedRequest.status === 'partial',
-                            'text-orange-600 bg-orange-200': selectedRequest.status === 'cancelled',
-                            'text-white bg-black': selectedRequest.status === 'closed'
+                      'text-red-600 bg-red-200': selectedRequest.status === 'pending',
+                      'text-green-600 bg-green-200': selectedRequest.status === 'donated',
+                      'text-blue-600 bg-blue-200': selectedRequest.status === 'partial',
+                      'text-orange-600 bg-orange-200': selectedRequest.status === 'cancelled',
+                      'text-gray-700 bg-gray-300': selectedRequest.status === 'closed'
 
                         }"
                         ></p>
@@ -151,7 +151,7 @@
                                         'text-green-600 bg-green-200': donor.pivot.status === 'donated',
                                         'text-red-600 bg-red-200': donor.pivot.status === 'rejected',
                                         'text-orange-600 bg-orange-200': donor.pivot.status === 'cancelled',
-                                        'text-white bg-black': donor.pivot.status === 'closed'
+                                        'text-gray-700 bg-gray-300': donor.pivot.status === 'closed'
                                     }"
                                         x-text="donor.pivot.status"
                                     ></p>

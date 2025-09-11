@@ -9,3 +9,4 @@ Artisan::command('inspire', function () {
 })->purpose('Display an inspiring quote');
 
 Schedule::command('app:check-regular-blood')->everyMinute();
+Schedule::command('app:close-expire-request')->everyMinute();

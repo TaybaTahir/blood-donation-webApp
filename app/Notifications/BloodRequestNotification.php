@@ -47,6 +47,7 @@ class BloodRequestNotification extends Notification
             'hospital'      => $this->request->hospital,
             'urgency'       => $this->request->urgency,
             'needed_by'     => $this->request->needed_by,
+            'request_status' => $this->request->status,
             'confirmation' => $this->request->confirmation,
             'recipient_name'=> optional($this->request->recipient)->name ?? 'Unknown Recipient',
         ];

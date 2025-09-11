@@ -63,7 +63,7 @@
                                             </svg>
                                         </button>
                                     </form>
-
+                                    @if($request->status == 'pending' && $request->status == 'accepted')
                                     <button
                                         type="button"
                                         class="flex items-center px-2 py-2 text-sm font-medium text-purple-600 rounded-lg dark:text-gray-400 hover:text-purple-800 focus:outline-none"
@@ -77,6 +77,7 @@
                                                   d="M6.225 4.811a1 1 0 00-1.414 1.414L8.586 10l-3.775 3.775a1 1 0 101.414 1.414L10 11.414l3.775 3.775a1 1 0 001.414-1.414L11.414 10l3.775-3.775a1 1 0 00-1.414-1.414L10 8.586 6.225 4.811z"/>
                                         </svg>
                                     </button>
+                                    @endif
                                 </div>
 
                             </td>
@@ -121,7 +122,9 @@
                             'text-red-600 bg-red-200': selectedRequest.status === 'pending',
                             'text-green-600 bg-green-200': selectedRequest.status === 'donated',
                             'text-blue-600 bg-blue-200': selectedRequest.status === 'partial',
-                            'text-orange-600 bg-orange-200': selectedRequest.status === 'cancelled'
+                            'text-orange-600 bg-orange-200': selectedRequest.status === 'cancelled',
+                            'text-white bg-black': selectedRequest.status === 'closed'
+
                         }"
                         ></p>
                     </div>
@@ -147,11 +150,13 @@
                                         'text-blue-600 bg-blue-200': donor.pivot.status === 'accepted',
                                         'text-green-600 bg-green-200': donor.pivot.status === 'donated',
                                         'text-red-600 bg-red-200': donor.pivot.status === 'rejected',
-                                        'text-orange-600 bg-orange-200': donor.pivot.status === 'cancelled'
+                                        'text-orange-600 bg-orange-200': donor.pivot.status === 'cancelled',
+                                        'text-white bg-black': donor.pivot.status === 'closed'
                                     }"
                                         x-text="donor.pivot.status"
                                     ></p>
                                 </div>
+                                <template x-if="donor.pivot.status == 'pending' && donor.pivot.status == 'accepted'">
                                 <button
                                     type="button"
                                     @click.stop="
@@ -164,6 +169,7 @@
                                 >
                                     Cancel Request
                                 </button>
+                                </template>
                             </li>
                         </template>
                     </ul>
@@ -181,7 +187,7 @@
                 @click.away="cancelModalOpen = false"
                 class="bg-white dark:bg-gray-900 p-6 rounded-lg shadow-lg w-full max-w-md"
             >
-                <h3 class="text-lg font-semibold text-red-600 mb-4" x-text="cancelType === 'full' ? 'Cancel Full Blood Request' : 'Cancel for Selected Donor'"></h3>
+                <h3 class="text-lg font-semibold text-purple-600 mb-4" x-text="cancelType === 'full' ? 'Cancel Full Blood Request' : 'Cancel for Selected Donor'"></h3>
                 <form method="POST"
                       :action="cancelType === 'full'
                     ? '/blood-requests/' + cancelRequestId + '/cancel'
@@ -193,7 +199,7 @@
                     </label>
                     <textarea
                         name="cancel_reason"
-                        class="w-full border-gray-300 rounded-lg shadow-sm focus:ring-red-500 focus:border-red-500 dark:bg-gray-800 dark:text-white"
+                        class="w-full p-2 border-gray-300 rounded-lg shadow-sm focus:ring-purple-600 focus:border-purple-600 dark:bg-gray-800 dark:text-white"
                         rows="3"
                         placeholder="Write reason here..."
                         required
@@ -208,7 +214,7 @@
                         </button>
                         <button
                             type="submit"
-                            class="px-4 py-2 rounded-lg bg-red-600 text-white hover:bg-red-700"
+                            class="px-4 py-2 rounded-lg bg-purple-600 text-white hover:bg-purple-700"
                         >
                             Confirm Cancel
                         </button>

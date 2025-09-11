@@ -7,6 +7,7 @@ use App\Models\BloodRequest;
 use App\Models\User;
 use App\Notifications\DonationMadeNotification;
 use App\Notifications\DonationReceivedNotification;
+use App\Notifications\requestCancelNotification;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -70,6 +71,9 @@ class DonationController extends Controller
                 'cancelled_by' => $user->id
             ]
         );
+        foreach ($bloodRequest->donors()->get() as $donor) {
+            $donor->notify(new requestCancelNotification($bloodRequest));
+        }
 
 
         return back()->with('success', 'Request cancelled successfully.');
@@ -86,15 +90,16 @@ class DonationController extends Controller
         }
 
         $bloodRequest->donors()->updateExistingPivot($donor->id, [
-            'status'        => 'cancel',
+            'status'        => 'cancelled',
             'cancelled_by'  => $user->id,
             'cancel_reason' => $request->input('cancel_reason'),
         ]);
 
 
-        if ($bloodRequest->donors()->where('status', '!=', 'cancelled')->count() === 0) {
+        if ($bloodRequest->donors()->wherePivot('status', '!=', 'cancelled')->count() === 0) {
             $bloodRequest->update(['status' => 'cancelled']);
         }
+        $donor->notify(new requestCancelNotification($bloodRequest));
 
         return back()->with('success', 'Donor cancelled successfully.');
     }

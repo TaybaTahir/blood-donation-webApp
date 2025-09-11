@@ -1,5 +1,7 @@
 @php
     $type = $notification->data['type'] ?? null;
+   $requestId = $notification->data['request_id'] ?? null;
+    $pivotStatus = $pivotStatuses[$requestId] ?? null;
 @endphp
 
 <li class="{{ $unread ? 'bg-purple-50' : 'bg-white dark:bg-gray-800' }} p-4 rounded shadow mb-3">
@@ -10,19 +12,21 @@
             <small > <span class="font-bold">Hospital Name:</span> {{ $notification->data['hospital'] ?? 'Null' }}</small><br>
             <small><span class="font-bold">Requested by:</span>{{ $notification->data['recipient_name'] ?? 'Unknown' }} </small><br>
             <small><span class="font-bold">Needed by:</span> {{ \Carbon\Carbon::parse($notification->data['needed_by'] ?? now())->format('M d, Y h:i A')}}</small><br>
-            <small><span class="font-bold">Provided Pick & Drop:</span>{{ !empty($notification->data['confirmation']) && $notification->data['confirmation'] ? 'Yes' : 'No' }}</small>
-            @if ($unread)
-                <div class="mt-2 flex space-x-2">
-                    <form action="{{ route('notification.accept', $notification->id) }}" method="POST">
-                        @csrf
-                        <button type="submit" class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-green-700">Accept</button>
-                    </form>
+            <small><span class="font-bold">Provided Pick & Drop:</span>{{ !empty( $notification->data['confirmation']) && $notification->data['confirmation'] ? 'Yes' : 'No' }}</small>
+            @if($pivotStatus == 'pending')
+                @if ($unread)
+                    <div class="mt-2 flex space-x-2">
+                        <form action="{{ route('notification.accept', $notification->id) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-green-700">Accept</button>
+                        </form>
 
-                    <form action="{{ route('notification.reject', $notification->id) }}" method="POST">
-                        @csrf
-                        <button type="submit" class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">Reject</button>
-                    </form>
-                </div>
+                        <form action="{{ route('notification.reject', $notification->id) }}" method="POST">
+                            @csrf
+                            <button type="submit" class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">Reject</button>
+                        </form>
+                    </div>
+                @endif
             @endif
         </div>
     @elseif ($type === 'recipient_update')
@@ -83,6 +87,21 @@
                 </form>
             @endif
         </div>
+    @elseif($type === 'request_cancel')
+        <div>
+            <strong class="text-purple-700">Request Cancellation</strong>
+            <p>{{ $notification->data['message'] ?? 'No details available' }}</p>
+            @if(!empty($notification->data['cancel_reason']))
+               <strong>Reason:</strong> {{ $notification->data['cancel_reason'] }}<br>
+            @endif
+            <small>{{ $notification->created_at->format('M d, Y h:i A') }}</small>
+            @if ($unread)
+                <form action="{{ route('notifications.markAsRead', $notification->id) }}" method="POST" class="mt-1">@csrf
+                    <button type="submit" class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">Mark as Read</button>
+                </form>
+            @endif
+        </div>
+
         @else
         <div>
             <p>{{ $notification->data['message'] ?? 'No details available' }}</p>

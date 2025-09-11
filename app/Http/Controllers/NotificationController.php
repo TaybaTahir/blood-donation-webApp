@@ -48,6 +48,15 @@ class NotificationController extends Controller
         $unread = $user->unreadNotifications;
         $read = $user->readNotifications;
 
+        $notifications = $user->notifications()->latest()->get();
+
+        $requestIds = $notifications->pluck('data.request_id')->filter()->unique();
+
+        $pivotStatuses = DB::table('blood_request_donor')
+            ->whereIn('blood_request_id', $requestIds)
+            ->where('donor_id', $user->id)
+            ->pluck('status', 'blood_request_id');
+
         if ($request->expectsJson()) {
             return response()->json([
                 'unread' => $unread,
@@ -55,7 +64,7 @@ class NotificationController extends Controller
             ]);
         }
 
-        return view('notifications.index', compact('unread', 'read'));
+        return view('notifications.index', compact('unread', 'read','notifications','pivotStatuses'));
     }
 
     //Accept Request by Donor

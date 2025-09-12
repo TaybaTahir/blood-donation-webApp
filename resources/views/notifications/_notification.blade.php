@@ -101,7 +101,30 @@
                 </form>
             @endif
         </div>
+        @elseif($type === 'donor_reminder')
+            <div>
+                <strong class="text-purple-700">Re-request</strong>
+                <p>{{ $notification->data['message'] ?? 'No details available' }}</p>
+                <small class="font-bold">{{ $notification->data['urgency'] ?? 'Normal' }} <span class="text-red-600">urgency</span></small><br>
+                <small > <span class="font-bold">Hospital Name:</span> {{ $notification->data['hospital'] ?? 'Null' }}</small><br>
+                <small><span class="font-bold">Needed by:</span> {{ \Carbon\Carbon::parse($notification->data['needed_by'] ?? now())->format('M d, Y h:i A')}}</small><br>
+                <small><span class="font-bold">Provided Pick & Drop: </span>{{ !empty( $notification->data['confirmation']) && $notification->data['confirmation'] ? 'Yes' : 'No' }}</small>
+                @if($pivotStatus == 'pending')
+                    @if ($unread)
+                        <div class="mt-2 flex space-x-2">
+                            <form action="{{ route('notification.accept', $notification->id) }}" method="POST">
+                                @csrf
+                                <button type="submit" class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-green-700">Accept</button>
+                            </form>
 
+                            <form action="{{ route('notification.reject', $notification->id) }}" method="POST">
+                                @csrf
+                                <button type="submit" class="text-xs text-white bg-purple-600 px-2 py-1 rounded hover:bg-red-700">Reject</button>
+                            </form>
+                        </div>
+                    @endif
+                @endif
+            </div>
         @else
         <div>
             <p>{{ $notification->data['message'] ?? 'No details available' }}</p>

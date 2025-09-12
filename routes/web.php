@@ -92,7 +92,7 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/blood-requests/{bloodRequest}/donors/{donor}/cancel', [DonationController::class, 'cancelForDonor'])
         ->name('blood-requests.cancel.donor')
         ->middleware('auth');
-
+    Route::post('/requests/{id}/remind', [DonationController::class, 'remindDonors']) ->name('requests.remind');
     Route::match(['get', 'post'],'/donation', [DonationController::class, 'store'])->name('donation.store');
     Route::post('/markReceived', [DonationController::class, 'markAsReceived'])->name('donation.markReceived');
 });

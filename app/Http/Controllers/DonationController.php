@@ -7,12 +7,11 @@ use App\Models\BloodRequest;
 use App\Models\User;
 use App\Notifications\DonationMadeNotification;
 use App\Notifications\DonationReceivedNotification;
+use App\Notifications\DonorReminderNotification;
 use App\Notifications\requestCancelNotification;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
-use function Symfony\Component\String\b;
 
 class DonationController extends Controller
 {
@@ -22,12 +21,14 @@ class DonationController extends Controller
         $user = auth()->user();
 
         if ($user->hasRole('Admin')) {
-            // Admin sees all
-            $requests = BloodRequest::with('donors')->latest()->paginate(10);
+            $requests = BloodRequest::with(['donors' => function ($q) {
+                $q->withPivot('status', 'last_reminded_at');
+            }])->latest()->paginate(10);
 
         } elseif ($user->hasRole('Recipient')) {
-            // Recipient sees only their own
-            $requests = BloodRequest::with('donors')
+            $requests = BloodRequest::with(['donors' => function ($q) {
+                $q->withPivot('status', 'last_reminded_at');
+            }])
                 ->where('recipient_id', $user->id)
                 ->latest()
                 ->paginate(10);
@@ -36,8 +37,33 @@ class DonationController extends Controller
             $requests = BloodRequest::whereRaw('1=0')->paginate(10);
         }
 
+        // add can_remind property for EACH request
+        foreach ($requests as $req) {
+            $req->can_remind = $req->donors->contains(function ($donor) {
+                if (!$donor->pivot->last_reminded_at) {
+                    return true; // first reminder allowed
+                }
+
+                $lastRemindedAt = \Carbon\Carbon::parse($donor->pivot->last_reminded_at)
+                    ->setTimezone(config('app.timezone'));
+                $now = now()->setTimezone(config('app.timezone'));
+
+                $diff = $lastRemindedAt->diffInMinutes($now, false);
+
+                \Log::info('Reminder check', [
+                    'donor_id'        => $donor->id,
+                    'last_reminded_at'=> $lastRemindedAt->toDateTimeString(),
+                    'now'             => $now->toDateTimeString(),
+                    'diff'            => $diff
+                ]);
+
+                return $diff >= 1; // show button only if 60+ min passed
+            });
+        }
+
         return view('requests.index', compact('requests'));
     }
+
 
 //destroy request
     public function destroy($id)
@@ -246,6 +272,33 @@ class DonationController extends Controller
                 ]);
         }
     }
+
+    public function remindDonors($requestId)
+    {
+        $bloodRequest = BloodRequest::with('donors')->findOrFail($requestId);
+
+        foreach ($bloodRequest->donors as $donor) {
+            $pivot = $donor->pivot;
+
+            if (in_array($pivot->status, ['donated', 'rejected', 'cancelled'])) {
+                continue;
+            }
+
+            $lastReminded = $pivot->last_reminded_at ? \Carbon\Carbon::parse($pivot->last_reminded_at) : null;
+            if ($lastReminded && now()->diffInMinutes($lastReminded) < 1) {
+                continue;
+            }
+
+            $donor->notify(new \App\Notifications\DonorReminderNotification($bloodRequest));
+
+            $bloodRequest->donors()->updateExistingPivot($donor->id, [
+                'last_reminded_at' => now(),
+            ]);
+        }
+
+        return back()->with('success', 'Reminder sent to donors successfully!');
+    }
+
 
 
 

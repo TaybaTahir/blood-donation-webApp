@@ -18,6 +18,7 @@ return new class extends Migration
             $table->enum('status', ['pending', 'accepted', 'rejected','donated','cancelled','closed'])->default('pending');
             $table->foreignId('cancelled_by')->nullable()->constrained('users')->onDelete('set null');
             $table->text('cancel_reason')->nullable();
+            $table->timestamp('last_reminded_at')->nullable();
             $table->timestamps();
         });
 

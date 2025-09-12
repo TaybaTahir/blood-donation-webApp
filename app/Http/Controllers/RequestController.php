@@ -7,7 +7,6 @@ use App\Models\User;
 use App\Notifications\BloodRequestNotification;
 use App\Notifications\DonationResponseMail;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Mail;
 
 
 class RequestController extends Controller
@@ -98,7 +97,7 @@ class RequestController extends Controller
         $recipient->save();
 
         if (!empty($validated['selected_donors'])) {
-            $bloodRequest->donors()->attach($validated['selected_donors'], ['status' => 'pending']);
+            $bloodRequest->donors()->attach($validated['selected_donors'], ['status' => 'pending','last_reminded_at' => now()->utc(),]);
 
             $donors = User::whereIn('id', $validated['selected_donors'])->get();
             foreach ($donors as $donor) {

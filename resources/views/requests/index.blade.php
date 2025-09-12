@@ -1,5 +1,17 @@
 @extends('layouts.app')
 @section('content')
+    @foreach($requests as $request)
+       <div class="flex justify-end">
+           @if($request->can_remind && !in_array($request->status, ['cancelled','closed','rejected']))
+               <form action="{{ route('requests.remind', $request->id) }}" method="POST">
+                   @csrf
+                   <button type="submit"
+                           class="text-white bg-purple-600 p-3 rounded-lg hover:bg-purple-700">
+                       Remind Donors
+                   </button>
+               </form>
+           @endif
+       </div>
     <div
         x-data="{
         isModalOpen: false,
@@ -13,6 +25,7 @@
     >
         <div class="mt-16 mx-auto p-6 w-[95%] shadow-xs mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md">
             <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Requests</h2>
+
             <div class="overflow-x-auto">
                 <table class="w-full overflow-x-auto">
                     <thead class="bg-purple-600 text-white sticky top-0 z-10 whitespace-nowrap">
@@ -26,8 +39,7 @@
                     </tr>
                     </thead>
                     <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
-                    @foreach($requests as $request)
-                        <tr
+                     <tr
                             class="hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer text-gray-700 dark:text-gray-400"
                             @click.stop="
                             selectedRequest = {{ Js::from($request) }};
@@ -63,7 +75,7 @@
                                             </svg>
                                         </button>
                                     </form>
-                                    @if($request->status == 'pending' && $request->status == 'accepted')
+                                    @if($request->status == 'pending' || $request->status == 'accepted')
                                     <button
                                         type="button"
                                         class="flex items-center px-2 py-2 text-sm font-medium text-purple-600 rounded-lg dark:text-gray-400 hover:text-purple-800 focus:outline-none"
@@ -79,7 +91,6 @@
                                     </button>
                                     @endif
                                 </div>
-
                             </td>
                         </tr>
                     @endforeach
@@ -156,20 +167,22 @@
                                         x-text="donor.pivot.status"
                                     ></p>
                                 </div>
-                                <template x-if="donor.pivot.status == 'pending' && donor.pivot.status == 'accepted'">
-                                <button
-                                    type="button"
-                                    @click.stop="
+                               <div class="flex justify-end">
+                                   <template x-if="donor.pivot.status == 'pending' || donor.pivot.status == 'accepted'">
+                                       <button
+                                           type="button"
+                                           @click.stop="
                                     cancelModalOpen = true;
                                     cancelType = 'donor';
                                     cancelRequestId = selectedRequest.id;
                                     cancelDonorId = donor.id;
                                 "
-                                    class="mt-2 bg-purple-600 text-white px-3 py-1 rounded hover:bg-purple-700"
-                                >
-                                    Cancel Request
-                                </button>
-                                </template>
+                                           class="mt-2 bg-purple-600 text-white px-3 py-1 rounded hover:bg-purple-700"
+                                       >
+                                           Cancel Request
+                                       </button>
+                                   </template>
+                               </div>
                             </li>
                         </template>
                     </ul>

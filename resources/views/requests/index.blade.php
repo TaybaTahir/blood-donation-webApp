@@ -207,9 +207,6 @@
                     : '/blood-requests/' + cancelRequestId + '/donors/' + cancelDonorId + '/cancel'"
                 >
                     @csrf
-                    <label class="block mb-2 text-sm font-medium text-gray-700 dark:text-gray-300">
-                        Reason for canceling:
-                    </label>
                     <textarea
                         name="cancel_reason"
                         class="w-full p-2 border-gray-300 rounded-lg shadow-sm focus:ring-purple-600 focus:border-purple-600 dark:bg-gray-800 dark:text-white"

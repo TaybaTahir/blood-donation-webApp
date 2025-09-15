@@ -50,7 +50,6 @@ class CustomAdminNotification extends Notification
         return [
             'type' => 'custom_msg',
             'message' => $this->message,
-
         ];
 
     }

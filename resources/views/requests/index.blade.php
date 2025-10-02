@@ -1,17 +1,5 @@
 @extends('layouts.app')
 @section('content')
-    @foreach($requests as $request)
-       <div class="flex justify-end">
-           @if($request->can_remind && !in_array($request->status, ['cancelled','closed','rejected']))
-               <form action="{{ route('requests.remind', $request->id) }}" method="POST">
-                   @csrf
-                   <button type="submit"
-                           class="text-white bg-purple-600 p-3 rounded-lg hover:bg-purple-700">
-                       Remind Donors
-                   </button>
-               </form>
-           @endif
-       </div>
     <div
         x-data="{
         isModalOpen: false,
@@ -23,6 +11,22 @@
         selectedDonors: []
     }"
     >
+        <div class="flex justify-end">
+            @if(isset($requests) && $requests->count())
+                @foreach($requests as $request)
+                    @if($request->can_remind && !in_array($request->status, ['cancelled','closed','rejected']))
+                        <form action="{{ route('requests.remind', $request->id) }}" method="POST">
+                            @csrf
+                            <button type="submit"
+                                    class="text-white bg-purple-600 p-3 rounded-lg hover:bg-purple-700">
+                                Remind Donors
+                            </button>
+                        </form>
+                    @endif
+                @endforeach
+            @endif
+        </div>
+
         <div class="mt-16 mx-auto p-6 w-[95%] shadow-xs mb-12 bg-white dark:bg-gray-800 rounded-xl shadow-md">
             <h2 class="text-xl font-semibold text-purple-600 dark:text-white mb-4">Requests</h2>
 
@@ -39,7 +43,8 @@
                     </tr>
                     </thead>
                     <tbody class="bg-white divide-y dark:divide-gray-700 dark:bg-gray-800">
-                     <tr
+                    @foreach($requests as $request)
+                        <tr
                             class="hover:bg-gray-100 dark:hover:bg-gray-700 cursor-pointer text-gray-700 dark:text-gray-400"
                             @click.stop="
                             selectedRequest = {{ Js::from($request) }};
@@ -66,29 +71,31 @@
                                             <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
                                                 <path fill-rule="evenodd"
                                                       d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002
-                         2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1
-                         1 0 0011 2H9zM7 8a1 1 0 012
-                         0v6a1 1 0 11-2 0V8zm5-1a1
-                         1 0 00-1 1v6a1 1 0 102
-                         0V8a1 1 0 00-1-1z"
+                                                 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1
+                                                 1 0 0011 2H9zM7 8a1 1 0 012
+                                                 0v6a1 1 0 11-2 0V8zm5-1a1
+                                                 1 0 00-1 1v6a1 1 0 102
+                                                 0V8a1 1 0 00-1-1z"
                                                       clip-rule="evenodd"/>
                                             </svg>
                                         </button>
                                     </form>
                                     @if($request->status == 'pending' || $request->status == 'accepted')
-                                    <button
-                                        type="button"
-                                        class="flex items-center px-2 py-2 text-sm font-medium text-purple-600 rounded-lg dark:text-gray-400 hover:text-purple-800 focus:outline-none"
-                                        @click.stop="cancelModalOpen = true;
-                                        cancelType = 'full';
-                                        cancelRequestId = {{ json_encode($request->id) }};
-                                        cancelDonorId = null;"
-                                    >
-                                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                                            <path fill-rule="evenodd" clip-rule="evenodd"
-                                                  d="M6.225 4.811a1 1 0 00-1.414 1.414L8.586 10l-3.775 3.775a1 1 0 101.414 1.414L10 11.414l3.775 3.775a1 1 0 001.414-1.414L11.414 10l3.775-3.775a1 1 0 00-1.414-1.414L10 8.586 6.225 4.811z"/>
-                                        </svg>
-                                    </button>
+                                        <button
+                                            type="button"
+                                            class="flex items-center px-2 py-2 text-sm font-medium text-purple-600 rounded-lg dark:text-gray-400 hover:text-purple-800 focus:outline-none"
+                                            @click.stop="
+                                            cancelModalOpen = true;
+                                            cancelType = 'full';
+                                            cancelRequestId = {{ json_encode($request->id) }};
+                                            cancelDonorId = null;
+                                        "
+                                        >
+                                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" clip-rule="evenodd"
+                                                      d="M6.225 4.811a1 1 0 00-1.414 1.414L8.586 10l-3.775 3.775a1 1 0 101.414 1.414L10 11.414l3.775 3.775a1 1 0 001.414-1.414L11.414 10l3.775-3.775a1 1 0 00-1.414-1.414L10 8.586 6.225 4.811z"/>
+                                            </svg>
+                                        </button>
                                     @endif
                                 </div>
                             </td>
@@ -102,6 +109,7 @@
             </div>
         </div>
 
+        {{-- Request Detail Modal --}}
         <div
             x-show="isModalOpen"
             x-transition
@@ -130,12 +138,11 @@
                             class="inline px-2 py-1 rounded-xl"
                             x-text="selectedRequest.status"
                             :class="{
-                      'text-red-600 bg-red-200': selectedRequest.status === 'pending',
-                      'text-green-600 bg-green-200': selectedRequest.status === 'donated',
-                      'text-blue-600 bg-blue-200': selectedRequest.status === 'partial',
-                      'text-orange-600 bg-orange-200': selectedRequest.status === 'cancelled',
-                      'text-gray-700 bg-gray-300': selectedRequest.status === 'closed'
-
+                            'text-red-600 bg-red-200': selectedRequest.status === 'pending',
+                            'text-green-600 bg-green-200': selectedRequest.status === 'donated',
+                            'text-blue-600 bg-blue-200': selectedRequest.status === 'partial',
+                            'text-orange-600 bg-orange-200': selectedRequest.status === 'cancelled',
+                            'text-gray-700 bg-gray-300': selectedRequest.status === 'closed'
                         }"
                         ></p>
                     </div>
@@ -167,22 +174,22 @@
                                         x-text="donor.pivot.status"
                                     ></p>
                                 </div>
-                               <div class="flex justify-end">
-                                   <template x-if="donor.pivot.status == 'pending' || donor.pivot.status == 'accepted'">
-                                       <button
-                                           type="button"
-                                           @click.stop="
-                                    cancelModalOpen = true;
-                                    cancelType = 'donor';
-                                    cancelRequestId = selectedRequest.id;
-                                    cancelDonorId = donor.id;
-                                "
-                                           class="mt-2 bg-purple-600 text-white px-3 py-1 rounded hover:bg-purple-700"
-                                       >
-                                           Cancel Request
-                                       </button>
-                                   </template>
-                               </div>
+                                <div class="flex justify-end">
+                                    <template x-if="donor.pivot.status == 'pending' || donor.pivot.status == 'accepted'">
+                                        <button
+                                            type="button"
+                                            @click.stop="
+                                            cancelModalOpen = true;
+                                            cancelType = 'donor';
+                                            cancelRequestId = selectedRequest.id;
+                                            cancelDonorId = donor.id;
+                                        "
+                                            class="mt-2 bg-purple-600 text-white px-3 py-1 rounded hover:bg-purple-700"
+                                        >
+                                            Cancel Request
+                                        </button>
+                                    </template>
+                                </div>
                             </li>
                         </template>
                     </ul>
@@ -204,8 +211,7 @@
                 <form method="POST"
                       :action="cancelType === 'full'
                     ? '/blood-requests/' + cancelRequestId + '/cancel'
-                    : '/blood-requests/' + cancelRequestId + '/donors/' + cancelDonorId + '/cancel'"
-                >
+                    : '/blood-requests/' + cancelRequestId + '/donors/' + cancelDonorId + '/cancel'">
                     @csrf
                     <textarea
                         name="cancel_reason"

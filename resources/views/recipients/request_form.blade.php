@@ -130,7 +130,7 @@
                         <div class="mb-3">
                             <input type="checkbox" name="confirmation" value="1" class="mr-2 text-purple-600"/>
                             <label class="text-sm text-gray-700 dark:text-gray-400">
-                                Are you providing <span class="text-red-500">pick</span> & <span class="text-red-500">drop</span> service?
+                                Will you provide <span class="text-red-500">pick</span> & <span class="text-red-500">drop</span> service?
                             </label>
                             <span class="text-xs text-red-600 dark:text-red-400">{{$errors->first('confirmation')}}</span>
                         </div>

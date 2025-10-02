@@ -37,7 +37,6 @@ class DonationController extends Controller
             $requests = BloodRequest::whereRaw('1=0')->paginate(10);
         }
 
-        // add can_remind property for EACH request
         foreach ($requests as $req) {
             $req->can_remind = $req->donors->contains(function ($donor) {
                 if (!$donor->pivot->last_reminded_at) {
@@ -57,7 +56,7 @@ class DonationController extends Controller
                     'diff'            => $diff
                 ]);
 
-                return $diff >= 1; // show button only if 60+ min passed
+                return $diff >= 1;
             });
         }
 
